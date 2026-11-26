@@ -1,0 +1,218 @@
+"""Export voice generation jobs for Google Colab (F5-TTS-Indo) and import finished voice_pack_<itemId>.zip locally."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+from typing import Any
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from scripts.scan_and_prepare import load_config, scan_downloads
+from scripts.script_schema import STYLE_SPECS, load_and_validate_script_file
+
+AUDIO_EXTS = {".mp3", ".wav", ".m4a", ".ogg", ".flac"}
+
+
+def _probe_audio_duration(audio_path: Path) -> float:
+    cmd = [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        str(audio_path),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    try:
+        return float((res.stdout or "0").strip() or 0.0)
+    except ValueError:
+        return 0.0
+
+
+def _find_voice_sample(assets_dir: Path, explicit_voice: Path | None = None) -> tuple[Path, Path | None]:
+    if explicit_voice is not None:
+        if not explicit_voice.is_file():
+            raise FileNotFoundError(f"Voice sample not found: {explicit_voice}")
+        txt = explicit_voice.with_suffix(".txt")
+        return explicit_voice, (txt if txt.is_file() else None)
+
+    voices_dir = assets_dir / "voices"
+    if not voices_dir.is_dir():
+        raise FileNotFoundError(f"Voices directory not found: {voices_dir}")
+
+    preferred = ["Sample Suara.mp3", "ref.wav", "ref.mp3"]
+    for name in preferred:
+        cand = voices_dir / name
+        if cand.is_file():
+            txt = cand.with_suffix(".txt")
+            if not txt.is_file() and (voices_dir / "ref.txt").is_file():
+                txt = voices_dir / "ref.txt"
+            return cand, (txt if txt.is_file() else None)
+
+    audio_files = sorted(
+        [p for p in voices_dir.iterdir() if p.is_file() and p.suffix.lower() in AUDIO_EXTS],
+        key=lambda p: p.name.lower(),
+    )
+    if not audio_files:
+        raise FileNotFoundError(f"No reference audio file found in {voices_dir}")
+
+    chosen = audio_files[0]
+    txt = chosen.with_suffix(".txt")
+    if not txt.is_file() and (voices_dir / "ref.txt").is_file():
+        txt = voices_dir / "ref.txt"
+    return chosen, (txt if txt.is_file() else None)
+
+
+def _resolve_target_item_id(cfg: dict[str, Any], requested_id: str | None) -> str:
+    if requested_id:
+        return str(requested_id).strip()
+    scripts_dir = Path(cfg["stateDir"]) / "scripts"
+    scan_res = scan_downloads(cfg, probe_videos=False, persist_registry=False)
+    for prod in scan_res["products"]:
+        if prod["eligible"] and prod["hasEnhancedScripts"]:
+            return prod["itemId"]
+    if scripts_dir.is_dir():
+        files = sorted(scripts_dir.glob("*_scripts_enhanced.json"))
+        if files:
+            return files[0].name.split("_scripts_enhanced.json", 1)[0]
+    raise RuntimeError("No product with scripts_enhanced.json found. Pass --product <itemId>.")
+
+
+def validate_voice_pack_dir(pack_dir: Path, expected_item_id: str | None = None) -> dict[str, Any]:
+    timings_path = pack_dir / "voice_timings.json"
+    if not timings_path.is_file():
+        raise FileNotFoundError(f"voice_timings.json missing in {pack_dir}")
+
+    data = json.loads(timings_path.read_text(encoding="utf-8"))
+    item_id = str(data.get("itemId") or "").strip()
+    if not item_id:
+        raise ValueError("voice_timings.json missing 'itemId'.")
+    if expected_item_id and item_id != str(expected_item_id):
+        raise ValueError(f"Voice pack itemId '{item_id}' does not match expected '{expected_item_id}'.")
+
+    styles = data.get("styles", {})
+    for spec in STYLE_SPECS:
+        sid = spec["styleId"]
+        if sid not in styles:
+            raise ValueError(f"voice_timings.json missing style '{sid}'.")
+        st = styles[sid]
+        vo_name = st.get("voFilename", "")
+        vo_path = pack_dir / vo_name
+        if not vo_name or not vo_path.is_file():
+            raise FileNotFoundError(f"Missing voiceover file for {sid}: {vo_path}")
+        dur = _probe_audio_duration(vo_path)
+        if dur < 10.0:
+            raise ValueError(f"Voiceover audio {vo_name} too short ({dur:.2f}s < 10s).")
+        if not st.get("segments") or not st.get("words"):
+            raise ValueError(f"Style '{sid}' missing segments or aligned words.")
+    return data
+
+
+def cmd_export(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    item_id = _resolve_target_item_id(cfg, args.product)
+    script_path = Path(cfg["stateDir"]) / "scripts" / f"{item_id}_scripts_enhanced.json"
+    if not script_path.is_file():
+        raise FileNotFoundError(f"Enhanced script file not found: {script_path}")
+
+    _, errs = load_and_validate_script_file(script_path)
+    if errs:
+        raise ValueError(f"Script validation errors for {item_id}: {errs}")
+
+    voice_file, voice_txt = _find_voice_sample(Path(cfg["assetsDir"]), args.voice)
+    voice_dur = _probe_audio_duration(voice_file)
+    if voice_dur < 1.5:
+        raise ValueError(f"Reference voice sample too short ({voice_dur:.2f}s): {voice_file}")
+
+    out_dir = Path(cfg["stagingDir"]) / "colab_upload"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    zip_path = out_dir / f"voice_job_{item_id}.zip"
+
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.write(script_path, "scripts_enhanced.json")
+        zf.write(voice_file, f"ref_audio{voice_file.suffix.lower()}")
+        if voice_txt is not None:
+            zf.write(voice_txt, "ref.txt")
+
+    print(f"[export] Created Colab upload job -> {zip_path} ({zip_path.stat().st_size / 1024:.1f} KB)")
+    print(f"[export] Included script  : {script_path.name}")
+    print(f"[export] Included voice   : {voice_file.name} ({voice_dur:.2f}s)")
+    if voice_txt:
+        print(f"[export] Included ref.txt : {voice_txt.name}")
+    return 0
+
+
+def cmd_import(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    src = Path(args.source)
+    if not src.exists():
+        raise FileNotFoundError(f"Voice pack path not found: {src}")
+
+    tmp_extract = Path(cfg["stagingDir"]) / "_voice_import_tmp"
+    if tmp_extract.exists():
+        shutil.rmtree(tmp_extract)
+    tmp_extract.mkdir(parents=True, exist_ok=True)
+
+    try:
+        if src.is_file() and src.suffix.lower() == ".zip":
+            with zipfile.ZipFile(src, "r") as zf:
+                zf.extractall(tmp_extract)
+            src_dir = tmp_extract
+        elif src.is_dir():
+            src_dir = src
+        else:
+            raise ValueError(f"Expected .zip file or directory, got: {src}")
+
+        timings_candidates = list(src_dir.rglob("voice_timings.json"))
+        if not timings_candidates:
+            raise FileNotFoundError(f"voice_timings.json not found inside {src}")
+        pack_root = timings_candidates[0].parent
+
+        data = validate_voice_pack_dir(pack_root)
+        item_id = str(data["itemId"])
+        dest_dir = Path(cfg["stateDir"]) / "voices" / item_id
+        if dest_dir.exists():
+            shutil.rmtree(dest_dir)
+        shutil.copytree(pack_root, dest_dir)
+
+        print(f"[import] Validated & saved voice pack for {item_id} -> {dest_dir}")
+        for sid, info in data["styles"].items():
+            print(f"  - {sid}: {info['voFilename']} ({info['durationSec']}s, {len(info['words'])} words)")
+        return 0
+    finally:
+        if tmp_extract.exists():
+            shutil.rmtree(tmp_extract, ignore_errors=True)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Manage Google Colab F5-TTS-Indo voice packs.")
+    parser.add_argument("--config", type=Path, default=None, help="Path to config.json")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_exp = sub.add_parser("export", help="Export scripts + voice sample zip for Google Colab")
+    p_exp.add_argument("--product", type=str, default=None, help="Target itemId")
+    p_exp.add_argument("--voice", type=Path, default=None, help="Explicit path to reference voice audio")
+
+    p_imp = sub.add_parser("import", help="Import finished voice_pack_<itemId>.zip from Google Colab")
+    p_imp.add_argument("source", type=str, help="Path to voice_pack_<itemId>.zip or extracted folder")
+
+    args = parser.parse_args()
+    cfg = load_config(args.config)
+
+    if args.command == "export":
+        return cmd_export(cfg, args)
+    if args.command == "import":
+        return cmd_import(cfg, args)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

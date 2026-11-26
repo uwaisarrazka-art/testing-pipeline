@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-27T05:29:56+07:00",
+  "selectedCount": 1,
+  "totalEligible": 1,
+  "products": [
+    {
+      "itemId": "18266314619",
+      "category": "Botol_Minum",
+      "folderName": "18266314619_[Promo]_Lion_Star_-_Botol_Minum_Sport_-_Botol_Minum_Pla",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\Botol_Minum\\18266314619_[Promo]_Lion_Star_-_Botol_Minum_Sport_-_Botol_Minum_Pla",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\Botol_Minum\\18266314619_[Promo]_Lion_Star_-_Botol_Minum_Sport_-_Botol_Minum_Pla",
+      "title": "[Promo] Lion Star - Botol Minum Sport - Botol Minum Plastik Hydro/Regen 400ml - 500ml - 600ml - 800ml - 1000ml",
+      "shortTitle": "Lion_Star_Botol_Minum_Sport_Botol_Minum",
+      "priceDisplay": "Rp12.349 - Rp23.999",
+      "soldCount": 10000,
+      "rating": 4.9,
+      "reviewCount": 3816,
+      "productUrl": "https://shopee.co.id/-Promo-Lion-Star-Botol-Minum-Sport-BPA-Free-i.30532109.18266314619?extraParams=%7B%22display_model_id%22%3A355100297481%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7ra0g-mdh1778972j22d",
+      "affiliateUrl": "",
+      "keywordTag": "Botol Minum",
+      "description": "Botol Minum Sport Regen & Hydro\n\nKEUNGGULAN : \n\n•\tTerbuat dari bahan plastik berkualitas\n\n•\tFood grade dan BPA Free\n\n•\tTidak menimbulkan bau, aman untuk Kesehatan\n\n•\tModern dan sporty\n\n•\tPilihan warna yang menarik\n\n•\tCocok untuk dibawa bepergian ke kantor, sekolah maupun berolahraga\n\n\n\n\nDESKRIPSI PRODUK :\n\nBahan : Plastik BPA Free\n\n\n\n\nUkuran 400ML : PxTxL (7x20x7)\n\nUkuran 500ML : PxTxL (7x22x7)\n\nUkuran 600ML : PxTxL (8x23x8)\n\nUkuran 800ML : PxTxL (8x26x8)\n\nUkuran 1000ML : PxTxL (9x28x9)\n\n\n\n\nNote: motif selalu berubah mengikuti tren jadi hanya bisa pilih warna.\n\nUntuk pembelian grosir / partai silahkan chat ke kami\n\n\n\n\nSemua barang yang kami kirim sudah melalui proses cek dan dipastikan dalam kondisi BAGUS/BAIK. Kami Menyarankan membeli tambahan packing bubblewrap ntuk membantu melindungi produk dari hal-hal yang tidak diinginkan. Kerusakan yang disebabkan oleh pihak kurir atau tanpa tambahan packing bukan menjadi tanggung jawab kami.\n\nDengan MEMBELI berarti setuju dan mengerti dengan ketentuan tersebut.\n\n\n\n\nNote:\n\n*) Kerusakan yang disebabkan oleh kurir atau pihak jasa pengiriman diluar tanggungjawab INstore dan silahkan untuk klaim ke expedisi.\n\n*) Kami menyarankan untuk menggunakan tambahan packing bubble wrap dan kardus (di order keduanya).\n\n*) Pastikan sudah membaca \"Peraturan Toko\" di profil pict produk. Wajib untuk memberikan video unboxing bila menerima paket yang rusak atau produk yang cacat produksi.",
+      "sourceHash": "sha256:130c7d563e5b0f90079b3fa4",
+      "expectedBasenames": [
+        "18266314619_Lion_Star_Botol_Minum_Sport_Botol_Minum__Gaya1_POV_Storytelling",
+        "18266314619_Lion_Star_Botol_Minum_Sport_Botol_Minum__Gaya2_Racun_Shopee",
+        "18266314619_Lion_Star_Botol_Minum_Sport_Botol_Minum__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [
+          {
+            "relPath": "produk/photo_01.jpg",
+            "filename": "photo_01.jpg",
+            "sizeBytes": 70035
+          },
+          {
+            "relPath": "produk/photo_02.jpg",
+            "filename": "photo_02.jpg",
+            "sizeBytes": 73894
+          },
+          {
+            "relPath": "produk/photo_03.jpg",
+            "filename": "photo_03.jpg",
+            "sizeBytes": 155484
+          },
+          {
+            "relPath": "produk/photo_04.jpg",
+            "filename": "photo_04.jpg",
+            "sizeBytes": 102552
+          },
+          {
+            "relPath": "produk/photo_05.jpg",
+            "filename": "photo_05.jpg",
+            "sizeBytes": 54845
+          },
+          {
+            "relPath": "produk/photo_06.jpg",
+            "filename": "photo_06.jpg",
+            "sizeBytes": 44180
+          },
+          {
+            "relPath": "produk/photo_07.jpg",
+            "filename": "photo_07.jpg",
+            "sizeBytes": 67114
+          },
+          {
+            "relPath": "produk/photo_08.jpg",
+            "filename": "photo_08.jpg",
+            "sizeBytes": 161463
+          },
+          {
+            "relPath": "produk/photo_09.jpg",
+            "filename": "photo_09.jpg",
+            "sizeBytes": 102156
+          },
+          {
+            "relPath": "produk/photo_10.jpg",
+            "filename": "photo_10.jpg",
+            "sizeBytes": 185667
+          },
+          {
+            "relPath": "produk/photo_11.jpg",
+            "filename": "photo_11.jpg",
+            "sizeBytes": 94633
+          },
+          {
+            "relPath": "produk/photo_12.jpg",
+            "filename": "photo_12.jpg",
+            "sizeBytes": 91703
+          }
+        ],
+        "productVideos": [
+          {
+            "relPath": "produk/video_01.mp4",
+            "filename": "video_01.mp4",
+            "sizeBytes": 5501423,
+            "durationSec": 28.57,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "hasAudio": true
+          }
+        ],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 563095,
+            "durationSec": 4.85,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 4966021,
+            "durationSec": 47.28,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 773358,
+            "durationSec": 7.52,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 881900,
+            "durationSec": 8.68,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 1719571,
+            "durationSec": 14.21,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 12,
+          "productVideos": 1,
+          "reviewVideos": 5,
+          "total": 18
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\18266314619_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending_forced",
+      "eligible": true
+    }
+  ]
+}

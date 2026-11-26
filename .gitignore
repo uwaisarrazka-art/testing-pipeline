@@ -1,0 +1,12 @@
+remotion/node_modules/
+remotion/build/
+remotion/public/jobs/
+remotion/public/assets/
+staging/
+output/
+state/voices/
+assets/voices/
+__pycache__/
+*.pyc
+.venv/
+*.log

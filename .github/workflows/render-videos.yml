@@ -1,0 +1,115 @@
+name: Render Affiliate Videos (3 Styles Parallel)
+
+on:
+  push:
+    branches: [main, master, render-trigger]
+    paths:
+      - 'gh_job/batch_manifest.json'
+  workflow_dispatch:
+    inputs:
+      concurrency:
+        description: 'Remotion render concurrency per runner'
+        required: false
+        default: '4'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render (${{ matrix.style }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        style: [gaya1_pov, gaya2_racun, gaya3_listicle]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check staged job exists
+        run: |
+          test -f gh_job/batch_manifest.json || (echo "Missing gh_job/batch_manifest.json. Run scripts/github_runner.py stage first." && exit 1)
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'remotion/package-lock.json'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Chrome Headless libs, fonts, and FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 \
+            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libxshmfence1 \
+            libgbm-dev libcups2 libcairo2 libpango-1.0-0 libglu1-mesa \
+            fonts-dejavu-core fonts-noto-color-emoji ffmpeg
+          sudo apt-get install -y -qq libasound2t64 || sudo apt-get install -y -qq libasound2 || true
+
+      - name: Install Remotion npm dependencies
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund
+
+      - name: Cache Remotion Chrome Headless Shell
+        uses: actions/cache@v4
+        with:
+          path: remotion/node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('remotion/package-lock.json') }}
+
+      - name: Ensure Remotion browser binary
+        working-directory: remotion
+        run: npx remotion browser ensure
+
+      - name: Render ${{ matrix.style }}
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          python -u kaggle/pipeline_runner.py \
+            --work-dir gh_job \
+            --remotion-dir remotion \
+            --assets-dir assets \
+            --out-dir gh_out \
+            --style ${{ matrix.style }} \
+            --concurrency ${{ github.event.inputs.concurrency || '4' }}
+
+      - name: Upload style artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ matrix.style }}
+          path: gh_out/
+          retention-days: 7
+
+  combine:
+    name: Verify & Package Bundle
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all rendered styles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: render-*
+          path: merged_in
+          merge-multiple: true
+
+      - name: Merge reports & verify MP4s with ffprobe
+        run: |
+          python scripts/merge_gh_outputs.py --in-dir merged_in --out-dir final_bundle
+
+      - name: Upload combined affiliate video bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: affiliate-videos-bundle
+          path: final_bundle/
+          retention-days: 14

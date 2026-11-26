@@ -1,0 +1,146 @@
+"""Stage a render job for GitHub Actions parallel runners and ingest downloaded bundle into output/."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+import zipfile
+from pathlib import Path
+from typing import Any
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from scripts.kaggle_runner import _ingest_output_dir
+from scripts.scan_and_prepare import build_batch_manifest, load_config, scan_downloads
+from scripts.voice_pack_manager import validate_voice_pack_dir
+
+
+def _dir_size_mb(path: Path) -> float:
+    total = sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
+    return total / (1024 * 1024)
+
+
+def cmd_stage(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    force_set = set(args.force or [])
+    scan_res = scan_downloads(
+        cfg,
+        probe_videos=True,
+        force_ids=force_set,
+        target_product_id=args.product,
+    )
+    manifest = build_batch_manifest(scan_res, limit=args.limit)
+    if manifest["selectedCount"] == 0:
+        print("[stage] No eligible pending products matched. Use --force <itemId> to re-render an existing product.")
+        return 1
+
+    prod = manifest["products"][0]
+    item_id = str(prod["itemId"])
+    voice_pack_src = Path(cfg["stateDir"]) / "voices" / item_id
+    if not (voice_pack_src / "voice_timings.json").is_file():
+        raise FileNotFoundError(
+            f"Pre-generated Colab voice pack not found for {item_id} at {voice_pack_src}.\n"
+            f"Run:\n"
+            f"  1) python scripts/voice_pack_manager.py export --product {item_id}\n"
+            f"  2) Run colab/generate_voice_f5tts.ipynb in Google Colab\n"
+            f"  3) python scripts/voice_pack_manager.py import <downloaded_voice_pack_{item_id}.zip>"
+        )
+    validate_voice_pack_dir(voice_pack_src, expected_item_id=item_id)
+
+    script_src = Path(cfg["stateDir"]) / "scripts" / f"{item_id}_scripts_enhanced.json"
+    if not script_src.is_file():
+        raise FileNotFoundError(f"Enhanced scripts missing: {script_src}")
+
+    gh_job_dir = Path(args.gh_job_dir) if args.gh_job_dir else (PROJECT_ROOT / "gh_job")
+    if gh_job_dir.exists():
+        shutil.rmtree(gh_job_dir)
+    gh_job_dir.mkdir(parents=True, exist_ok=True)
+
+    (gh_job_dir / "batch_manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    shutil.copy2(PROJECT_ROOT / "config.json", gh_job_dir / "config.json")
+
+    scripts_dst = gh_job_dir / "scripts_enhanced"
+    scripts_dst.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(script_src, scripts_dst / script_src.name)
+
+    vp_dst = gh_job_dir / "voice_packs" / item_id
+    shutil.copytree(voice_pack_src, vp_dst)
+
+    media_dst = gh_job_dir / "products" / item_id / "media"
+    src_dir = Path(prod["sourceDir"])
+    media = prod["media"]
+    for m in media["photos"] + media["productVideos"] + media["reviewVideos"]:
+        src_file = src_dir / m["relPath"]
+        if src_file.is_file():
+            dst_file = media_dst / m["relPath"]
+            dst_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_file, dst_file)
+
+    print(f"[stage] Staged GitHub Actions job for {item_id} -> {gh_job_dir} ({_dir_size_mb(gh_job_dir):.2f} MB)")
+    print("[stage] Next: git add . && git commit -m \"Render " + item_id + "\" && git push")
+    return 0
+
+
+def cmd_ingest(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    src = Path(args.source)
+    if not src.exists():
+        raise FileNotFoundError(f"Bundle path not found: {src}")
+
+    tmp_dir = Path(cfg["stagingDir"]) / "gh_ingest_tmp"
+    if tmp_dir.exists():
+        shutil.rmtree(tmp_dir)
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+
+    try:
+        if src.is_file() and src.suffix.lower() == ".zip":
+            with zipfile.ZipFile(src, "r") as zf:
+                zf.extractall(tmp_dir)
+            root = tmp_dir
+        else:
+            root = src
+
+        rc = _ingest_output_dir(cfg, root)
+        if rc == 0 and not args.keep_gh_job:
+            gh_job_dir = Path(args.gh_job_dir) if args.gh_job_dir else (PROJECT_ROOT / "gh_job")
+            if gh_job_dir.exists():
+                shutil.rmtree(gh_job_dir)
+                print(f"[ingest] Cleaned {gh_job_dir}")
+        return rc
+    finally:
+        if tmp_dir.exists():
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Stage and ingest GitHub Actions parallel render jobs.")
+    parser.add_argument("--config", type=Path, default=None, help="Path to config.json")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_stage = sub.add_parser("stage", help="Stage gh_job/ with product media + Colab voice pack")
+    p_stage.add_argument("--product", type=str, default=None, help="Target itemId")
+    p_stage.add_argument("--force", action="append", default=[], help="Force re-render for already rendered itemId")
+    p_stage.add_argument("--limit", type=int, default=1, help="Number of products (default 1)")
+    p_stage.add_argument("--gh-job-dir", type=Path, default=None, help="Override gh_job directory")
+
+    p_ing = sub.add_parser("ingest", help="Verify and import downloaded affiliate-videos-bundle zip/folder")
+    p_ing.add_argument("source", type=str, help="Path to downloaded affiliate-videos-bundle.zip or extracted folder")
+    p_ing.add_argument("--keep-gh-job", action="store_true", help="Do not delete gh_job/ after ingest")
+    p_ing.add_argument("--gh-job-dir", type=Path, default=None, help="Override gh_job directory")
+
+    args = parser.parse_args()
+    cfg = load_config(args.config)
+
+    if args.command == "stage":
+        return cmd_stage(cfg, args)
+    if args.command == "ingest":
+        return cmd_ingest(cfg, args)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
