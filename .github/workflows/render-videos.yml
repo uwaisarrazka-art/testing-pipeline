@@ -104,6 +104,11 @@ jobs:
           path: merged_in
           merge-multiple: true
 
+      - name: Install FFmpeg for ffprobe verification
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
       - name: Merge reports & verify MP4s with ffprobe
         run: |
           python scripts/merge_gh_outputs.py --in-dir merged_in --out-dir final_bundle

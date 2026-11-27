@@ -15,6 +15,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.kaggle_runner import _ingest_output_dir
+from scripts.merge_gh_outputs import merge_outputs
 from scripts.scan_and_prepare import build_batch_manifest, load_config, scan_downloads
 from scripts.voice_pack_manager import validate_voice_pack_dir
 
@@ -87,22 +88,33 @@ def cmd_stage(cfg: dict[str, Any], args: argparse.Namespace) -> int:
 
 
 def cmd_ingest(cfg: dict[str, Any], args: argparse.Namespace) -> int:
-    src = Path(args.source)
-    if not src.exists():
-        raise FileNotFoundError(f"Bundle path not found: {src}")
+    sources = [Path(s) for s in args.source]
+    for src in sources:
+        if not src.exists():
+            raise FileNotFoundError(f"Bundle path not found: {src}")
 
     tmp_dir = Path(cfg["stagingDir"]) / "gh_ingest_tmp"
-    if tmp_dir.exists():
-        shutil.rmtree(tmp_dir)
-    tmp_dir.mkdir(parents=True, exist_ok=True)
+    merged_dir = Path(cfg["stagingDir"]) / "gh_ingest_merged"
+    for d in (tmp_dir, merged_dir):
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True, exist_ok=True)
 
     try:
-        if src.is_file() and src.suffix.lower() == ".zip":
-            with zipfile.ZipFile(src, "r") as zf:
-                zf.extractall(tmp_dir)
+        for src in sources:
+            if src.is_file() and src.suffix.lower() == ".zip":
+                with zipfile.ZipFile(src, "r") as zf:
+                    zf.extractall(tmp_dir)
+            elif src.is_dir():
+                shutil.copytree(src, tmp_dir, dirs_exist_ok=True)
+
+        if (tmp_dir / "batch_report.json").is_file():
             root = tmp_dir
+        elif list(tmp_dir.glob("batch_report_*.json")):
+            merge_outputs(tmp_dir, merged_dir)
+            root = merged_dir
         else:
-            root = src
+            root = tmp_dir
 
         rc = _ingest_output_dir(cfg, root)
         if rc == 0 and not args.keep_gh_job:
@@ -112,8 +124,9 @@ def cmd_ingest(cfg: dict[str, Any], args: argparse.Namespace) -> int:
                 print(f"[ingest] Cleaned {gh_job_dir}")
         return rc
     finally:
-        if tmp_dir.exists():
-            shutil.rmtree(tmp_dir, ignore_errors=True)
+        for d in (tmp_dir, merged_dir):
+            if d.exists():
+                shutil.rmtree(d, ignore_errors=True)
 
 
 def main() -> int:
@@ -127,8 +140,8 @@ def main() -> int:
     p_stage.add_argument("--limit", type=int, default=1, help="Number of products (default 1)")
     p_stage.add_argument("--gh-job-dir", type=Path, default=None, help="Override gh_job directory")
 
-    p_ing = sub.add_parser("ingest", help="Verify and import downloaded affiliate-videos-bundle zip/folder")
-    p_ing.add_argument("source", type=str, help="Path to downloaded affiliate-videos-bundle.zip or extracted folder")
+    p_ing = sub.add_parser("ingest", help="Verify and import downloaded affiliate-videos-bundle or per-style render-*.zip files")
+    p_ing.add_argument("source", nargs="+", type=str, help="One or more zip/folder paths to ingest")
     p_ing.add_argument("--keep-gh-job", action="store_true", help="Do not delete gh_job/ after ingest")
     p_ing.add_argument("--gh-job-dir", type=Path, default=None, help="Override gh_job directory")
 
