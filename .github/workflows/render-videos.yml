@@ -5,6 +5,7 @@ on:
     branches: [main, master, render-trigger]
     paths:
       - 'gh_job/batch_manifest.json'
+      - 'kaggle/pipeline_runner.py'
   workflow_dispatch:
     inputs:
       concurrency:

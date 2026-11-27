@@ -109,6 +109,9 @@ def _render_remotion_video(
     props_path: Path,
     concurrency: int = 4,
 ) -> None:
+    out_mp4 = out_mp4.resolve()
+    bundle_dir = bundle_dir.resolve()
+    props_path = props_path.resolve()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     gl_candidates = ["swangle", "angle", "swiftshader"] if os.name != "nt" else ["angle", "swiftshader"]
 
@@ -220,6 +223,16 @@ def run_pipeline(
 ) -> dict[str, Any]:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
+
+    work_dir = work_dir.resolve()
+    out_dir = out_dir.resolve()
+    models_dir = models_dir.resolve()
+    if voice_pack_dir is not None:
+        voice_pack_dir = voice_pack_dir.resolve()
+    if remotion_dir_override is not None:
+        remotion_dir_override = remotion_dir_override.resolve()
+    if assets_dir_override is not None:
+        assets_dir_override = assets_dir_override.resolve()
 
     manifest_path = work_dir / "batch_manifest.json"
     if not manifest_path.is_file():
