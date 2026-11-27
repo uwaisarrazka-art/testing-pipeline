@@ -11,7 +11,7 @@ on:
       concurrency:
         description: 'Remotion render concurrency per runner'
         required: false
-        default: '4'
+        default: '2'
 
 permissions:
   contents: read
@@ -80,7 +80,7 @@ jobs:
             --assets-dir assets \
             --out-dir gh_out \
             --style ${{ matrix.style }} \
-            --concurrency ${{ github.event.inputs.concurrency || '4' }}
+            --concurrency ${{ github.event.inputs.concurrency || '2' }}
 
       - name: Upload style artifact
         uses: actions/upload-artifact@v4

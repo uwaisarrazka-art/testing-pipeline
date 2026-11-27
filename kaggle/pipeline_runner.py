@@ -113,6 +113,7 @@ def _render_remotion_video(
     bundle_dir = bundle_dir.resolve()
     props_path = props_path.resolve()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    effective_concurrency = max(1, min(int(concurrency), os.cpu_count() or 2))
     gl_candidates = ["swangle", "angle", "swiftshader"] if os.name != "nt" else ["angle", "swiftshader"]
 
     last_err = ""
@@ -125,7 +126,7 @@ def _render_remotion_video(
             comp_id,
             str(out_mp4),
             f"--props={props_path}",
-            f"--concurrency={concurrency}",
+            f"--concurrency={effective_concurrency}",
             "--codec=h264",
             "--crf=20",
             f"--gl={gl_mode}",
@@ -134,7 +135,11 @@ def _render_remotion_video(
         if res.returncode == 0 and out_mp4.is_file() and out_mp4.stat().st_size > 50_000:
             print(f"[render] Success ({gl_mode}): {out_mp4.name} ({out_mp4.stat().st_size // 1024} KB)")
             return
-        last_err = f"gl={gl_mode} exit={res.returncode}\nSTDOUT:\n{res.stdout[-600:]}\nSTDERR:\n{res.stderr[-600:]}"
+        last_err = (
+            f"gl={gl_mode} exit={res.returncode}\n"
+            f"STDOUT:\n{res.stdout[-1500:]}\n"
+            f"STDERR:\n{res.stderr[:2500]}"
+        )
         print(f"[render] Attempt failed ({gl_mode}), trying next GL backend...")
 
     raise RuntimeError(f"Remotion render failed for {comp_id} -> {out_mp4.name}\n{last_err}")
