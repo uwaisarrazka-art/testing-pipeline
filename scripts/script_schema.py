@@ -216,6 +216,65 @@ def format_description_txt(product_meta: dict[str, Any], style_obj: dict[str, An
     return "\n".join(lines)
 
 
+def format_manual_upload_txt(
+    script_data: dict[str, Any],
+    saved_mp4s: list[str] | None = None,
+) -> str:
+    """Create a single copy-paste-ready UPLOAD_MANUAL.txt per product with product link + all 3 captions."""
+    title = str(script_data.get("title", "")).strip()
+    item_id = str(script_data.get("itemId", "")).strip()
+    price = str(script_data.get("priceDisplay", "-")).strip()
+    rating = script_data.get("rating", "-")
+    sold = script_data.get("soldCount", "-")
+    product_url = str(script_data.get("productUrl", "") or "-").strip()
+    affiliate_url = str(script_data.get("affiliateUrl", "") or "").strip()
+
+    lines = [
+        "======================================================================",
+        "PANDUAN UPLOAD MANUAL — 1 PRODUK (LINK + 3 CAPTION SIAP COPAS)",
+        "======================================================================",
+        f"PRODUK   : {title}",
+        f"ITEM ID  : {item_id}",
+        f"HARGA    : {price}",
+        f"RATING   : {rating} ★ | TERJUAL: {sold}+",
+        "",
+        "[LINK PRODUK SHOPEE]",
+        product_url,
+    ]
+    if affiliate_url:
+        lines.extend(["", "[LINK AFFILIATE]", affiliate_url])
+
+    styles = script_data.get("styles", [])
+    for idx, st in enumerate(styles, start=1):
+        desc = st.get("description", {})
+        mp4_name = f"{st.get('outputBasename', '')}.mp4"
+        if saved_mp4s:
+            for m in saved_mp4s:
+                if st.get("fileSuffix", "") and st["fileSuffix"] in m:
+                    mp4_name = m
+                    break
+        lines.extend(
+            [
+                "",
+                "----------------------------------------------------------------------",
+                f"VIDEO {idx} — {st.get('styleLabel', st.get('styleId', ''))}",
+                f"FILE VIDEO : {mp4_name}",
+                "----------------------------------------------------------------------",
+                "[JUDUL]",
+                str(desc.get("title", "")).strip(),
+                "",
+                "[CAPTION SIAP COPAS]",
+                str(desc.get("fullText", "")).strip(),
+                "",
+                "[HASHTAGS]",
+                str(desc.get("hashtags", "")).strip(),
+            ]
+        )
+
+    lines.append("")
+    return "\n".join(lines)
+
+
 def load_and_validate_script_file(path: Path) -> tuple[dict[str, Any], list[str]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     ok, errs = validate_enhanced_scripts(data)

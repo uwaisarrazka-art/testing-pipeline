@@ -62,6 +62,8 @@ def test_anti_duplicate_registry_and_physical_files() -> None:
         reg_path = tmp_dir / "registry.json"
 
         # Case 1: Registry marks 18266314619 as rendered -> scan must skip it
+        cfg_case1 = dict(cfg)
+        cfg_case1["outputDir"] = str(tmp_dir / "out_case1")
         save_registry(
             reg_path,
             {
@@ -75,7 +77,7 @@ def test_anti_duplicate_registry_and_physical_files() -> None:
                 },
             },
         )
-        res = scan_downloads(cfg, registry_path=reg_path, probe_videos=False, persist_registry=False)
+        res = scan_downloads(cfg_case1, registry_path=reg_path, probe_videos=False, persist_registry=False)
         target = [p for p in res["products"] if p["itemId"] == "18266314619"][0]
         assert target["status"] == "rendered" and not target["eligible"]
 

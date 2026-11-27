@@ -27,6 +27,7 @@ from scripts.scan_and_prepare import (
     save_registry,
     scan_downloads,
 )
+from scripts.script_schema import format_manual_upload_txt
 
 MIN_RENDERED_MP4_BYTES = 150 * 1024
 
@@ -340,11 +341,19 @@ def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path) -> int:
             )
 
         if len(saved_mp4s) == 3:
+            # Generate consolidated UPLOAD_MANUAL.txt (product link + all 3 captions) inside product subfolder
+            script_file = state_root / "scripts" / f"{item_id}_scripts_enhanced.json"
+            if script_file.is_file():
+                script_data = json.loads(script_file.read_text(encoding="utf-8"))
+                manual_txt = format_manual_upload_txt(script_data, saved_mp4s=saved_mp4s)
+                (dest_dir / "UPLOAD_MANUAL.txt").write_text(manual_txt, encoding="utf-8")
+
             reg_products[item_id] = {
                 "category": category,
                 "folderName": folder_name,
                 "status": "rendered",
                 "outputs": saved_mp4s,
+                "manualUploadTxt": str(dest_dir / "UPLOAD_MANUAL.txt"),
                 "outputDir": str(dest_dir),
                 "scriptSource": prod.get("scriptSource", "unknown"),
                 "renderedAt": now_iso(),
