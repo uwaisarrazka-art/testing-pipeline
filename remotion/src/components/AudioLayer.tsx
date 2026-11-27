@@ -1,14 +1,17 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Audio, Sequence, interpolate } from 'remotion';
-import { AudioProps, VideoSegmentProp } from '../types';
+import { AudioProps, VideoSegmentProp, WordTimingProp } from '../types';
 import { resolveAssetSrc } from './SmartMedia';
+import { extractKeywordCallouts } from './keywordMatcher';
 
 export const AudioLayer: React.FC<{
   audio: AudioProps;
   segments: VideoSegmentProp[];
+  words?: WordTimingProp[];
   durationInFrames: number;
-}> = ({ audio, segments, durationInFrames }) => {
+}> = ({ audio, segments, words = [], durationInFrames }) => {
   const baseBgmVol = Math.min(0.45, Math.max(0.05, audio.bgmVolume || 0.14));
+  const callouts = useMemo(() => extractKeywordCallouts(words), [words]);
 
   return (
     <>
@@ -36,6 +39,7 @@ export const AudioLayer: React.FC<{
         />
       ) : null}
 
+      {/* Segment transition SFX */}
       {segments.map((seg) => {
         const sfxKey = seg.sfxName;
         if (!sfxKey || !audio.sfxMap || !audio.sfxMap[sfxKey]) return null;
@@ -43,7 +47,22 @@ export const AudioLayer: React.FC<{
         if (!sfxSrc) return null;
         return (
           <Sequence key={`sfx-${seg.id}`} from={seg.startFrame} durationInFrames={28}>
-            <Audio src={resolveAssetSrc(sfxSrc)} volume={0.26} />
+            <Audio src={resolveAssetSrc(sfxSrc)} volume={0.24} />
+          </Sequence>
+        );
+      })}
+
+      {/* Word-triggered visual callout micro-SFX */}
+      {callouts.map((c) => {
+        const sfxSrc = audio.sfxMap?.[c.sfx];
+        if (!sfxSrc) return null;
+        return (
+          <Sequence
+            key={`csfx-${c.id}`}
+            from={Math.max(0, c.startFrame)}
+            durationInFrames={24}
+          >
+            <Audio src={resolveAssetSrc(sfxSrc)} volume={0.22} />
           </Sequence>
         );
       })}

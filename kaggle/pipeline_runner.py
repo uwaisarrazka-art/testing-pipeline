@@ -222,6 +222,7 @@ def run_pipeline(
     concurrency: int = 4,
     sample_video_only: bool = False,
     style_filter: str = "all",
+    product_filter: str | None = None,
     voice_pack_dir: Path | None = None,
     remotion_dir_override: Path | None = None,
     assets_dir_override: Path | None = None,
@@ -249,6 +250,8 @@ def run_pipeline(
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     products = manifest.get("products", [])
+    if product_filter:
+        products = [p for p in products if str(p.get("itemId")) == str(product_filter)]
     if not products:
         print("[pipeline] No products in batch_manifest.json. Nothing to do.")
         return {"renderedProducts": [], "totalVideos": 0}
@@ -513,9 +516,15 @@ def run_pipeline(
                 concurrency=concurrency,
             )
 
-    # 7. Write descriptions_summary.csv and batch_report.json (or per-style filenames when matrix-rendering)
-    csv_filename = "descriptions_summary.csv" if style_filter == "all" else f"descriptions_summary_{style_filter}.csv"
-    report_filename = "batch_report.json" if style_filter == "all" else f"batch_report_{style_filter}.json"
+    # 7. Write descriptions_summary.csv and batch_report.json (or per-product/style filenames when matrix-rendering)
+    suffix_parts = []
+    if product_filter:
+        suffix_parts.append(str(product_filter))
+    if style_filter != "all":
+        suffix_parts.append(style_filter)
+    file_suffix = ("_" + "_".join(suffix_parts)) if suffix_parts else ""
+    csv_filename = f"descriptions_summary{file_suffix}.csv"
+    report_filename = f"batch_report{file_suffix}.json"
 
     csv_path = out_dir / csv_filename
     if csv_rows:
@@ -551,6 +560,7 @@ def main() -> int:
     parser.add_argument("--assets-dir", type=Path, default=None, help="Override path to assets/ folder")
     parser.add_argument("--voice-pack-dir", type=Path, default=None, help="Override path to pre-generated voice pack(s)")
     parser.add_argument("--style", type=str, default="all", choices=["all", "gaya1_pov", "gaya2_racun", "gaya3_listicle"], help="Render all styles or a single style")
+    parser.add_argument("--product", type=str, default=None, help="Optional single itemId filter for matrix parallel render")
     parser.add_argument("--local-preview", action="store_true", help="Render still previews locally")
     parser.add_argument("--sample-video", action="store_true", help="In local-preview mode, also render 1 full sample video")
     parser.add_argument("--tts-engine", type=str, default=None, help="Override TTS engine (auto|piper|mms|preview_stub)")
@@ -567,6 +577,7 @@ def main() -> int:
         concurrency=args.concurrency,
         sample_video_only=args.sample_video,
         style_filter=args.style,
+        product_filter=args.product,
         voice_pack_dir=args.voice_pack_dir,
         remotion_dir_override=args.remotion_dir,
         assets_dir_override=args.assets_dir,

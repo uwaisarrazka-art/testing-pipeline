@@ -13,21 +13,21 @@ STYLE_SPECS: list[dict[str, Any]] = [
         "compositionId": "Style1PovUgc",
         "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
         "fileSuffix": "Gaya1_POV_Storytelling",
-        "ttsSpeed": 0.97,
+        "ttsSpeed": 1.06,
     },
     {
         "styleId": "gaya2_racun",
         "compositionId": "Style2FlashPromo",
         "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
         "fileSuffix": "Gaya2_Racun_Shopee",
-        "ttsSpeed": 1.07,
+        "ttsSpeed": 1.15,
     },
     {
         "styleId": "gaya3_listicle",
         "compositionId": "Style3EditorialListicle",
         "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
         "fileSuffix": "Gaya3_Listicle_3_Alasan",
-        "ttsSpeed": 1.01,
+        "ttsSpeed": 1.09,
     },
 ]
 

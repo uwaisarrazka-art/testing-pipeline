@@ -1,11 +1,10 @@
-name: Render Affiliate Videos (3 Styles Parallel)
+name: Render Affiliate Videos (Dynamic Parallel Matrix)
 
 on:
   push:
     branches: [main, master, render-trigger]
     paths:
       - 'gh_job/batch_manifest.json'
-      - 'kaggle/pipeline_runner.py'
   workflow_dispatch:
     inputs:
       concurrency:
@@ -17,22 +16,50 @@ permissions:
   contents: read
 
 jobs:
-  render:
-    name: Render (${{ matrix.style }})
+  prepare:
+    name: Build Render Matrix
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        style: [gaya1_pov, gaya2_racun, gaya3_listicle]
-
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check staged job exists
+      - name: Generate (product x style) matrix from gh_job/batch_manifest.json
+        id: gen
         run: |
-          test -f gh_job/batch_manifest.json || (echo "Missing gh_job/batch_manifest.json. Run scripts/github_runner.py stage first." && exit 1)
+          python3 - << 'EOF'
+          import json, os
+          from pathlib import Path
+
+          mpath = Path("gh_job/batch_manifest.json")
+          assert mpath.is_file(), "Missing gh_job/batch_manifest.json"
+          manifest = json.loads(mpath.read_text(encoding="utf-8"))
+          styles = ["gaya1_pov", "gaya2_racun", "gaya3_listicle"]
+          items = []
+          for p in manifest.get("products", []):
+              iid = str(p["itemId"])
+              for s in styles:
+                  items.append({"itemId": iid, "style": s})
+          assert items, "No products found in batch_manifest.json"
+          matrix_json = json.dumps({"include": items})
+          print(f"Planned {len(items)} parallel render jobs: {matrix_json}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"matrix={matrix_json}\n")
+          EOF
+
+  render:
+    name: Render (${{ matrix.itemId }} / ${{ matrix.style }})
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
@@ -70,7 +97,7 @@ jobs:
         working-directory: remotion
         run: npx remotion browser ensure
 
-      - name: Render ${{ matrix.style }}
+      - name: Render ${{ matrix.itemId }} (${{ matrix.style }})
         env:
           PYTHONUNBUFFERED: '1'
         run: |
@@ -79,13 +106,14 @@ jobs:
             --remotion-dir remotion \
             --assets-dir assets \
             --out-dir gh_out \
+            --product ${{ matrix.itemId }} \
             --style ${{ matrix.style }} \
             --concurrency ${{ github.event.inputs.concurrency || '2' }}
 
       - name: Upload style artifact
         uses: actions/upload-artifact@v4
         with:
-          name: render-${{ matrix.style }}
+          name: render-${{ matrix.itemId }}-${{ matrix.style }}
           path: gh_out/
           retention-days: 7
 
@@ -97,7 +125,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download all rendered styles
+      - name: Download all rendered videos
         uses: actions/download-artifact@v4
         with:
           pattern: render-*

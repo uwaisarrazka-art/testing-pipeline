@@ -33,27 +33,28 @@ def cmd_stage(cfg: dict[str, Any], args: argparse.Namespace) -> int:
         force_ids=force_set,
         target_product_id=args.product,
     )
-    manifest = build_batch_manifest(scan_res, limit=args.limit)
+    effective_limit = 999 if getattr(args, "all", False) else args.limit
+    manifest = build_batch_manifest(scan_res, limit=effective_limit)
     if manifest["selectedCount"] == 0:
         print("[stage] No eligible pending products matched. Use --force <itemId> to re-render an existing product.")
         return 1
 
-    prod = manifest["products"][0]
-    item_id = str(prod["itemId"])
-    voice_pack_src = Path(cfg["stateDir"]) / "voices" / item_id
-    if not (voice_pack_src / "voice_timings.json").is_file():
-        raise FileNotFoundError(
-            f"Pre-generated Colab voice pack not found for {item_id} at {voice_pack_src}.\n"
-            f"Run:\n"
-            f"  1) python scripts/voice_pack_manager.py export --product {item_id}\n"
-            f"  2) Run colab/generate_voice_f5tts.ipynb in Google Colab\n"
-            f"  3) python scripts/voice_pack_manager.py import <downloaded_voice_pack_{item_id}.zip>"
-        )
-    validate_voice_pack_dir(voice_pack_src, expected_item_id=item_id)
-
-    script_src = Path(cfg["stateDir"]) / "scripts" / f"{item_id}_scripts_enhanced.json"
-    if not script_src.is_file():
-        raise FileNotFoundError(f"Enhanced scripts missing: {script_src}")
+    # Validate all selected products before writing gh_job/
+    for prod in manifest["products"]:
+        item_id = str(prod["itemId"])
+        voice_pack_src = Path(cfg["stateDir"]) / "voices" / item_id
+        if not (voice_pack_src / "voice_timings.json").is_file():
+            raise FileNotFoundError(
+                f"Pre-generated Colab voice pack not found for {item_id} at {voice_pack_src}.\n"
+                f"Run:\n"
+                f"  1) python scripts/voice_pack_manager.py export --all-pending\n"
+                f"  2) Run colab/generate_voice_f5tts.ipynb in Google Colab\n"
+                f"  3) python scripts/voice_pack_manager.py import <downloaded_voice_pack_batch.zip>"
+            )
+        validate_voice_pack_dir(voice_pack_src, expected_item_id=item_id)
+        script_src = Path(cfg["stateDir"]) / "scripts" / f"{item_id}_scripts_enhanced.json"
+        if not script_src.is_file():
+            raise FileNotFoundError(f"Enhanced scripts missing: {script_src}")
 
     gh_job_dir = Path(args.gh_job_dir) if args.gh_job_dir else (PROJECT_ROOT / "gh_job")
     if gh_job_dir.exists():
@@ -67,23 +68,33 @@ def cmd_stage(cfg: dict[str, Any], args: argparse.Namespace) -> int:
 
     scripts_dst = gh_job_dir / "scripts_enhanced"
     scripts_dst.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(script_src, scripts_dst / script_src.name)
 
-    vp_dst = gh_job_dir / "voice_packs" / item_id
-    shutil.copytree(voice_pack_src, vp_dst)
+    staged_ids: list[str] = []
+    for prod in manifest["products"]:
+        item_id = str(prod["itemId"])
+        script_src = Path(cfg["stateDir"]) / "scripts" / f"{item_id}_scripts_enhanced.json"
+        shutil.copy2(script_src, scripts_dst / script_src.name)
 
-    media_dst = gh_job_dir / "products" / item_id / "media"
-    src_dir = Path(prod["sourceDir"])
-    media = prod["media"]
-    for m in media["photos"] + media["productVideos"] + media["reviewVideos"]:
-        src_file = src_dir / m["relPath"]
-        if src_file.is_file():
-            dst_file = media_dst / m["relPath"]
-            dst_file.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src_file, dst_file)
+        voice_pack_src = Path(cfg["stateDir"]) / "voices" / item_id
+        vp_dst = gh_job_dir / "voice_packs" / item_id
+        shutil.copytree(voice_pack_src, vp_dst)
 
-    print(f"[stage] Staged GitHub Actions job for {item_id} -> {gh_job_dir} ({_dir_size_mb(gh_job_dir):.2f} MB)")
-    print("[stage] Next: git add . && git commit -m \"Render " + item_id + "\" && git push")
+        media_dst = gh_job_dir / "products" / item_id / "media"
+        src_dir = Path(prod["sourceDir"])
+        media = prod["media"]
+        for m in media["photos"] + media["productVideos"] + media["reviewVideos"]:
+            src_file = src_dir / m["relPath"]
+            if src_file.is_file():
+                dst_file = media_dst / m["relPath"]
+                dst_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, dst_file)
+        staged_ids.append(item_id)
+
+    print(
+        f"[stage] Staged GitHub Actions job for {len(staged_ids)} product(s) "
+        f"({', '.join(staged_ids)}) -> {gh_job_dir} ({_dir_size_mb(gh_job_dir):.2f} MB)"
+    )
+    print('[stage] Next: git add . && git commit -m "Render batch" && git push')
     return 0
 
 
@@ -138,6 +149,7 @@ def main() -> int:
     p_stage.add_argument("--product", type=str, default=None, help="Target itemId")
     p_stage.add_argument("--force", action="append", default=[], help="Force re-render for already rendered itemId")
     p_stage.add_argument("--limit", type=int, default=1, help="Number of products (default 1)")
+    p_stage.add_argument("--all", action="store_true", help="Stage all eligible pending products")
     p_stage.add_argument("--gh-job-dir", type=Path, default=None, help="Override gh_job directory")
 
     p_ing = sub.add_parser("ingest", help="Verify and import downloaded affiliate-videos-bundle or per-style render-*.zip files")

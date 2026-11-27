@@ -1,4 +1,4 @@
-"""Export voice generation jobs for Google Colab (F5-TTS-Indo) and import finished voice_pack_<itemId>.zip locally."""
+"""Export single or batch voice generation jobs for Google Colab (F5-TTS-Indo) and import finished voice_pack zip(s) locally."""
 
 from __future__ import annotations
 
@@ -119,15 +119,6 @@ def validate_voice_pack_dir(pack_dir: Path, expected_item_id: str | None = None)
 
 
 def cmd_export(cfg: dict[str, Any], args: argparse.Namespace) -> int:
-    item_id = _resolve_target_item_id(cfg, args.product)
-    script_path = Path(cfg["stateDir"]) / "scripts" / f"{item_id}_scripts_enhanced.json"
-    if not script_path.is_file():
-        raise FileNotFoundError(f"Enhanced script file not found: {script_path}")
-
-    _, errs = load_and_validate_script_file(script_path)
-    if errs:
-        raise ValueError(f"Script validation errors for {item_id}: {errs}")
-
     voice_file, voice_txt = _find_voice_sample(Path(cfg["assetsDir"]), args.voice)
     voice_dur = _probe_audio_duration(voice_file)
     if voice_dur < 1.5:
@@ -135,8 +126,51 @@ def cmd_export(cfg: dict[str, Any], args: argparse.Namespace) -> int:
 
     out_dir = Path(cfg["stagingDir"]) / "colab_upload"
     out_dir.mkdir(parents=True, exist_ok=True)
-    zip_path = out_dir / f"voice_job_{item_id}.zip"
+    scripts_dir = Path(cfg["stateDir"]) / "scripts"
 
+    if getattr(args, "all_pending", False):
+        scan_res = scan_downloads(cfg, probe_videos=False, persist_registry=False)
+        pending_ids = [
+            str(p["itemId"])
+            for p in scan_res["products"]
+            if p["eligible"] and p["hasEnhancedScripts"]
+        ]
+        if not pending_ids:
+            raise RuntimeError("No eligible pending products with enhanced scripts found.")
+
+        validated_scripts: list[tuple[str, Path]] = []
+        for iid in pending_ids:
+            sp = scripts_dir / f"{iid}_scripts_enhanced.json"
+            _, errs = load_and_validate_script_file(sp)
+            if errs:
+                raise ValueError(f"Script validation errors for {iid}: {errs}")
+            validated_scripts.append((iid, sp))
+
+        zip_path = out_dir / f"voice_job_batch_{len(validated_scripts)}products.zip"
+        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for iid, sp in validated_scripts:
+                zf.write(sp, f"scripts/{sp.name}")
+            zf.write(voice_file, f"ref_audio{voice_file.suffix.lower()}")
+            if voice_txt is not None:
+                zf.write(voice_txt, "ref.txt")
+
+        print(f"[export-batch] Created Colab batch job -> {zip_path} ({zip_path.stat().st_size / 1024:.1f} KB)")
+        print(f"[export-batch] Included {len(validated_scripts)} products ({len(validated_scripts)*3} voiceovers):")
+        for iid, sp in validated_scripts:
+            print(f"  - {iid}: {sp.name}")
+        print(f"[export-batch] Included voice: {voice_file.name} ({voice_dur:.2f}s)")
+        return 0
+
+    item_id = _resolve_target_item_id(cfg, args.product)
+    script_path = scripts_dir / f"{item_id}_scripts_enhanced.json"
+    if not script_path.is_file():
+        raise FileNotFoundError(f"Enhanced script file not found: {script_path}")
+
+    _, errs = load_and_validate_script_file(script_path)
+    if errs:
+        raise ValueError(f"Script validation errors for {item_id}: {errs}")
+
+    zip_path = out_dir / f"voice_job_{item_id}.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.write(script_path, "scripts_enhanced.json")
         zf.write(voice_file, f"ref_audio{voice_file.suffix.lower()}")
@@ -171,21 +205,25 @@ def cmd_import(cfg: dict[str, Any], args: argparse.Namespace) -> int:
         else:
             raise ValueError(f"Expected .zip file or directory, got: {src}")
 
-        timings_candidates = list(src_dir.rglob("voice_timings.json"))
+        timings_candidates = sorted(src_dir.rglob("voice_timings.json"))
         if not timings_candidates:
             raise FileNotFoundError(f"voice_timings.json not found inside {src}")
-        pack_root = timings_candidates[0].parent
 
-        data = validate_voice_pack_dir(pack_root)
-        item_id = str(data["itemId"])
-        dest_dir = Path(cfg["stateDir"]) / "voices" / item_id
-        if dest_dir.exists():
-            shutil.rmtree(dest_dir)
-        shutil.copytree(pack_root, dest_dir)
+        imported_count = 0
+        for tpath in timings_candidates:
+            pack_root = tpath.parent
+            data = validate_voice_pack_dir(pack_root)
+            item_id = str(data["itemId"])
+            dest_dir = Path(cfg["stateDir"]) / "voices" / item_id
+            if dest_dir.exists():
+                shutil.rmtree(dest_dir)
+            shutil.copytree(pack_root, dest_dir)
+            imported_count += 1
+            print(f"[import] Validated & saved voice pack for {item_id} -> {dest_dir}")
+            for sid, info in data["styles"].items():
+                print(f"  - {sid}: {info['voFilename']} ({info['durationSec']}s, {len(info['words'])} words)")
 
-        print(f"[import] Validated & saved voice pack for {item_id} -> {dest_dir}")
-        for sid, info in data["styles"].items():
-            print(f"  - {sid}: {info['voFilename']} ({info['durationSec']}s, {len(info['words'])} words)")
+        print(f"[import] Total imported voice packs: {imported_count}")
         return 0
     finally:
         if tmp_extract.exists():
@@ -199,10 +237,11 @@ def main() -> int:
 
     p_exp = sub.add_parser("export", help="Export scripts + voice sample zip for Google Colab")
     p_exp.add_argument("--product", type=str, default=None, help="Target itemId")
+    p_exp.add_argument("--all-pending", action="store_true", help="Bundle ALL eligible pending products into one batch zip")
     p_exp.add_argument("--voice", type=Path, default=None, help="Explicit path to reference voice audio")
 
-    p_imp = sub.add_parser("import", help="Import finished voice_pack_<itemId>.zip from Google Colab")
-    p_imp.add_argument("source", type=str, help="Path to voice_pack_<itemId>.zip or extracted folder")
+    p_imp = sub.add_parser("import", help="Import finished voice_pack zip (single or batch) from Google Colab")
+    p_imp.add_argument("source", type=str, help="Path to voice_pack_*.zip or extracted folder")
 
     args = parser.parse_args()
     cfg = load_config(args.config)
