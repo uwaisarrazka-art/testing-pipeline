@@ -1,5 +1,7 @@
 export type StyleId = 'gaya1_pov' | 'gaya2_racun' | 'gaya3_listicle';
 
+export type LayoutMode = 'fullscreen' | 'framed';
+
 export type SegmentRole = 'hook' | 'problem' | 'feature' | 'proof' | 'cta';
 
 export type SegmentMediaKind = 'video' | 'image';
@@ -13,8 +15,12 @@ export type VideoSegmentProp = {
   bulletPoints: string[];
   mediaType: SegmentMediaKind;
   mediaSrc: string;
+  mediaWidth?: number;
+  mediaHeight?: number;
   secondaryMediaType?: SegmentMediaKind;
   secondaryMediaSrc?: string;
+  secondaryMediaWidth?: number;
+  secondaryMediaHeight?: number;
   sfxName?: 'whoosh' | 'pop' | 'chime' | 'ding' | '';
 };
 
@@ -39,6 +45,8 @@ export type AudioProps = {
 export type VideoJobProps = {
   itemId: string;
   styleId: StyleId;
+  layoutMode?: LayoutMode;
+  backdropVariant?: number;
   productTitle: string;
   shortTitle: string;
   priceLabel: string;

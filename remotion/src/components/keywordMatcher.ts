@@ -45,7 +45,141 @@ function matchPhrase(w1: string, w2: string, w3: string): MatchResult | null {
   const pair = `${w1} ${w2}`.trim();
   const triple = `${w1} ${w2} ${w3}`.trim();
 
-  // Capacity patterns: 350ml, 400ml, 500ml, 550ml, 600ml, 800ml, 1000ml, 1500ml, 2000ml
+  // === BEAUTY / LIP SERUM CALLOUTS ===
+  if (w1 === 'bpom' || pair === 'be pom' || w1 === 'halal') {
+    return {
+      category: 'safety',
+      headline: w1 === 'halal' ? 'BPOM & HALAL' : 'RESMI BPOM',
+      sublabel: 'AMAN DIPAKAI HARIAN',
+      sfx: 'chime',
+      dedupKey: 'beauty-bpom',
+    };
+  }
+  if (w1 === 'spf' || pair === 'es pe' || w1 === 'uv' || pair === 'sinar matahari') {
+    return {
+      category: 'safety',
+      headline: 'SPF UV FILTER',
+      sublabel: 'LINDUNGI BIBIR',
+      sfx: 'chime',
+      dedupKey: 'beauty-spf',
+    };
+  }
+  if (pair === 'pink alami' || pair === 'pink merona' || pair === 'berubah warna' || w1 === 'merona') {
+    return {
+      category: 'aesthetic',
+      headline: 'PINK ALAMI',
+      sublabel: 'WARNA NATURAL',
+      sfx: 'chime',
+      dedupKey: 'beauty-pink',
+    };
+  }
+  if (w1 === 'plumpy' || w1 === 'glossy' || w1 === 'berkilau' || pair === 'bibir sehat') {
+    return {
+      category: 'aesthetic',
+      headline: w1 === 'glossy' || w1 === 'berkilau' ? 'GLOSSY GLOW' : 'PLUMPY LIPS',
+      sublabel: 'BIBIR LEMBAP SEHAT',
+      sfx: 'pop',
+      dedupKey: 'beauty-glow',
+    };
+  }
+  if (
+    w1 === 'melembapkan' ||
+    w1 === 'melembabkan' ||
+    w1 === 'lembap' ||
+    w1 === 'lembab' ||
+    w1 === 'hidrasi' ||
+    w1 === 'menghidrasi'
+  ) {
+    return {
+      category: 'leakproof',
+      headline: 'EXTRA MOIST',
+      sublabel: 'HIDRASI MENDALAM',
+      sfx: 'pop',
+      dedupKey: 'beauty-moist',
+    };
+  }
+  if (
+    pair === 'vitamin e' ||
+    pair === 'vitamin c' ||
+    pair === 'vitamin ce' ||
+    w1 === 'kolagen' ||
+    w1 === 'collagen' ||
+    pair === 'salmon dna' ||
+    w1 === 'pdrn'
+  ) {
+    const label =
+      w1 === 'kolagen' || w1 === 'collagen'
+        ? 'COLLAGEN'
+        : w1 === 'pdrn' || pair === 'salmon dna'
+        ? 'SALMON DNA'
+        : pair.includes('c')
+        ? 'VITAMIN C'
+        : 'VITAMIN E';
+    return {
+      category: 'strainer',
+      headline: label,
+      sublabel: 'NUTRISI AKTIF',
+      sfx: 'chime',
+      dedupKey: `beauty-ing-${label}`,
+    };
+  }
+  if (
+    pair === 'ekstrak madu' ||
+    pair === 'minyak mawar' ||
+    pair === 'rose oil' ||
+    pair === 'coconut oil' ||
+    pair === 'minyak kelapa' ||
+    pair === 'camellia oil' ||
+    pair === 'minyak kamelia' ||
+    pair === 'shea butter' ||
+    pair === 'castor oil'
+  ) {
+    return {
+      category: 'strainer',
+      headline: 'NATURAL OIL',
+      sublabel: 'RAWAT BIBIR KERING',
+      sfx: 'chime',
+      dedupKey: 'beauty-oil',
+    };
+  }
+  if (pair === 'empat mililiter' || w1 === '4ml' || pair === '4 ml') {
+    return {
+      category: 'aesthetic',
+      headline: 'NETTO 4 ML',
+      sublabel: 'PRAKTIS & AWET',
+      sfx: 'pop',
+      dedupKey: 'size-4ml',
+    };
+  }
+  if (triple.startsWith('dua koma delapan') || w1 === '2.85gr') {
+    return {
+      category: 'aesthetic',
+      headline: 'NETTO 2.85 GR',
+      sublabel: 'COMPACT TRAVEL',
+      sfx: 'pop',
+      dedupKey: 'size-285',
+    };
+  }
+  if (triple.startsWith('lima koma lima') || w1 === '5.5gr') {
+    return {
+      category: 'aesthetic',
+      headline: 'NETTO 5.5 GR',
+      sublabel: 'ISI LEBIH BANYAK',
+      sfx: 'pop',
+      dedupKey: 'size-55',
+    };
+  }
+  if (pair === 'tujuh hari' || w1 === '7d') {
+    return {
+      category: 'lifestyle',
+      headline: '7D BRIGHT',
+      sublabel: 'CERAHKAN BIBIR',
+      sfx: 'chime',
+      dedupKey: 'beauty-7d',
+    };
+  }
+
+  // === GENERAL / BOTTLE / E-COMMERCE CALLOUTS ===
   const mlMatch =
     w1.match(/^(\d{3,4})ml$/) ||
     (w2 === 'ml' || w2 === 'mili' || w2 === 'mililiter' ? w1.match(/^(\d{3,4})$/) : null);
@@ -64,59 +198,6 @@ function matchPhrase(w1: string, w2: string, w3: string): MatchResult | null {
     }
   }
 
-  // Spoken Indonesian capacities: "empat ratus", "lima ratus", "satu liter", "dua liter"
-  if (triple.includes('dua in satu') || pair === '2in1' || triple === '2 in 1') {
-    return {
-      category: 'capacity',
-      headline: 'SET 2 IN 1',
-      sublabel: '2 LITER + 1 LITER',
-      fillPercent: 92,
-      sfx: 'chime',
-      dedupKey: 'cap-2in1',
-    };
-  }
-  if (pair === '2 liter' || pair === 'dua liter' || w1 === '2l') {
-    return {
-      category: 'capacity',
-      headline: '2 LITER',
-      sublabel: 'HIDRASI SEHARIAN',
-      fillPercent: 95,
-      sfx: 'pop',
-      dedupKey: 'cap-2l',
-    };
-  }
-  if (pair === '1 liter' || pair === 'satu liter' || w1 === '1l') {
-    return {
-      category: 'capacity',
-      headline: '1 LITER',
-      sublabel: 'KAPASITAS BESAR',
-      fillPercent: 78,
-      sfx: 'pop',
-      dedupKey: 'cap-1l',
-    };
-  }
-  if (pair === 'empat ratus' || pair === '400 mili') {
-    return {
-      category: 'capacity',
-      headline: '400 ML',
-      sublabel: 'RINGKAS & PRAKTIS',
-      fillPercent: 48,
-      sfx: 'pop',
-      dedupKey: 'cap-400',
-    };
-  }
-  if (pair === 'lima ratus' || pair === '500 mili') {
-    return {
-      category: 'capacity',
-      headline: '500 ML',
-      sublabel: 'PAS BUAT HARIAN',
-      fillPercent: 58,
-      sfx: 'pop',
-      dedupKey: 'cap-500',
-    };
-  }
-
-  // Safety: BPA Free, Food Grade
   if (pair.includes('bpa free') || w1 === 'bpafree' || pair.includes('bebas bpa')) {
     return {
       category: 'safety',
@@ -126,18 +207,7 @@ function matchPhrase(w1: string, w2: string, w3: string): MatchResult | null {
       dedupKey: 'safety-bpa',
     };
   }
-  if (pair.includes('food grade') || w1 === 'foodgrade') {
-    return {
-      category: 'safety',
-      headline: 'FOOD GRADE',
-      sublabel: 'AMAN DIPAKAI ULANG',
-      sfx: 'chime',
-      dedupKey: 'safety-fg',
-    };
-  }
-
-  // Anti-leak / Anti-tumpah
-  if (pair.includes('anti bocor') || pair.includes('anti tumpah') || w1 === 'bocor' || w1 === 'tumpah') {
+  if (pair.includes('anti bocor') || pair.includes('anti tumpah')) {
     return {
       category: 'leakproof',
       headline: 'ANTI BOCOR',
@@ -146,34 +216,33 @@ function matchPhrase(w1: string, w2: string, w3: string): MatchResult | null {
       dedupKey: 'leakproof',
     };
   }
-
-  // Tea Strainer
-  if (pair.includes('saringan teh') || w1 === 'saringan' || w1 === 'infuser') {
-    return {
-      category: 'strainer',
-      headline: 'SARINGAN TEH',
-      sublabel: 'PRAKTIS & ESTETIK',
-      sfx: 'chime',
-      dedupKey: 'strainer',
-    };
-  }
-
-  // Strap / Portable / Lightweight
-  if (pair.includes('tali gantung') || w1 === 'tali' || w1 === 'portable' || w1 === 'ringan') {
+  if (w1 === 'ringan' || w1 === 'portable') {
     return {
       category: 'portable',
-      headline: w1 === 'ringan' ? 'SUPER RINGAN' : 'PORTABLE STRAP',
+      headline: 'SUPER RINGAN',
       sublabel: 'NYAMAN DIBAWA',
       sfx: 'pop',
       dedupKey: 'portable',
     };
   }
 
-  // Rating 4.9 / 4.8
-  if (w1 === '4.9' || w1 === '4,9' || w1 === '4.8' || w1 === '4,8' || w1 === 'rating') {
+  // Rating 4.9 / 4.8 / 4.7 (digits or spelled out)
+  if (
+    w1 === '4.9' ||
+    w1 === '4,9' ||
+    w1 === '4.8' ||
+    w1 === '4,8' ||
+    w1 === '4.7' ||
+    w1 === '4,7' ||
+    triple === 'empat koma sembilan' ||
+    triple === 'empat koma tujuh' ||
+    w1 === 'rating'
+  ) {
+    const label =
+      triple === 'empat koma tujuh' || w1 === '4.7' || w1 === '4,7' ? '4.7 ★' : '4.9 ★';
     return {
       category: 'rating',
-      headline: w1.startsWith('4') ? `${w1.replace(',', '.')} ★` : 'RATING 4.9 ★',
+      headline: `RATING ${label}`,
       sublabel: 'ULASAN BINTANG 5',
       sfx: 'ding',
       dedupKey: 'rating',
@@ -181,7 +250,15 @@ function matchPhrase(w1: string, w2: string, w3: string): MatchResult | null {
   }
 
   // Sold count
-  if (w1 === 'terjual' || pair === '10 ribu' || pair === 'sepuluh ribu' || w1 === '10rb' || w1 === 'ribuan') {
+  if (
+    w1 === 'terjual' ||
+    pair === '10 ribu' ||
+    pair === 'sepuluh ribu' ||
+    w1 === '10rb' ||
+    w1 === 'ribuan' ||
+    pair === 'puluhan ribu' ||
+    pair === 'ratusan ribu'
+  ) {
     return {
       category: 'sold',
       headline: 'BEST SELLER',
@@ -191,46 +268,7 @@ function matchPhrase(w1: string, w2: string, w3: string): MatchResult | null {
     };
   }
 
-  // Lifestyle
-  if (w1 === 'olahraga' || w1 === 'gym' || w1 === 'sport') {
-    return {
-      category: 'lifestyle',
-      headline: 'SPORT READY',
-      sublabel: 'TEMAN OLAHRAGA',
-      sfx: 'pop',
-      dedupKey: 'life-sport',
-    };
-  }
-  if (w1 === 'sekolah' || w1 === 'kampus' || w1 === 'kantor') {
-    return {
-      category: 'lifestyle',
-      headline: w1.toUpperCase(),
-      sublabel: 'COCOK HARIAN',
-      sfx: 'pop',
-      dedupKey: 'life-daily',
-    };
-  }
-
-  // Aesthetic / Transparent / Motivation
-  if (w1 === 'estetik' || w1 === 'aesthetic' || w1 === 'transparan' || w1 === 'bening' || w1 === 'motivasi') {
-    const labelMap: Record<string, string> = {
-      estetik: 'ESTETIK',
-      aesthetic: 'AESTHETIC',
-      transparan: 'BENING CLEAR',
-      bening: 'BENING CLEAR',
-      motivasi: 'TIME MARKER',
-    };
-    return {
-      category: 'aesthetic',
-      headline: labelMap[w1] || 'ESTETIK',
-      sublabel: w1 === 'motivasi' ? 'PENGINGAT MINUM' : 'DESAIN PREMIUM',
-      sfx: 'chime',
-      dedupKey: 'aesthetic',
-    };
-  }
-
-  // Promo / Price
-  if (w1 === 'promo' || w1 === 'diskon' || w1 === 'murah' || w1 === 'terjangkau') {
+  if (w1 === 'promo' || w1 === 'diskon' || w1 === 'murah' || w1 === 'terjangkau' || w1 === 'hemat') {
     return {
       category: 'promo',
       headline: 'HARGA HEMAT',
@@ -240,7 +278,6 @@ function matchPhrase(w1: string, w2: string, w3: string): MatchResult | null {
     };
   }
 
-  // Cart / Checkout
   if (w1 === 'keranjang' || w1 === 'checkout' || pair === 'check out') {
     return {
       category: 'cart',
@@ -259,8 +296,8 @@ export function extractKeywordCallouts(words: WordTimingProp[]): CalloutEvent[] 
 
   const events: CalloutEvent[] = [];
   const usedKeys = new Set<string>();
-  const COOLDOWN_FRAMES = 44; // ~1.45s minimum spacing so screen stays clean
-  const DURATION_FRAMES = 50; // ~1.65s lifespan with crisp in-out motion
+  const COOLDOWN_FRAMES = 54; // ~1.8s spacing so hero product stays clean
+  const DURATION_FRAMES = 46; // ~1.5s lifespan
   let lastTriggerFrame = -999;
 
   for (let i = 0; i < words.length; i++) {
@@ -269,7 +306,7 @@ export function extractKeywordCallouts(words: WordTimingProp[]): CalloutEvent[] 
     const w2 = normalizeToken(words[i + 1]?.text || '');
     const w3 = normalizeToken(words[i + 2]?.text || '');
 
-    const startFrame = Math.max(8, words[i].startFrame);
+    const startFrame = Math.max(12, words[i].startFrame);
     if (startFrame - lastTriggerFrame < COOLDOWN_FRAMES) continue;
 
     const hit = matchPhrase(w1, w2, w3);
@@ -288,10 +325,11 @@ export function extractKeywordCallouts(words: WordTimingProp[]): CalloutEvent[] 
       sublabel: hit.sublabel,
       fillPercent: hit.fillPercent,
       sfx: hit.sfx,
-      side: events.length % 2 === 0 ? 'right' : 'left',
+      // Always anchor left so it NEVER collides with Shopee/TikTok right-side UI icons
+      side: 'left',
     });
 
-    if (events.length >= 7) break; // keep high impact, never spammy
+    if (events.length >= 6) break;
   }
 
   return events;

@@ -20,6 +20,8 @@ const DEFAULT_AUDIO = {
 const BASE_DEFAULT_PROPS: VideoJobProps = {
   itemId: 'sample',
   styleId: 'gaya1_pov',
+  layoutMode: 'fullscreen',
+  backdropVariant: 0,
   productTitle: 'Sample Product Title',
   shortTitle: 'Sample_Product',
   priceLabel: 'Rp12.349 - Rp23.999',

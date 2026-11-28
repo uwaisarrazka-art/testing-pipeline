@@ -7,7 +7,7 @@ interface SmartMediaProps {
   mediaSrc: string;
   durationFrames: number;
   fitMode?: 'cover' | 'contain';
-  kenBurnsMode?: 'zoomIn' | 'zoomOut' | 'panLeft' | 'panRight';
+  kenBurnsMode?: 'zoomIn' | 'zoomOut' | 'panLeft' | 'panRight' | 'none';
   borderRadius?: number;
   style?: React.CSSProperties;
 }
@@ -33,18 +33,21 @@ export const SmartMedia: React.FC<SmartMediaProps> = ({
   const safeDur = Math.max(15, durationFrames);
   const progress = Math.min(1, Math.max(0, frame / safeDur));
 
-  const scale =
-    kenBurnsMode === 'zoomIn'
-      ? interpolate(progress, [0, 1], [1.0, 1.09])
+  // Keep photo Ken Burns ultra-subtle (max 3%) so product is never cropped
+  const photoScale =
+    kenBurnsMode === 'none'
+      ? 1.0
+      : kenBurnsMode === 'zoomIn'
+      ? interpolate(progress, [0, 1], [1.0, 1.035])
       : kenBurnsMode === 'zoomOut'
-      ? interpolate(progress, [0, 1], [1.09, 1.0])
-      : 1.06;
+      ? interpolate(progress, [0, 1], [1.035, 1.0])
+      : 1.025;
 
-  const translateX =
+  const photoTranslateX =
     kenBurnsMode === 'panLeft'
-      ? interpolate(progress, [0, 1], [16, -16])
+      ? interpolate(progress, [0, 1], [8, -8])
       : kenBurnsMode === 'panRight'
-      ? interpolate(progress, [0, 1], [-16, 16])
+      ? interpolate(progress, [0, 1], [-8, 8])
       : 0;
 
   if (!mediaSrc) {
@@ -71,7 +74,7 @@ export const SmartMedia: React.FC<SmartMediaProps> = ({
         height: '100%',
         overflow: 'hidden',
         borderRadius,
-        backgroundColor: '#0F172A',
+        backgroundColor: '#0B0F19',
         ...style,
       }}
     >
@@ -84,8 +87,8 @@ export const SmartMedia: React.FC<SmartMediaProps> = ({
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: 'blur(26px) brightness(0.45)',
-            transform: 'scale(1.16)',
+            filter: 'blur(26px) brightness(0.42)',
+            transform: 'scale(1.14)',
           }}
         />
       )}
@@ -98,7 +101,7 @@ export const SmartMedia: React.FC<SmartMediaProps> = ({
             width: '100%',
             height: '100%',
             objectFit: fitMode,
-            transform: `scale(${kenBurnsMode === 'zoomOut' ? 1.02 : 1.0})`,
+            objectPosition: 'center center',
           }}
         />
       ) : (
@@ -109,7 +112,8 @@ export const SmartMedia: React.FC<SmartMediaProps> = ({
             width: '100%',
             height: '100%',
             objectFit: fitMode,
-            transform: `scale(${scale}) translateX(${translateX}px)`,
+            objectPosition: 'center center',
+            transform: `scale(${photoScale}) translateX(${photoTranslateX}px)`,
             transformOrigin: 'center center',
           }}
         />

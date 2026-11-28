@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from scripts.tts_normalizer import audit_spoken_text
+
 STYLE_SPECS: list[dict[str, Any]] = [
     {
         "styleId": "gaya1_pov",
@@ -79,11 +81,14 @@ def _contains_undefined(value: Any) -> bool:
     return False
 
 
-def validate_enhanced_scripts(data: dict[str, Any]) -> tuple[bool, list[str]]:
+def validate_enhanced_scripts(data: dict[str, Any], strict_tts: bool | None = None) -> tuple[bool, list[str]]:
     """Validate an enhanced script payload against the required schema."""
     errors: list[str] = []
     if not isinstance(data, dict):
         return False, ["Root payload must be a JSON object."]
+
+    gen_by = str(data.get("generatedBy", "")).lower()
+    enforce_tts_spelling = strict_tts if strict_tts is not None else ("v3" in gen_by or "v4" in gen_by)
 
     if _contains_undefined(data):
         errors.append("Payload contains literal 'undefined' string.")
@@ -156,6 +161,9 @@ def validate_enhanced_scripts(data: dict[str, Any]) -> tuple[bool, list[str]]:
                     errors.append(f"{sp}.role '{seg.get('role')}' invalid.")
                 if len(str(seg.get("spokenText", "")).strip()) < 8:
                     errors.append(f"{sp}.spokenText too short.")
+                elif enforce_tts_spelling:
+                    for tts_err in audit_spoken_text(str(seg.get("spokenText", ""))):
+                        errors.append(f"{sp}.spokenText TTS hazard: {tts_err}")
                 if not str(seg.get("onScreenTitle", "")).strip():
                     errors.append(f"{sp}.onScreenTitle missing.")
                 if not isinstance(seg.get("bulletPoints"), list):
@@ -253,11 +261,16 @@ def format_manual_upload_txt(
                 if st.get("fileSuffix", "") and st["fileSuffix"] in m:
                     mp4_name = m
                     break
+        layout_label = st.get("layoutMode", "")
+        bg_label = st.get("backdropVariant")
+        style_extra = ""
+        if layout_label:
+            style_extra = f" | MODE: {layout_label.upper()}" + (f" (BG #{bg_label})" if bg_label is not None else "")
         lines.extend(
             [
                 "",
                 "----------------------------------------------------------------------",
-                f"VIDEO {idx} — {st.get('styleLabel', st.get('styleId', ''))}",
+                f"VIDEO {idx} — {st.get('styleLabel', st.get('styleId', ''))}{style_extra}",
                 f"FILE VIDEO : {mp4_name}",
                 "----------------------------------------------------------------------",
                 "[JUDUL]",

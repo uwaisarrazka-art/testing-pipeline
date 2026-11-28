@@ -11,46 +11,56 @@ import { fade } from '@remotion/transitions/fade';
 import { slide } from '@remotion/transitions/slide';
 import { loadFont } from '@remotion/google-fonts/PlusJakartaSans';
 import { Sparkles, ShoppingBag, ArrowDownLeft } from 'lucide-react';
-import { VideoJobProps, VideoSegmentProp } from '../types';
-import { SAFE_ZONE, SafeZoneOverlay } from '../components/SafeZone';
-import { AnimatedBackdrop } from '../components/AnimatedBackdrop';
-import { FramedMediaCard } from '../components/FramedMediaCard';
+import { LayoutMode, VideoJobProps, VideoSegmentProp } from '../types';
+import { AnimatedBackdrop, BackdropPalette, resolveBackdropPalette } from '../components/AnimatedBackdrop';
+import { HeroMediaStage } from '../components/HeroMediaStage';
 import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
 
 const { fontFamily: plusJakartaFont } = loadFont('normal', {
-  weights: ['500', '600', '700', '800'],
+  weights: ['600', '700', '800'],
   subsets: ['latin'],
 });
 const FONT_FAMILY = `${plusJakartaFont}, "Segoe UI", sans-serif`;
 
-const TRANSITION_FRAMES = 10;
+const TRANSITION_FRAMES = 9;
 
 const BeautySegmentVisual: React.FC<{
   seg: VideoSegmentProp;
   idx: number;
+  layoutMode: LayoutMode;
+  palette: BackdropPalette;
   hookBadge: string;
   priceLabel: string;
   socialProofLabel: string;
   ctaButtonLabel: string;
-}> = ({ seg, idx, hookBadge, priceLabel, socialProofLabel, ctaButtonLabel }) => {
+}> = ({
+  seg,
+  idx,
+  layoutMode,
+  palette,
+  hookBadge,
+  priceLabel,
+  socialProofLabel,
+  ctaButtonLabel,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const headerSpring = spring({
     frame,
     fps,
-    config: { damping: 16, stiffness: 145 },
+    config: { damping: 16, stiffness: 150 },
   });
-  const headerY = interpolate(headerSpring, [0, 1], [-36, 0]);
-  const headerOp = interpolate(frame, [0, 7], [0, 1], {
+  const headerY = interpolate(headerSpring, [0, 1], [-30, 0]);
+  const headerOp = interpolate(frame, [0, 6], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
   const ctaSpring = spring({
-    frame: Math.max(0, frame - 6),
+    frame: Math.max(0, frame - 5),
     fps,
     config: { damping: 13, stiffness: 170 },
   });
@@ -64,246 +74,211 @@ const BeautySegmentVisual: React.FC<{
       : seg.role === 'proof'
       ? 'REAL REVIEW'
       : seg.mediaType === 'image'
-      ? 'DETAIL ESTETIK'
+      ? 'DETAIL PRODUK'
       : 'LIVE DEMO';
+
+  const displayTitle = seg.role === 'hook' ? hookBadge : seg.onScreenTitle;
+  const subInfo = seg.role === 'proof' ? socialProofLabel : priceLabel;
 
   return (
     <AbsoluteFill>
-      {/* Top Floating Beauty Diary Card inside Safe Zone */}
-      <SafeZoneOverlay style={{ justifyContent: 'space-between' }}>
+      {/* Hero Video / Photo Stage (Fullscreen 0% crop OR Large Framed <=5.5% crop) */}
+      <HeroMediaStage
+        layoutMode={layoutMode}
+        mediaType={seg.mediaType}
+        mediaSrc={seg.mediaSrc}
+        mediaWidth={seg.mediaWidth}
+        mediaHeight={seg.mediaHeight}
+        durationFrames={seg.durationFrames}
+        palette={palette}
+        enterDirection={directions[idx % directions.length]}
+        kenBurnsMode={kenBurnsModes[idx % kenBurnsModes.length]}
+        tagLabel={layoutMode === 'framed' ? mediaTag : undefined}
+        heroTop={312}
+        heroHeight={1165}
+      />
+
+      {/* Top Bold Readable Title Banner */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 108,
+          left: 40,
+          right: 40,
+          opacity: headerOp,
+          transform: `translateY(${headerY}px)`,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          zIndex: 30,
+          pointerEvents: 'none',
+        }}
+      >
         <div
           style={{
-            opacity: headerOp,
-            transform: `translateY(${headerY}px)`,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 10,
-            alignItems: 'flex-start',
-            zIndex: 20,
+            width: '100%',
+            background:
+              layoutMode === 'fullscreen'
+                ? 'linear-gradient(135deg, rgba(16, 12, 18, 0.84) 0%, rgba(28, 18, 26, 0.80) 100%)'
+                : 'linear-gradient(135deg, rgba(255, 251, 248, 0.96) 0%, rgba(254, 242, 246, 0.94) 100%)',
+            backdropFilter: 'blur(12px)',
+            color: layoutMode === 'fullscreen' ? '#FFFFFF' : '#1C1917',
+            padding: '16px 26px',
+            borderRadius: 26,
+            boxShadow: '0 16px 40px rgba(0, 0, 0, 0.42)',
+            border: `2.5px solid ${palette.borderGlow}`,
           }}
         >
-          {seg.role === 'hook' ? (
-            <div
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(255, 250, 245, 0.96) 0%, rgba(254, 242, 232, 0.94) 100%)',
-                color: '#292524',
-                padding: '16px 26px',
-                borderRadius: 26,
-                boxShadow: '0 16px 38px rgba(0, 0, 0, 0.34)',
-                border: '2px solid rgba(224, 122, 95, 0.55)',
-                maxWidth: 850,
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  fontFamily: FONT_FAMILY,
-                  fontSize: 20,
-                  fontWeight: 800,
-                  color: '#C2410C',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  marginBottom: 6,
-                }}
-              >
-                <Sparkles size={20} color="#E07A5F" />
-                <span>Spill Jujur • Beauty Daily</span>
-              </div>
-              <div
-                style={{
-                  fontFamily: FONT_FAMILY,
-                  fontSize: 36,
-                  fontWeight: 800,
-                  lineHeight: 1.2,
-                }}
-              >
-                {hookBadge}
-              </div>
-            </div>
-          ) : (
-            <div
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(255, 251, 245, 0.93) 0%, rgba(255, 244, 234, 0.89) 100%)',
-                backdropFilter: 'blur(14px)',
-                color: '#292524',
-                padding: '16px 24px',
-                borderRadius: 24,
-                boxShadow: '0 16px 36px rgba(0, 0, 0, 0.28)',
-                border: '1.5px solid rgba(253, 186, 116, 0.6)',
-                maxWidth: 850,
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  marginBottom: 6,
-                }}
-              >
-                <span
-                  style={{
-                    width: 10,
-                    height: 10,
-                    borderRadius: '50%',
-                    backgroundColor: '#E07A5F',
-                    display: 'inline-block',
-                  }}
-                />
-                <span
-                  style={{
-                    fontFamily: FONT_FAMILY,
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: '#9A3412',
-                  }}
-                >
-                  {seg.role === 'proof' ? socialProofLabel : priceLabel}
-                </span>
-              </div>
-
-              <div
-                style={{
-                  fontFamily: FONT_FAMILY,
-                  fontSize: 32,
-                  fontWeight: 800,
-                  lineHeight: 1.18,
-                  marginBottom: seg.bulletPoints.length ? 8 : 0,
-                }}
-              >
-                {seg.onScreenTitle}
-              </div>
-
-              {seg.bulletPoints.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => {
-                    const pillOp = interpolate(frame, [4 + bIdx * 6, 10 + bIdx * 6], [0, 1], {
-                      extrapolateLeft: 'clamp',
-                      extrapolateRight: 'clamp',
-                    });
-                    return (
-                      <span
-                        key={bIdx}
-                        style={{
-                          opacity: pillOp,
-                          fontFamily: FONT_FAMILY,
-                          fontSize: 20,
-                          fontWeight: 700,
-                          color: '#7C2D12',
-                          backgroundColor: 'rgba(253, 186, 116, 0.28)',
-                          border: '1px solid rgba(224, 122, 95, 0.45)',
-                          padding: '4px 12px',
-                          borderRadius: 999,
-                        }}
-                      >
-                        ✦ {bp}
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Center-Focused Framed Media Card (not flat full-screen!) */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 235,
-            left: 10,
-            right: 10,
-            height: 830,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <FramedMediaCard
-            mediaType={seg.mediaType}
-            mediaSrc={seg.mediaSrc}
-            secondaryMediaType={seg.secondaryMediaType}
-            secondaryMediaSrc={seg.secondaryMediaSrc}
-            durationFrames={seg.durationFrames}
-            variant="polaroid"
-            enterDirection={directions[idx % directions.length]}
-            kenBurnsMode={kenBurnsModes[idx % kenBurnsModes.length]}
-            tagLabel={mediaTag}
-            pipTagLabel={seg.role === 'proof' ? 'REAL BUYER' : 'CLOSE-UP'}
-            showPip={Boolean(seg.secondaryMediaSrc)}
-            style={{ width: '94%', height: '94%' }}
-          />
-        </div>
-
-        {/* Bottom-left soft luxury CTA pill inside safe zone */}
-        {seg.role === 'cta' ? (
           <div
             style={{
-              alignSelf: 'flex-start',
-              marginBottom: 155,
-              transform: `scale(${interpolate(ctaSpring, [0, 1], [0.78, 1]) * ctaPulse})`,
-              background:
-                'linear-gradient(135deg, rgba(255, 250, 245, 0.97) 0%, rgba(254, 236, 220, 0.95) 100%)',
-              color: '#292524',
-              padding: '15px 24px',
-              borderRadius: 24,
-              border: '2.5px solid #E07A5F',
-              boxShadow: '0 16px 36px rgba(0,0,0,0.42)',
               display: 'flex',
               alignItems: 'center',
-              gap: 14,
-              zIndex: 25,
+              justifyContent: 'space-between',
+              gap: 12,
+              marginBottom: 6,
             }}
           >
             <div
               style={{
-                width: 48,
-                height: 48,
-                borderRadius: 16,
-                background: 'linear-gradient(135deg, #E07A5F 0%, #C2410C 100%)',
-                color: '#FFFFFF',
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
-                justifyContent: 'center',
+                gap: 8,
+                fontFamily: FONT_FAMILY,
+                fontSize: 24,
+                fontWeight: 800,
+                color: layoutMode === 'fullscreen' ? palette.accent : '#BE185D',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
               }}
             >
-              <ShoppingBag size={26} />
+              <Sparkles size={22} color={layoutMode === 'fullscreen' ? palette.accent : '#DB2777'} />
+              <span>{seg.role === 'hook' ? 'Spill Jujur Beauty' : subInfo}</span>
             </div>
-            <div>
-              <div
+            {seg.role === 'hook' && (
+              <span
                 style={{
                   fontFamily: FONT_FAMILY,
-                  fontSize: 26,
+                  fontSize: 24,
                   fontWeight: 800,
-                  color: '#1C1917',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                }}
-              >
-                <ArrowDownLeft size={22} color="#E07A5F" />
-                <span>{ctaButtonLabel}</span>
-              </div>
-              <div
-                style={{
-                  fontFamily: FONT_FAMILY,
-                  fontSize: 21,
-                  fontWeight: 700,
-                  color: '#B45309',
+                  color: '#FFFFFF',
+                  backgroundColor: '#DB2777',
+                  padding: '4px 14px',
+                  borderRadius: 999,
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {priceLabel}
-              </div>
+              </span>
+            )}
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONT_FAMILY,
+              fontSize: seg.role === 'hook' ? 48 : 44,
+              fontWeight: 800,
+              lineHeight: 1.14,
+              letterSpacing: '-0.01em',
+              textShadow:
+                layoutMode === 'fullscreen' ? '0 3px 12px rgba(0,0,0,0.65)' : 'none',
+            }}
+          >
+            {displayTitle}
+          </div>
+
+          {seg.bulletPoints.length > 0 && seg.role !== 'hook' && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 10 }}>
+              {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
+                <span
+                  key={bIdx}
+                  style={{
+                    fontFamily: FONT_FAMILY,
+                    fontSize: 24,
+                    fontWeight: 700,
+                    color: layoutMode === 'fullscreen' ? '#FFF1F2' : '#831843',
+                    backgroundColor:
+                      layoutMode === 'fullscreen'
+                        ? 'rgba(255, 255, 255, 0.14)'
+                        : 'rgba(244, 114, 182, 0.18)',
+                    border: `1.5px solid ${palette.borderGlow}`,
+                    padding: '5px 14px',
+                    borderRadius: 999,
+                  }}
+                >
+                  ✦ {bp}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom-left Bold CTA Card on Final Segment */}
+      {seg.role === 'cta' && (
+        <div
+          style={{
+            position: 'absolute',
+            left: 40,
+            bottom: 480,
+            transform: `scale(${interpolate(ctaSpring, [0, 1], [0.8, 1]) * ctaPulse})`,
+            background: 'linear-gradient(135deg, #FFF7FA 0%, #FFE4EE 100%)',
+            color: '#1C1917',
+            padding: '16px 26px',
+            borderRadius: 24,
+            border: `3px solid ${palette.accent}`,
+            boxShadow: '0 18px 42px rgba(0,0,0,0.52)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 16,
+            zIndex: 35,
+            maxWidth: 820,
+          }}
+        >
+          <div
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: 16,
+              background: 'linear-gradient(135deg, #EC4899 0%, #BE185D 100%)',
+              color: '#FFFFFF',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <ShoppingBag size={30} />
+          </div>
+          <div>
+            <div
+              style={{
+                fontFamily: FONT_FAMILY,
+                fontSize: 32,
+                fontWeight: 800,
+                color: '#1C1917',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+                lineHeight: 1.15,
+              }}
+            >
+              <ArrowDownLeft size={26} color="#BE185D" />
+              <span>{ctaButtonLabel}</span>
+            </div>
+            <div
+              style={{
+                fontFamily: FONT_FAMILY,
+                fontSize: 25,
+                fontWeight: 800,
+                color: '#BE185D',
+                marginTop: 2,
+              }}
+            >
+              {priceLabel} • {socialProofLabel.split('•')[0].trim()}
             </div>
           </div>
-        ) : (
-          <div />
-        )}
-      </SafeZoneOverlay>
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
@@ -318,11 +293,15 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
     priceLabel,
     socialProofLabel,
     ctaButtonLabel,
+    layoutMode = 'fullscreen',
+    backdropVariant,
   } = props;
 
+  const palette = resolveBackdropPalette(backdropVariant, 'beauty');
+
   return (
-    <AbsoluteFill style={{ backgroundColor: '#1C1917' }}>
-      <AnimatedBackdrop theme="beauty" />
+    <AbsoluteFill style={{ backgroundColor: '#140910' }}>
+      <AnimatedBackdrop theme="beauty" variant={backdropVariant} />
       <AudioLayer
         audio={audio}
         segments={segments}
@@ -343,6 +322,8 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
                 <BeautySegmentVisual
                   seg={seg}
                   idx={idx}
+                  layoutMode={layoutMode}
+                  palette={palette}
                   hookBadge={hookBadge}
                   priceLabel={priceLabel}
                   socialProofLabel={socialProofLabel}
@@ -352,9 +333,7 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
               {!isLast && (
                 <TransitionSeries.Transition
                   presentation={
-                    idx % 2 === 0
-                      ? slide({ direction: 'from-right' })
-                      : fade()
+                    idx % 2 === 0 ? slide({ direction: 'from-right' }) : fade()
                   }
                   timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
                 />
@@ -364,19 +343,20 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
         })}
       </TransitionSeries>
 
-      {/* Word-triggered animated visual callouts (400ml, BPA Free, Anti Bocor, etc.) */}
       <KeywordVisualCallout
         words={words}
         theme="beauty"
         fontFamily={FONT_FAMILY}
-        topPx={1160}
+        accentOverride={palette.accent}
+        topPx={1230}
       />
 
       <KaraokeCaptions
         words={words}
         variant="ugc"
         fontFamily={FONT_FAMILY}
-        bottomPx={SAFE_ZONE.BOTTOM + 16}
+        accentColor={palette.accent}
+        bottomPx={310}
       />
     </AbsoluteFill>
   );

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import shutil
@@ -34,6 +35,37 @@ SFX_BY_STYLE_AND_ROLE = {
 }
 
 
+NUM_BACKDROP_VARIANTS = 10
+
+
+def _resolve_layout_and_backdrop(
+    item_id: str,
+    style_id: str,
+    style_idx: int,
+    style_obj: dict[str, Any],
+) -> tuple[str, int]:
+    """Resolve visual layout ('fullscreen' | 'framed') and randomized backdrop variant (0..9)."""
+    explicit_layout = str(style_obj.get("layoutMode", "")).strip().lower()
+    if explicit_layout in ("fullscreen", "framed"):
+        layout_mode = explicit_layout
+    else:
+        # Deterministic 50/50 mix across products so every product gets both fullscreen & framed
+        seed_int = int(hashlib.sha256(f"layout:{item_id}".encode("utf-8")).hexdigest()[:8], 16)
+        layout_mode = "fullscreen" if ((seed_int + style_idx) % 2 == 0) else "framed"
+
+    explicit_bg = style_obj.get("backdropVariant")
+    if isinstance(explicit_bg, int) and 0 <= explicit_bg < NUM_BACKDROP_VARIANTS:
+        backdrop_variant = explicit_bg
+    else:
+        # Shuffled per-product base + coprime stride (3) guarantees 3 distinct backgrounds per product across all 10 variants
+        bg_seed = int(hashlib.sha256(f"backdrop:{item_id}:{style_id}".encode("utf-8")).hexdigest()[:8], 16)
+        base_seed = int(hashlib.sha256(f"backdrop_base:{item_id}".encode("utf-8")).hexdigest()[:8], 16) % NUM_BACKDROP_VARIANTS
+        stride = 3 if (bg_seed % 2 == 0) else 7
+        backdrop_variant = (base_seed + style_idx * stride) % NUM_BACKDROP_VARIANTS
+
+    return layout_mode, backdrop_variant
+
+
 def _pick_media_for_segment(
     prepared: dict[str, list[dict[str, Any]]],
     preferred: str,
@@ -41,49 +73,66 @@ def _pick_media_for_segment(
     seg_idx: int,
     item_id: str,
     media_hint: str | None = None,
-) -> tuple[str, str, str | None, str | None]:
-    """Select distinct primary (and optional split secondary) media from prepared pool."""
+    used_rel_paths: set[str] | None = None,
+) -> dict[str, Any]:
+    """Select distinct high-quality primary (and optional secondary) media with exact dimensions."""
     photos = prepared.get("photos", [])
     prod_vids = prepared.get("productVideos", [])
     rev_vids = prepared.get("reviewVideos", [])
+    used = used_rel_paths if used_rel_paths is not None else set()
+
+    def _entry_to_result(primary: dict[str, Any], secondary: dict[str, Any] | None = None) -> dict[str, Any]:
+        used.add(primary["relPath"])
+        res: dict[str, Any] = {
+            "mediaType": primary["mediaType"],
+            "mediaSrc": f"jobs/{item_id}/media/{primary['relPath']}",
+            "mediaWidth": int(primary.get("width") or 0),
+            "mediaHeight": int(primary.get("height") or 0),
+        }
+        if secondary is not None:
+            res["secondaryMediaType"] = secondary["mediaType"]
+            res["secondaryMediaSrc"] = f"jobs/{item_id}/media/{secondary['relPath']}"
+            res["secondaryMediaWidth"] = int(secondary.get("width") or 0)
+            res["secondaryMediaHeight"] = int(secondary.get("height") or 0)
+        return res
 
     if media_hint:
         for pool in (photos, prod_vids, rev_vids):
             for entry in pool:
                 if entry.get("relPath") == media_hint:
-                    return (
-                        entry["mediaType"],
-                        f"jobs/{item_id}/media/{entry['relPath']}",
-                        None,
-                        None,
-                    )
+                    return _entry_to_result(entry)
 
     all_videos = prod_vids + rev_vids
     fallback_pool = all_videos or photos
     if not fallback_pool:
-        return "image", "", None, None
+        return {"mediaType": "image", "mediaSrc": "", "mediaWidth": 1080, "mediaHeight": 1920}
 
     def pick_from(pool: list[dict[str, Any]], offset: int) -> dict[str, Any]:
-        if not pool:
-            return fallback_pool[(style_idx * 2 + seg_idx + offset) % len(fallback_pool)]
-        return pool[(style_idx * 2 + seg_idx + offset) % len(pool)]
+        active_pool = pool if pool else fallback_pool
+        start = (style_idx * 2 + seg_idx + offset) % len(active_pool)
+        # Prefer an unused clip/photo first so no video repeats the same clip twice
+        for step in range(len(active_pool)):
+            cand = active_pool[(start + step) % len(active_pool)]
+            if cand["relPath"] not in used:
+                return cand
+        return active_pool[start]
 
     if preferred == "product_video":
         primary = pick_from(prod_vids or rev_vids or photos, 0)
-    elif preferred == "review":
+        return _entry_to_result(primary)
+    if preferred == "review":
         primary = pick_from(rev_vids or prod_vids or photos, 0)
-    elif preferred == "photo":
+        return _entry_to_result(primary)
+    if preferred == "photo":
         primary = pick_from(photos or all_videos, 0)
-    elif preferred == "split":
-        primary = pick_from(prod_vids or photos or rev_vids, 0)
-        secondary = pick_from(rev_vids or photos or prod_vids, 1)
-        p_src = f"jobs/{item_id}/media/{primary['relPath']}"
-        s_src = f"jobs/{item_id}/media/{secondary['relPath']}"
-        return primary["mediaType"], p_src, secondary["mediaType"], s_src
-    else:
-        primary = pick_from(fallback_pool, 0)
+        return _entry_to_result(primary)
+    if preferred == "split":
+        primary = pick_from(rev_vids or prod_vids or photos, 0)
+        secondary = pick_from(photos or rev_vids or prod_vids, 1)
+        return _entry_to_result(primary, secondary)
 
-    return primary["mediaType"], f"jobs/{item_id}/media/{primary['relPath']}", None, None
+    primary = pick_from(fallback_pool, 0)
+    return _entry_to_result(primary)
 
 
 def _copy_assets_to_remotion_public(assets_dir: Path, remotion_public: Path) -> None:
@@ -357,19 +406,24 @@ def run_pipeline(
                 vo_res = get_tts().generate_style_voiceover(style_obj, vo_work, vo_wav, fps=fps)
                 vo_public_rel = f"jobs/{item_id}/vo_{style_id}.wav"
 
-            # 4. Map segments to distinct prepared clips/photos
+            # 4. Map segments to distinct top-ranked clips/photos + resolve layoutMode & backdropVariant
+            layout_mode, backdrop_variant = _resolve_layout_and_backdrop(
+                item_id, style_id, s_idx, style_obj
+            )
             sfx_map_for_style = SFX_BY_STYLE_AND_ROLE.get(style_id, {})
             orig_segs = style_obj.get("narrationSegments", [])
             remotion_segments: list[dict[str, Any]] = []
+            used_rel_paths: set[str] = set()
             for seg_idx, seg in enumerate(vo_res["segments"]):
                 hint = orig_segs[seg_idx].get("mediaHint") if seg_idx < len(orig_segs) else None
-                m_type, m_src, sec_type, sec_src = _pick_media_for_segment(
+                picked = _pick_media_for_segment(
                     prepared_media,
                     seg["preferredMedia"],
                     s_idx,
                     seg_idx,
                     item_id,
                     media_hint=hint,
+                    used_rel_paths=used_rel_paths,
                 )
                 seg_payload: dict[str, Any] = {
                     "id": seg["id"],
@@ -378,19 +432,25 @@ def run_pipeline(
                     "durationFrames": seg["durationFrames"],
                     "onScreenTitle": seg["onScreenTitle"],
                     "bulletPoints": seg["bulletPoints"],
-                    "mediaType": m_type,
-                    "mediaSrc": m_src,
+                    "mediaType": picked["mediaType"],
+                    "mediaSrc": picked["mediaSrc"],
+                    "mediaWidth": picked.get("mediaWidth", 0),
+                    "mediaHeight": picked.get("mediaHeight", 0),
                     "sfxName": sfx_map_for_style.get(seg["role"], ""),
                 }
-                if sec_src:
-                    seg_payload["secondaryMediaType"] = sec_type
-                    seg_payload["secondaryMediaSrc"] = sec_src
+                if picked.get("secondaryMediaSrc"):
+                    seg_payload["secondaryMediaType"] = picked["secondaryMediaType"]
+                    seg_payload["secondaryMediaSrc"] = picked["secondaryMediaSrc"]
+                    seg_payload["secondaryMediaWidth"] = picked.get("secondaryMediaWidth", 0)
+                    seg_payload["secondaryMediaHeight"] = picked.get("secondaryMediaHeight", 0)
                 remotion_segments.append(seg_payload)
 
             bgm_src, bgm_vol = BGM_BY_STYLE.get(style_id, ("assets/bgm/bgm_gaya1_lofi.mp3", 0.14))
             props_payload = {
                 "itemId": item_id,
                 "styleId": style_id,
+                "layoutMode": layout_mode,
+                "backdropVariant": backdrop_variant,
                 "productTitle": product.get("title", ""),
                 "shortTitle": product.get("shortTitle", ""),
                 "priceLabel": style_obj["priceLabel"],
@@ -413,6 +473,10 @@ def run_pipeline(
                 "segments": remotion_segments,
                 "words": vo_res["words"],
             }
+            print(
+                f"  -> {style_id}: layout={layout_mode}, backdrop=#{backdrop_variant}, "
+                f"segments={len(remotion_segments)}, dur={vo_res['durationSec']}s"
+            )
 
             props_path = jobs_meta_dir / f"{basename}.props.json"
             props_path.write_text(json.dumps(props_payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -439,6 +503,8 @@ def run_pipeline(
             style_outputs.append(
                 {
                     "styleId": style_id,
+                    "layoutMode": layout_mode,
+                    "backdropVariant": backdrop_variant,
                     "basename": basename,
                     "mp4File": f"{item_id}/{basename}.mp4",
                     "txtFile": f"{item_id}/{basename}.txt",

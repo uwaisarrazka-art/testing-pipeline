@@ -14,6 +14,8 @@ import wave
 from pathlib import Path
 from typing import Any
 
+from scripts.tts_normalizer import normalize_indonesian_tts_text
+
 DEFAULT_PIPER_URL = (
     "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/"
     "vits-piper-id_ID-news_tts-medium.tar.bz2"
@@ -462,7 +464,9 @@ class OfflineIndonesianTTS:
         seg_wavs: list[Path] = []
         for idx, seg in enumerate(segs):
             seg_wav = work_dir / f"seg_{idx:02d}.wav"
-            self.synthesize_segment(seg["spokenText"], seg_wav, speed=speed)
+            raw_tts = str(seg.get("ttsText") or seg["spokenText"])
+            clean_tts = normalize_indonesian_tts_text(raw_tts)
+            self.synthesize_segment(clean_tts, seg_wav, speed=speed)
             seg_wavs.append(seg_wav)
 
         timings_sec, total_sec = _concat_wavs_with_gaps(

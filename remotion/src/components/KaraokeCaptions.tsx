@@ -10,7 +10,7 @@ interface WordChunk {
   endFrame: number;
 }
 
-function buildWordChunks(words: WordTimingProp[], maxWords = 4, maxChars = 24): WordChunk[] {
+function buildWordChunks(words: WordTimingProp[], maxWords = 3, maxChars = 20): WordChunk[] {
   const chunks: WordChunk[] = [];
   let current: WordTimingProp[] = [];
   let charCount = 0;
@@ -46,10 +46,11 @@ export const KaraokeCaptions: React.FC<{
   words: WordTimingProp[];
   variant: CaptionVariant;
   fontFamily: string;
+  accentColor?: string;
   bottomPx?: number;
-}> = ({ words, variant, fontFamily, bottomPx = 375 }) => {
+}> = ({ words, variant, fontFamily, accentColor, bottomPx = 315 }) => {
   const frame = useCurrentFrame();
-  const chunks = useMemo(() => buildWordChunks(words, variant === 'promo' ? 3 : 4, 24), [words, variant]);
+  const chunks = useMemo(() => buildWordChunks(words, 3, 21), [words]);
 
   if (!chunks.length) return null;
 
@@ -61,31 +62,32 @@ export const KaraokeCaptions: React.FC<{
 
   const containerBase: React.CSSProperties = {
     position: 'absolute',
-    left: 44,
-    right: 132,
+    left: 36,
+    right: 118,
     bottom: bottomPx,
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
     pointerEvents: 'none',
-    zIndex: 30,
+    zIndex: 40,
   };
 
   if (variant === 'ugc') {
+    const activeCol = accentColor || '#FDBA74';
     return (
       <div style={containerBase}>
         <div
           style={{
-            backgroundColor: 'rgba(28, 25, 23, 0.76)',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255, 247, 237, 0.2)',
-            borderRadius: 24,
-            padding: '14px 26px',
+            backgroundColor: 'rgba(14, 12, 16, 0.88)',
+            backdropFilter: 'blur(12px)',
+            border: `2.5px solid ${activeCol}99`,
+            borderRadius: 26,
+            padding: '16px 28px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
-            gap: '8px 12px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.28)',
+            gap: '8px 14px',
+            boxShadow: '0 14px 36px rgba(0,0,0,0.58)',
           }}
         >
           {activeChunk.words.map((w, idx) => {
@@ -96,11 +98,12 @@ export const KaraokeCaptions: React.FC<{
                 key={`${w.startFrame}-${idx}`}
                 style={{
                   fontFamily,
-                  fontSize: 40,
-                  fontWeight: isActive ? 800 : 600,
-                  lineHeight: 1.25,
-                  color: isActive ? '#FDBA74' : isPast ? '#FAF6F0' : 'rgba(250, 246, 240, 0.85)',
-                  transform: isActive ? 'scale(1.06)' : 'scale(1)',
+                  fontSize: 54,
+                  fontWeight: isActive ? 900 : 800,
+                  lineHeight: 1.18,
+                  color: isActive ? activeCol : isPast ? '#FFFFFF' : 'rgba(255, 255, 255, 0.88)',
+                  textShadow: '0 3px 10px rgba(0,0,0,0.85)',
+                  transform: isActive ? 'scale(1.07)' : 'scale(1)',
                   display: 'inline-block',
                 }}
               >
@@ -122,11 +125,11 @@ export const KaraokeCaptions: React.FC<{
             flexWrap: 'wrap',
             justifyContent: 'center',
             gap: '8px 14px',
-            padding: '14px 24px',
-            borderRadius: 18,
-            background: 'rgba(17, 17, 17, 0.94)',
-            border: '2px solid rgba(255, 214, 0, 0.35)',
-            boxShadow: '0 10px 28px rgba(0,0,0,0.55)',
+            padding: '16px 26px',
+            borderRadius: 22,
+            background: 'rgba(12, 12, 14, 0.94)',
+            border: '3px solid rgba(255, 214, 0, 0.72)',
+            boxShadow: '0 14px 36px rgba(0,0,0,0.68)',
           }}
         >
           {activeChunk.words.map((w, idx) => {
@@ -136,17 +139,17 @@ export const KaraokeCaptions: React.FC<{
                 key={`${w.startFrame}-${idx}`}
                 style={{
                   fontFamily,
-                  fontSize: 48,
+                  fontSize: 58,
                   fontWeight: 900,
                   textTransform: 'uppercase',
-                  letterSpacing: '0.02em',
-                  lineHeight: 1.18,
+                  letterSpacing: '0.01em',
+                  lineHeight: 1.15,
                   color: isActive ? '#FFD600' : '#FFFFFF',
                   backgroundColor: isActive ? '#EE4D2D' : 'transparent',
-                  padding: isActive ? '2px 12px' : '2px 4px',
-                  borderRadius: 12,
-                  textShadow: '0 4px 12px rgba(0,0,0,0.9), 0 0 4px rgba(0,0,0,0.9)',
-                  transform: isActive ? 'scale(1.1)' : 'scale(1)',
+                  padding: isActive ? '3px 14px' : '3px 4px',
+                  borderRadius: 14,
+                  textShadow: '0 4px 12px rgba(0,0,0,0.95)',
+                  transform: isActive ? 'scale(1.08)' : 'scale(1)',
                   display: 'inline-block',
                 }}
               >
@@ -160,19 +163,20 @@ export const KaraokeCaptions: React.FC<{
   }
 
   // editorial variant
+  const edCol = accentColor || '#38BDF8';
   return (
     <div style={containerBase}>
       <div
         style={{
-          backgroundColor: 'rgba(11, 18, 32, 0.90)',
-          border: '1.5px solid rgba(56, 189, 248, 0.42)',
-          borderRadius: 18,
-          padding: '12px 24px',
+          backgroundColor: 'rgba(9, 15, 28, 0.92)',
+          border: `2.5px solid ${edCol}99`,
+          borderRadius: 22,
+          padding: '16px 28px',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          gap: '8px 12px',
-          boxShadow: '0 12px 28px rgba(0,0,0,0.38)',
+          gap: '8px 14px',
+          boxShadow: '0 14px 36px rgba(0,0,0,0.58)',
         }}
       >
         {activeChunk.words.map((w, idx) => {
@@ -182,11 +186,12 @@ export const KaraokeCaptions: React.FC<{
               key={`${w.startFrame}-${idx}`}
               style={{
                 fontFamily,
-                fontSize: 38,
-                fontWeight: isActive ? 800 : 600,
-                lineHeight: 1.25,
-                color: isActive ? '#38BDF8' : '#F8FAFC',
-                borderBottom: isActive ? '3px solid #38BDF8' : '3px solid transparent',
+                fontSize: 52,
+                fontWeight: isActive ? 900 : 700,
+                lineHeight: 1.18,
+                color: isActive ? edCol : '#F8FAFC',
+                borderBottom: isActive ? `4px solid ${edCol}` : '4px solid transparent',
+                textShadow: '0 3px 10px rgba(0,0,0,0.85)',
                 paddingBottom: 2,
                 display: 'inline-block',
               }}

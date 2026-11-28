@@ -11,10 +11,9 @@ import { slide } from '@remotion/transitions/slide';
 import { wipe } from '@remotion/transitions/wipe';
 import { loadFont } from '@remotion/google-fonts/Montserrat';
 import { Flame, ShoppingCart, ArrowDownLeft, Zap } from 'lucide-react';
-import { VideoJobProps, VideoSegmentProp } from '../types';
-import { SAFE_ZONE, SafeZoneOverlay } from '../components/SafeZone';
-import { AnimatedBackdrop } from '../components/AnimatedBackdrop';
-import { FramedMediaCard } from '../components/FramedMediaCard';
+import { LayoutMode, VideoJobProps, VideoSegmentProp } from '../types';
+import { AnimatedBackdrop, BackdropPalette, resolveBackdropPalette } from '../components/AnimatedBackdrop';
+import { HeroMediaStage } from '../components/HeroMediaStage';
 import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
@@ -30,34 +29,58 @@ const TRANSITION_FRAMES = 8;
 const PromoSegment: React.FC<{
   seg: VideoSegmentProp;
   idx: number;
+  layoutMode: LayoutMode;
+  palette: BackdropPalette;
   hookBadge: string;
   priceLabel: string;
   socialProofLabel: string;
   ctaButtonLabel: string;
-}> = ({ seg, idx, hookBadge, priceLabel, socialProofLabel, ctaButtonLabel }) => {
+}> = ({
+  seg,
+  idx,
+  layoutMode,
+  palette,
+  hookBadge,
+  priceLabel,
+  socialProofLabel,
+  ctaButtonLabel,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const punch = spring({
     frame,
     fps,
-    config: { damping: 13, stiffness: 220 },
+    config: { damping: 14, stiffness: 210 },
   });
-  const flashOpacity = interpolate(frame, [0, 5], [0.35, 0], {
+  const flashOpacity = interpolate(frame, [0, 5], [0.28, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const badgeSlide = interpolate(punch, [0, 1], [-55, 0]);
-  const priceTilt = -2.5 + Math.sin(frame * 0.25) * 1.2;
-  const arrowBounce = Math.sin(frame * 0.35) * 8;
-
-  const isDualSplit =
-    Boolean(seg.secondaryMediaSrc) && (seg.role === 'proof' || seg.role === 'feature');
+  const badgeSlide = interpolate(punch, [0, 1], [-45, 0]);
+  const priceTilt = -2 + Math.sin(frame * 0.25) * 1.0;
+  const arrowBounce = Math.sin(frame * 0.35) * 7;
 
   const directions = ['zoom', 'left', 'right', 'up'] as const;
 
   return (
     <AbsoluteFill>
+      {/* Hero Video / Photo Stage — NO destructive dual-split crop! Always full hero */}
+      <HeroMediaStage
+        layoutMode={layoutMode}
+        mediaType={seg.mediaType}
+        mediaSrc={seg.mediaSrc}
+        mediaWidth={seg.mediaWidth}
+        mediaHeight={seg.mediaHeight}
+        durationFrames={seg.durationFrames}
+        palette={palette}
+        enterDirection={directions[idx % directions.length]}
+        kenBurnsMode={idx % 2 === 0 ? 'zoomIn' : 'zoomOut'}
+        tagLabel={layoutMode === 'framed' ? (seg.role === 'hook' ? 'VIRAL DEAL' : 'REAL REVIEW') : undefined}
+        heroTop={322}
+        heroHeight={1155}
+      />
+
       {/* Quick energy flash accent on cut */}
       <AbsoluteFill
         style={{
@@ -68,249 +91,189 @@ const PromoSegment: React.FC<{
         }}
       />
 
-      <SafeZoneOverlay style={{ justifyContent: 'space-between' }}>
-        {/* Top High-Energy Promo Header */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 10,
-            transform: `translateX(${badgeSlide}px)`,
-            zIndex: 20,
-          }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-            <div
-              style={{
-                background: 'linear-gradient(135deg, #EE4D2D 0%, #FF6B35 100%)',
-                color: '#FFFFFF',
-                fontFamily: FONT_FAMILY,
-                fontSize: 22,
-                fontWeight: 900,
-                padding: '7px 16px',
-                borderRadius: 12,
-                letterSpacing: '0.04em',
-                boxShadow: '0 8px 22px rgba(238, 77, 45, 0.55)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-              }}
-            >
-              <Flame size={22} fill="#FFD600" color="#FFD600" />
-              <span>RACUN SHOPEE</span>
-            </div>
-            <div
-              style={{
-                backgroundColor: 'rgba(17, 17, 17, 0.92)',
-                color: '#FFD600',
-                border: '2px solid #FFD600',
-                fontFamily: FONT_FAMILY,
-                fontSize: 20,
-                fontWeight: 800,
-                padding: '6px 15px',
-                borderRadius: 12,
-              }}
-            >
-              {socialProofLabel}
-            </div>
-            <div
-              style={{
-                transform: `rotate(${priceTilt}deg)`,
-                backgroundColor: '#FFD600',
-                color: '#111111',
-                border: '2.5px solid #EE4D2D',
-                padding: '5px 16px',
-                borderRadius: 12,
-                fontFamily: FONT_FAMILY,
-                fontSize: 22,
-                fontWeight: 900,
-                boxShadow: '0 8px 18px rgba(0,0,0,0.42)',
-              }}
-            >
-              {priceLabel}
-            </div>
-          </div>
-
-          {/* Main Hook / Feature Banner */}
+      {/* Top High-Impact Readable Promo Header */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 102,
+          left: 38,
+          right: 38,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 10,
+          transform: `translateX(${badgeSlide}px)`,
+          zIndex: 30,
+          pointerEvents: 'none',
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
           <div
             style={{
-              backgroundColor:
-                seg.role === 'hook' ? '#FFD600' : 'rgba(17, 17, 17, 0.92)',
-              color: seg.role === 'hook' ? '#111111' : '#FFFFFF',
-              borderLeft: '10px solid #EE4D2D',
-              padding: '14px 20px',
-              borderRadius: '6px 18px 18px 6px',
-              boxShadow: '0 14px 32px rgba(0,0,0,0.48)',
-              maxWidth: 850,
+              background: 'linear-gradient(135deg, #EE4D2D 0%, #FF6B35 100%)',
+              color: '#FFFFFF',
+              fontFamily: FONT_FAMILY,
+              fontSize: 25,
+              fontWeight: 900,
+              padding: '7px 16px',
+              borderRadius: 12,
+              letterSpacing: '0.03em',
+              boxShadow: '0 8px 22px rgba(238, 77, 45, 0.55)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 7,
             }}
           >
-            <div
-              style={{
-                fontFamily: FONT_FAMILY,
-                fontSize: seg.role === 'hook' ? 37 : 31,
-                fontWeight: 900,
-                lineHeight: 1.15,
-                textTransform: 'uppercase',
-              }}
-            >
-              {seg.role === 'hook' ? hookBadge : seg.onScreenTitle}
-            </div>
-            {seg.bulletPoints.length > 0 && (
-              <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
-                  <span
-                    key={bIdx}
-                    style={{
-                      fontFamily: FONT_FAMILY,
-                      fontSize: 19,
-                      fontWeight: 800,
-                      backgroundColor: seg.role === 'hook' ? '#111111' : '#EE4D2D',
-                      color: seg.role === 'hook' ? '#FFD600' : '#FFFFFF',
-                      padding: '4px 12px',
-                      borderRadius: 8,
-                    }}
-                  >
-                    ✓ {bp}
-                  </span>
-                ))}
-              </div>
-            )}
+            <Flame size={24} fill="#FFD600" color="#FFD600" />
+            <span>RACUN SHOPEE</span>
+          </div>
+          <div
+            style={{
+              transform: `rotate(${priceTilt}deg)`,
+              backgroundColor: '#FFD600',
+              color: '#111111',
+              border: '3px solid #EE4D2D',
+              padding: '5px 16px',
+              borderRadius: 12,
+              fontFamily: FONT_FAMILY,
+              fontSize: 26,
+              fontWeight: 900,
+              boxShadow: '0 8px 20px rgba(0,0,0,0.45)',
+            }}
+          >
+            {priceLabel}
+          </div>
+          <div
+            style={{
+              backgroundColor: 'rgba(14, 14, 18, 0.90)',
+              color: '#FFD600',
+              border: '2px solid rgba(255, 214, 0, 0.7)',
+              fontFamily: FONT_FAMILY,
+              fontSize: 22,
+              fontWeight: 800,
+              padding: '6px 14px',
+              borderRadius: 12,
+            }}
+          >
+            {socialProofLabel.split('(')[0].trim()}
           </div>
         </div>
 
-        {/* Framed Dynamic Media Showcase (Dual Stacked Framed Cards OR Hero Phone Frame + PiP) */}
-        {isDualSplit && seg.secondaryMediaSrc ? (
+        {/* Main Hook / Feature Banner — BIG 46-52px text */}
+        <div
+          style={{
+            backgroundColor:
+              seg.role === 'hook' ? '#FFD600' : 'rgba(14, 14, 18, 0.92)',
+            color: seg.role === 'hook' ? '#111111' : '#FFFFFF',
+            borderLeft: '11px solid #EE4D2D',
+            padding: '14px 22px',
+            borderRadius: '8px 20px 20px 8px',
+            boxShadow: '0 16px 36px rgba(0,0,0,0.52)',
+          }}
+        >
           <div
             style={{
-              position: 'absolute',
-              top: 265,
-              left: 8,
-              right: 8,
-              height: 815,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 16,
+              fontFamily: FONT_FAMILY,
+              fontSize: seg.role === 'hook' ? 48 : 44,
+              fontWeight: 900,
+              lineHeight: 1.12,
+              textTransform: 'uppercase',
             }}
           >
-            <FramedMediaCard
-              mediaType={seg.mediaType}
-              mediaSrc={seg.mediaSrc}
-              durationFrames={seg.durationFrames}
-              variant="phone"
-              enterDirection="left"
-              kenBurnsMode="zoomIn"
-              tagLabel="PRODUK ASLI"
-              style={{ width: '100%', height: '49%' }}
-            />
-            <FramedMediaCard
-              mediaType={seg.secondaryMediaType || 'video'}
-              mediaSrc={seg.secondaryMediaSrc}
-              durationFrames={seg.durationFrames}
-              variant="phone"
-              enterDirection="right"
-              kenBurnsMode="zoomOut"
-              tagLabel="REVIEW REAL ★"
-              style={{ width: '100%', height: '49%' }}
-            />
+            {seg.role === 'hook' ? hookBadge : seg.onScreenTitle}
           </div>
-        ) : (
+          {seg.bulletPoints.length > 0 && seg.role !== 'hook' && (
+            <div style={{ marginTop: 9, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
+                <span
+                  key={bIdx}
+                  style={{
+                    fontFamily: FONT_FAMILY,
+                    fontSize: 23,
+                    fontWeight: 800,
+                    backgroundColor: '#EE4D2D',
+                    color: '#FFFFFF',
+                    padding: '5px 14px',
+                    borderRadius: 10,
+                  }}
+                >
+                  ✓ {bp}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* High-energy CTA Button pointing to bottom-left Shopee basket */}
+      {seg.role === 'cta' && (
+        <div
+          style={{
+            position: 'absolute',
+            left: 38,
+            bottom: 482,
+            transform: `translateY(${arrowBounce}px)`,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 16,
+            background: 'linear-gradient(135deg, #EE4D2D 0%, #D9381E 100%)',
+            color: '#FFFFFF',
+            padding: '16px 26px',
+            borderRadius: 24,
+            border: '4px solid #FFD600',
+            boxShadow: '0 18px 42px rgba(238, 77, 45, 0.62)',
+            zIndex: 35,
+            maxWidth: 830,
+          }}
+        >
           <div
             style={{
-              position: 'absolute',
-              top: 265,
-              left: 8,
-              right: 8,
-              height: 815,
+              width: 56,
+              height: 56,
+              borderRadius: 16,
+              backgroundColor: '#FFD600',
+              color: '#111111',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              flexShrink: 0,
             }}
           >
-            <FramedMediaCard
-              mediaType={seg.mediaType}
-              mediaSrc={seg.mediaSrc}
-              secondaryMediaType={seg.secondaryMediaType}
-              secondaryMediaSrc={seg.secondaryMediaSrc}
-              durationFrames={seg.durationFrames}
-              variant="phone"
-              enterDirection={directions[idx % directions.length]}
-              kenBurnsMode={idx % 2 === 0 ? 'zoomIn' : 'zoomOut'}
-              tagLabel={seg.role === 'hook' ? 'VIRAL DEAL' : 'REAL CLIP'}
-              pipTagLabel="PROOF ★"
-              showPip={Boolean(seg.secondaryMediaSrc)}
-              style={{ width: '95%', height: '94%' }}
-            />
+            <ShoppingCart size={32} strokeWidth={2.8} />
           </div>
-        )}
-
-        {/* High-energy CTA Arrow + Button pointing to bottom-left Shopee basket */}
-        {seg.role === 'cta' ? (
-          <div
-            style={{
-              alignSelf: 'flex-start',
-              marginBottom: 170,
-              transform: `translateY(${arrowBounce}px)`,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 14,
-              background: 'linear-gradient(135deg, #EE4D2D 0%, #D9381E 100%)',
-              color: '#FFFFFF',
-              padding: '15px 24px',
-              borderRadius: 22,
-              border: '3.5px solid #FFD600',
-              boxShadow: '0 16px 38px rgba(238, 77, 45, 0.58)',
-              zIndex: 25,
-            }}
-          >
+          <div>
             <div
               style={{
-                width: 48,
-                height: 48,
-                borderRadius: 14,
-                backgroundColor: '#FFD600',
-                color: '#111111',
+                fontFamily: FONT_FAMILY,
+                fontSize: 32,
+                fontWeight: 900,
+                letterSpacing: '0.02em',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
+                gap: 6,
+                lineHeight: 1.15,
               }}
             >
-              <ShoppingCart size={28} strokeWidth={2.8} />
+              <ArrowDownLeft size={28} color="#FFD600" />
+              <span>{ctaButtonLabel}</span>
             </div>
-            <div>
-              <div
-                style={{
-                  fontFamily: FONT_FAMILY,
-                  fontSize: 27,
-                  fontWeight: 900,
-                  letterSpacing: '0.02em',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                }}
-              >
-                <ArrowDownLeft size={24} color="#FFD600" />
-                <span>{ctaButtonLabel}</span>
-              </div>
-              <div
-                style={{
-                  fontFamily: FONT_FAMILY,
-                  fontSize: 19,
-                  fontWeight: 800,
-                  color: '#FFD600',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 5,
-                }}
-              >
-                <Zap size={18} fill="#FFD600" />
-                <span>STOK TERBATAS • KLAIM VOUCHER</span>
-              </div>
+            <div
+              style={{
+                fontFamily: FONT_FAMILY,
+                fontSize: 23,
+                fontWeight: 800,
+                color: '#FFD600',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+                marginTop: 2,
+              }}
+            >
+              <Zap size={20} fill="#FFD600" />
+              <span>STOK TERBATAS • {priceLabel}</span>
             </div>
           </div>
-        ) : (
-          <div />
-        )}
-      </SafeZoneOverlay>
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
@@ -325,11 +288,15 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
     priceLabel,
     socialProofLabel,
     ctaButtonLabel,
+    layoutMode = 'framed',
+    backdropVariant,
   } = props;
 
+  const palette = resolveBackdropPalette(backdropVariant, 'promo');
+
   return (
-    <AbsoluteFill style={{ backgroundColor: '#111111' }}>
-      <AnimatedBackdrop theme="promo" />
+    <AbsoluteFill style={{ backgroundColor: '#11090B' }}>
+      <AnimatedBackdrop theme="promo" variant={backdropVariant} />
       <AudioLayer
         audio={audio}
         segments={segments}
@@ -350,6 +317,8 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
                 <PromoSegment
                   seg={seg}
                   idx={idx}
+                  layoutMode={layoutMode}
+                  palette={palette}
                   hookBadge={hookBadge}
                   priceLabel={priceLabel}
                   socialProofLabel={socialProofLabel}
@@ -377,14 +346,14 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
         words={words}
         theme="promo"
         fontFamily={FONT_FAMILY}
-        topPx={1150}
+        topPx={1225}
       />
 
       <KaraokeCaptions
         words={words}
         variant="promo"
         fontFamily={FONT_FAMILY}
-        bottomPx={SAFE_ZONE.BOTTOM + 14}
+        bottomPx={310}
       />
     </AbsoluteFill>
   );
