@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T09:05:27+07:00",
+  "updatedAt": "2026-11-28T13:31:17+07:00",
   "products": {
     "1860906290": {
       "category": "Botol_Minum",
@@ -275,6 +275,20 @@
       "outputDir": "e:\\Affiliate Video Automation\\output\\lip_serum_pelembab_bibir_gelap_berubah_p\\29492955473_Prepare_Lipseed_Oil_Pelembab_Bibir_Lip_Serum_Pencerah_B",
       "scriptSource": "antigravity_bespoke_v3",
       "renderedAt": "2026-11-28T09:05:27+07:00"
+    },
+    "22654260723": {
+      "category": "tempat_tidur_kucing_empuk_donat_bulu_hal",
+      "folderName": "22654260723_Pet_Bed_Kasur_Kucing_Dan_Anjing_Bulu_Rasfur_Premium_Tem",
+      "status": "rendered",
+      "outputs": [
+        "22654260723_Pet_Bed_Kasur_Kucing_Dan_Anjing_Bulu__Gaya1_POV_Storytelling.mp4",
+        "22654260723_Pet_Bed_Kasur_Kucing_Dan_Anjing_Bulu__Gaya2_Racun_Shopee.mp4",
+        "22654260723_Pet_Bed_Kasur_Kucing_Dan_Anjing_Bulu__Gaya3_Listicle_3_Alasan.mp4"
+      ],
+      "manualUploadTxt": "e:\\Affiliate Video Automation\\output\\tempat_tidur_kucing_empuk_donat_bulu_hal\\22654260723_Pet_Bed_Kasur_Kucing_Dan_Anjing_Bulu_Rasfur_Premium_Tem\\UPLOAD_MANUAL.txt",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\tempat_tidur_kucing_empuk_donat_bulu_hal\\22654260723_Pet_Bed_Kasur_Kucing_Dan_Anjing_Bulu_Rasfur_Premium_Tem",
+      "scriptSource": "antigravity_bespoke_v3",
+      "renderedAt": "2026-11-28T13:31:17+07:00"
     }
   }
 }
