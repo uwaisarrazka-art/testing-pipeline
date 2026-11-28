@@ -14,16 +14,18 @@ import {
 } from 'lucide-react';
 import { WordTimingProp } from '../types';
 import { CalloutEvent, extractKeywordCallouts } from './keywordMatcher';
+import { NEO_COLORS } from './NeoY2kAccents';
 
 export type CalloutTheme = 'beauty' | 'promo' | 'editorial';
 
 const CalloutIcon: React.FC<{
   event: CalloutEvent;
   localFrame: number;
-  accentColor: string;
-}> = ({ event, localFrame, accentColor }) => {
-  const pulse = 1 + Math.sin(localFrame * 0.35) * 0.08;
-  const iconProps = { size: 38, strokeWidth: 2.5, color: '#FFFFFF' };
+  badgeBg: string;
+  iconColor: string;
+}> = ({ event, localFrame, badgeBg, iconColor }) => {
+  const pulse = 1 + Math.sin(localFrame * 0.32) * 0.07;
+  const iconProps = { size: 34, strokeWidth: 2.6, color: iconColor };
 
   const iconEl = (() => {
     switch (event.category) {
@@ -36,7 +38,7 @@ const CalloutIcon: React.FC<{
       case 'portable':
         return <Briefcase {...iconProps} />;
       case 'rating':
-        return <Star {...iconProps} fill="#FFD600" color="#FFD600" />;
+        return <Star {...iconProps} fill={iconColor} />;
       case 'sold':
         return <Award {...iconProps} />;
       case 'lifestyle':
@@ -55,15 +57,15 @@ const CalloutIcon: React.FC<{
   return (
     <div
       style={{
-        width: 66,
-        height: 66,
-        borderRadius: 18,
-        background: `linear-gradient(135deg, ${accentColor} 0%, rgba(255,255,255,0.18) 160%)`,
+        width: 58,
+        height: 58,
+        borderRadius: 12,
+        backgroundColor: badgeBg,
+        border: `2.5px solid ${NEO_COLORS.ink}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         transform: `scale(${pulse})`,
-        boxShadow: `0 8px 22px ${accentColor}66`,
         flexShrink: 0,
       }}
     >
@@ -92,39 +94,45 @@ export const KeywordVisualCallout: React.FC<{
   const enter = spring({
     frame: localFrame,
     fps,
-    config: { damping: 13, stiffness: 210, mass: 0.7 },
+    config: { damping: 14, stiffness: 200, mass: 0.75 },
   });
   const exit = interpolate(localFrame, [totalDur - 10, totalDur], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const scale = interpolate(enter, [0, 1], [0.6, 1]) * interpolate(exit, [0, 1], [0.8, 1]);
-  const slideX = interpolate(enter, [0, 1], [-85, 0]);
-  const floatY = Math.sin(localFrame * 0.2) * 3.5;
+  const scale = interpolate(enter, [0, 1], [0.7, 1]) * interpolate(exit, [0, 1], [0.85, 1]);
+  const slideX = interpolate(enter, [0, 1], [-75, 0]);
+  const floatY = Math.sin(localFrame * 0.18) * 3;
   const opacity = Math.min(1, localFrame / 4) * exit;
 
-  const basePalette = {
+  const palette = {
     beauty: {
-      bg: 'rgba(20, 14, 18, 0.92)',
-      border: `2.5px solid ${accentOverride || '#F472B6'}`,
-      accent: accentOverride || '#E07A5F',
-      headline: '#FFFFFF',
-      sub: accentOverride || '#FDBA74',
+      chipBg: NEO_COLORS.cream,
+      headline: NEO_COLORS.ink,
+      tabBg: NEO_COLORS.ink,
+      tabColor: NEO_COLORS.white,
+      badgeBg: NEO_COLORS.magenta,
+      iconColor: NEO_COLORS.white,
+      shadow: `7px 7px 0 ${NEO_COLORS.ink}`,
     },
     promo: {
-      bg: 'rgba(14, 14, 16, 0.95)',
-      border: '3px solid #FFD600',
-      accent: '#EE4D2D',
-      headline: '#FFD600',
-      sub: '#FFFFFF',
+      chipBg: NEO_COLORS.magenta,
+      headline: NEO_COLORS.white,
+      tabBg: NEO_COLORS.ink,
+      tabColor: NEO_COLORS.lime,
+      badgeBg: NEO_COLORS.lime,
+      iconColor: NEO_COLORS.ink,
+      shadow: `7px 7px 0 ${NEO_COLORS.ink}`,
     },
     editorial: {
-      bg: 'rgba(10, 16, 30, 0.94)',
-      border: `2.5px solid ${accentOverride || '#38BDF8'}`,
-      accent: accentOverride || '#0EA5E9',
-      headline: '#F8FAFC',
-      sub: accentOverride || '#38BDF8',
+      chipBg: NEO_COLORS.limeLight,
+      headline: NEO_COLORS.ink,
+      tabBg: NEO_COLORS.ink,
+      tabColor: NEO_COLORS.cream,
+      badgeBg: accentOverride || NEO_COLORS.cyan,
+      iconColor: NEO_COLORS.ink,
+      shadow: `7px 7px 0 ${NEO_COLORS.ink}`,
     },
   }[theme];
 
@@ -133,7 +141,7 @@ export const KeywordVisualCallout: React.FC<{
       style={{
         position: 'absolute',
         top: topPx,
-        left: 44,
+        left: 42,
         zIndex: 42,
         opacity,
         transform: `translate(${slideX}px, ${floatY}px) scale(${scale})`,
@@ -141,51 +149,54 @@ export const KeywordVisualCallout: React.FC<{
         pointerEvents: 'none',
       }}
     >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 16,
-          padding: '14px 24px 14px 16px',
-          borderRadius: 24,
-          backgroundColor: basePalette.bg,
-          border: basePalette.border,
-          backdropFilter: 'blur(12px)',
-          boxShadow: '0 18px 44px rgba(0, 0, 0, 0.58)',
-          maxWidth: 520,
-        }}
-      >
-        <CalloutIcon
-          event={active}
-          localFrame={localFrame}
-          accentColor={basePalette.accent}
-        />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+      {/* Signature Neo-Y2K stacked mini black tab + bold poster sticker */}
+      <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+        <div
+          style={{
+            backgroundColor: palette.tabBg,
+            color: palette.tabColor,
+            fontFamily,
+            fontSize: 19,
+            fontWeight: 800,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            padding: '5px 15px',
+            lineHeight: 1.05,
+          }}
+        >
+          {active.sublabel}
+        </div>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 14,
+            padding: '12px 22px 12px 14px',
+            backgroundColor: palette.chipBg,
+            border: `3px solid ${NEO_COLORS.ink}`,
+            boxShadow: palette.shadow,
+            maxWidth: 520,
+          }}
+        >
+          <CalloutIcon
+            event={active}
+            localFrame={localFrame}
+            badgeBg={palette.badgeBg}
+            iconColor={palette.iconColor}
+          />
           <div
             style={{
               fontFamily,
-              fontSize: 38,
+              fontSize: 36,
               fontWeight: 900,
-              color: basePalette.headline,
-              lineHeight: 1.08,
-              letterSpacing: '0.02em',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {active.headline}
-          </div>
-          <div
-            style={{
-              fontFamily,
-              fontSize: 21,
-              fontWeight: 800,
-              color: basePalette.sub,
-              letterSpacing: '0.05em',
+              color: palette.headline,
+              lineHeight: 1.04,
+              letterSpacing: '-0.01em',
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
             }}
           >
-            {active.sublabel}
+            {active.headline}
           </div>
         </div>
       </div>

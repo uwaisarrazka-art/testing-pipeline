@@ -7,24 +7,40 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
-import { fade } from '@remotion/transitions/fade';
-import { slide } from '@remotion/transitions/slide';
-import { loadFont } from '@remotion/google-fonts/Inter';
-import { Check, ArrowDownLeft, Star } from 'lucide-react';
+import { loadFont } from '@remotion/google-fonts/Archivo';
+import { ArrowDownLeft } from 'lucide-react';
 import { LayoutMode, VideoJobProps, VideoSegmentProp } from '../types';
-import { AnimatedBackdrop, BackdropPalette, resolveBackdropPalette } from '../components/AnimatedBackdrop';
+import {
+  AnimatedBackdrop,
+  BackdropPalette,
+  resolveBackdropPalette,
+} from '../components/AnimatedBackdrop';
 import { HeroMediaStage } from '../components/HeroMediaStage';
 import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
+import {
+  NEO_COLORS,
+  NeoIconGlyph,
+  NeoIconName,
+  StackedLabelChip,
+} from '../components/NeoY2kAccents';
+import { ScrambleHeadline } from '../components/ScrambleHeadline';
+import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
 
-const { fontFamily: interFont } = loadFont('normal', {
-  weights: ['600', '700', '800', '900'],
+const { fontFamily: archivoFont } = loadFont('normal', {
+  weights: ['700', '800', '900'],
   subsets: ['latin'],
 });
-const FONT_FAMILY = `${interFont}, "Segoe UI", sans-serif`;
+const FONT_FAMILY = `${archivoFont}, "Arial Black", "Segoe UI", sans-serif`;
 
-const TRANSITION_FRAMES = 9;
+const EDITORIAL_GLYPHS: NeoIconName[] = [
+  'doubleChevron',
+  'arrow',
+  'infinity',
+  'hourglass',
+  'flower',
+];
 
 function extractStepNumber(title: string, idx: number, total: number): string {
   const match = title.match(/\b(0?[1-3])\s*\/\s*0?3\b/);
@@ -63,8 +79,8 @@ const EditorialSegment: React.FC<{
     fps,
     config: { damping: 16, stiffness: 155 },
   });
-  const slideDown = interpolate(cardSpring, [0, 1], [-28, 0]);
-  const headerOp = interpolate(frame, [0, 6], [0, 1], {
+  const slideDown = interpolate(cardSpring, [0, 1], [-22, 0]);
+  const headerOp = interpolate(frame, [0, 5], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -76,15 +92,17 @@ const EditorialSegment: React.FC<{
     seg.mediaType === 'image'
       ? 'DETAIL PRODUK'
       : seg.role === 'proof'
-      ? 'ULASAN PEMBELI'
+      ? 'ULASAN ASLI'
       : 'VIDEO DEMO';
 
   const directions = ['zoom', 'right', 'left', 'up'] as const;
   const cleanTitle = seg.role === 'hook' ? hookBadge : seg.onScreenTitle;
+  const glyph = EDITORIAL_GLYPHS[(idx + palette.id) % EDITORIAL_GLYPHS.length];
+  const isFullscreen = layoutMode === 'fullscreen';
 
   return (
     <AbsoluteFill>
-      {/* Hero Media Stage — LARGE portrait frame (<=5.5% crop) OR Fullscreen (0% crop) */}
+      {/* Hero Media Stage — LARGE portrait frame (<=4.5% crop) OR Fullscreen (0% crop) */}
       <HeroMediaStage
         layoutMode={layoutMode}
         mediaType={seg.mediaType}
@@ -93,20 +111,22 @@ const EditorialSegment: React.FC<{
         mediaHeight={seg.mediaHeight}
         durationFrames={seg.durationFrames}
         palette={palette}
+        segmentIndex={idx}
         enterDirection={directions[idx % directions.length]}
         kenBurnsMode={idx % 2 === 0 ? 'zoomIn' : 'panLeft'}
         tagLabel={layoutMode === 'framed' ? mediaTag : undefined}
-        heroTop={330}
-        heroHeight={1145}
+        fontFamily={FONT_FAMILY}
+        heroTop={322}
+        heroHeight={1180}
       />
 
-      {/* Top Editorial Header: Progress Bar + BIG 46px Title + Bullets */}
+      {/* Top Neo-Y2K Magazine Listicle Header */}
       <div
         style={{
           position: 'absolute',
-          top: 102,
-          left: 38,
-          right: 38,
+          top: 90,
+          left: 42,
+          right: 42,
           opacity: headerOp,
           transform: `translateY(${slideDown}px)`,
           display: 'flex',
@@ -116,22 +136,22 @@ const EditorialSegment: React.FC<{
           pointerEvents: 'none',
         }}
       >
-        {/* 3-Step Progress Bar */}
+        {/* 3-Step High-Contrast Editorial Progress Bar */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ display: 'flex', gap: 8, flex: 1 }}>
             {[1, 2, 3].map((step) => {
-              const filled = seg.role === 'cta' || (idx > 0 && step <= activeStepIndex);
+              const filled =
+                seg.role === 'cta' || (idx > 0 && step <= activeStepIndex);
               return (
                 <div
                   key={step}
                   style={{
                     flex: 1,
-                    height: 9,
-                    borderRadius: 999,
+                    height: 12,
+                    border: `2.5px solid ${NEO_COLORS.ink}`,
                     backgroundColor: filled
-                      ? palette.accent
-                      : 'rgba(255, 255, 255, 0.28)',
-                    boxShadow: filled ? `0 0 14px ${palette.accent}` : 'none',
+                      ? NEO_COLORS.magenta
+                      : NEO_COLORS.cream,
                   }}
                 />
               );
@@ -139,14 +159,13 @@ const EditorialSegment: React.FC<{
           </div>
           <div
             style={{
-              backgroundColor: palette.accent,
-              color: '#0B1220',
+              backgroundColor: NEO_COLORS.ink,
+              color: NEO_COLORS.lime,
               fontFamily: FONT_FAMILY,
-              fontSize: 23,
+              fontSize: 22,
               fontWeight: 900,
-              padding: '5px 14px',
-              borderRadius: 10,
-              letterSpacing: '0.04em',
+              padding: '5px 16px',
+              letterSpacing: '0.1em',
               whiteSpace: 'nowrap',
             }}
           >
@@ -154,15 +173,18 @@ const EditorialSegment: React.FC<{
           </div>
         </div>
 
-        {/* High-Contrast Editorial Title Panel */}
+        {/* Crisp Cream Editorial Title Strip (like 'MAGIC --- LET'S MAKE ->') */}
         <div
           style={{
-            background: 'linear-gradient(145deg, rgba(12, 18, 34, 0.90) 0%, rgba(8, 12, 24, 0.88) 100%)',
-            backdropFilter: 'blur(12px)',
-            border: `2.5px solid ${palette.borderGlow}`,
-            borderRadius: 24,
-            padding: '15px 24px',
-            boxShadow: '0 16px 40px rgba(0, 0, 0, 0.48)',
+            backgroundColor: isFullscreen ? NEO_COLORS.cream : 'rgba(246, 243, 217, 0.72)',
+            border: isFullscreen
+              ? `3.5px solid ${NEO_COLORS.ink}`
+              : `2.5px solid ${NEO_COLORS.ink}`,
+            borderRadius: 16,
+            padding: '14px 22px',
+            boxShadow: isFullscreen
+              ? `7px 7px 0 ${NEO_COLORS.cyan}`
+              : `5px 5px 0 rgba(14, 9, 7, 0.22)`,
           }}
         >
           <div
@@ -176,27 +198,25 @@ const EditorialSegment: React.FC<{
           >
             <div
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                color: '#FACC15',
                 fontFamily: FONT_FAMILY,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: 800,
+                color: NEO_COLORS.ink,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
               }}
             >
-              <Star size={20} fill="#FACC15" color="#FACC15" />
-              <span>{socialProofLabel.split('(')[0].trim()}</span>
+              {socialProofLabel.split('(')[0].trim()}
             </div>
             <div
               style={{
-                backgroundColor: palette.accent,
-                color: '#0B1220',
+                backgroundColor: NEO_COLORS.limeLight,
+                color: NEO_COLORS.ink,
+                border: `2px solid ${NEO_COLORS.ink}`,
                 fontFamily: FONT_FAMILY,
-                fontSize: 24,
+                fontSize: 22,
                 fontWeight: 900,
-                padding: '4px 14px',
-                borderRadius: 10,
+                padding: '3px 14px',
                 whiteSpace: 'nowrap',
               }}
             >
@@ -206,14 +226,24 @@ const EditorialSegment: React.FC<{
 
           <div
             style={{
-              fontFamily: FONT_FAMILY,
-              fontSize: seg.role === 'hook' ? 46 : 42,
-              fontWeight: 900,
-              color: '#FFFFFF',
-              lineHeight: 1.14,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 14,
             }}
           >
-            {cleanTitle}
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <ScrambleHeadline
+                text={cleanTitle}
+                fontFamily={FONT_FAMILY}
+                fontSize={seg.role === 'hook' ? 46 : 42}
+                color={NEO_COLORS.ink}
+                uppercase
+                lineHeight={0.98}
+                letterSpacing="-0.015em"
+              />
+            </div>
+            <NeoIconGlyph name={glyph} size={58} color={NEO_COLORS.ink} />
           </div>
 
           {seg.bulletPoints.length > 0 && seg.role !== 'hook' && (
@@ -224,23 +254,23 @@ const EditorialSegment: React.FC<{
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: 8,
-                    backgroundColor: 'rgba(255, 255, 255, 0.11)',
-                    border: `1.5px solid ${palette.borderGlow}`,
-                    padding: '5px 14px',
-                    borderRadius: 12,
+                    gap: 6,
+                    backgroundColor:
+                      bIdx === 0 ? NEO_COLORS.cream : NEO_COLORS.limeLight,
+                    border: `2px solid ${NEO_COLORS.ink}`,
+                    padding: '4px 12px',
                   }}
                 >
-                  <Check size={20} strokeWidth={3} color={palette.accent} />
                   <span
                     style={{
                       fontFamily: FONT_FAMILY,
-                      fontSize: 23,
-                      fontWeight: 700,
-                      color: '#F1F5F9',
+                      fontSize: 21,
+                      fontWeight: 800,
+                      color: NEO_COLORS.ink,
+                      textTransform: 'uppercase',
                     }}
                   >
-                    {bp}
+                    → {bp}
                   </span>
                 </div>
               ))}
@@ -249,30 +279,29 @@ const EditorialSegment: React.FC<{
         </div>
       </div>
 
-      {/* Bottom CTA Pill on final segment */}
+      {/* Bottom Stacked Editorial CTA on Final Segment */}
       {seg.role === 'cta' && (
         <div
           style={{
             position: 'absolute',
-            left: 38,
-            bottom: 480,
-            background: `linear-gradient(135deg, ${palette.accent} 0%, #FFFFFF 170%)`,
-            color: '#0B1220',
-            fontFamily: FONT_FAMILY,
-            fontSize: 31,
-            fontWeight: 900,
-            padding: '16px 26px',
-            borderRadius: 22,
-            border: '3px solid #FFFFFF',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 10,
-            boxShadow: '0 16px 38px rgba(0, 0, 0, 0.52)',
+            left: 42,
+            bottom: 458,
             zIndex: 35,
+            maxWidth: 840,
           }}
         >
-          <ArrowDownLeft size={28} strokeWidth={3} />
-          <span>{ctaButtonLabel}</span>
+          <StackedLabelChip
+            tabText={`PILIHAN TERBAIK • ${priceLabel}`}
+            chipText={ctaButtonLabel}
+            fontFamily={FONT_FAMILY}
+            chipBg={NEO_COLORS.cyan}
+            chipColor={NEO_COLORS.ink}
+            tabBg={NEO_COLORS.ink}
+            tabColor={NEO_COLORS.white}
+            chipFontSize={33}
+            tabFontSize={21}
+            icon={<ArrowDownLeft size={32} strokeWidth={3} color={NEO_COLORS.ink} />}
+          />
         </div>
       )}
     </AbsoluteFill>
@@ -296,7 +325,7 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
   const palette = resolveBackdropPalette(backdropVariant, 'editorial');
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#070D19' }}>
+    <AbsoluteFill style={{ backgroundColor: NEO_COLORS.cream }}>
       <AnimatedBackdrop theme="editorial" variant={backdropVariant} />
       <AudioLayer
         audio={audio}
@@ -309,8 +338,8 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
         {segments.map((seg, idx) => {
           const isLast = idx === segments.length - 1;
           const seqDur = Math.max(
-            TRANSITION_FRAMES + 2,
-            seg.durationFrames + (isLast ? 0 : TRANSITION_FRAMES)
+            SLOT_PUSH_FRAMES + 2,
+            seg.durationFrames + (isLast ? 0 : SLOT_PUSH_FRAMES)
           );
           return (
             <React.Fragment key={seg.id}>
@@ -329,10 +358,8 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
               </TransitionSeries.Sequence>
               {!isLast && (
                 <TransitionSeries.Transition
-                  presentation={
-                    idx % 2 === 0 ? slide({ direction: 'from-right' }) : fade()
-                  }
-                  timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
+                  presentation={slotPushUp({ gapPct: 1.5 })}
+                  timing={linearTiming({ durationInFrames: SLOT_PUSH_FRAMES })}
                 />
               )}
             </React.Fragment>
@@ -345,7 +372,7 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
         theme="editorial"
         fontFamily={FONT_FAMILY}
         accentOverride={palette.accent}
-        topPx={1230}
+        topPx={1235}
       />
 
       <KaraokeCaptions
@@ -353,7 +380,7 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
         variant="editorial"
         fontFamily={FONT_FAMILY}
         accentColor={palette.accent}
-        bottomPx={310}
+        bottomPx={305}
       />
     </AbsoluteFill>
   );

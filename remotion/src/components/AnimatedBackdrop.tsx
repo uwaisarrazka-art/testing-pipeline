@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { NEO_COLORS, NeoIconName } from './NeoY2kAccents';
 
 export type BackdropTheme = 'beauty' | 'promo' | 'editorial';
 
@@ -14,149 +15,224 @@ export interface BackdropPalette {
   accentSoft: string;
   borderGlow: string;
   frameBg: string;
-  pattern: 'rings' | 'bokeh' | 'stripes' | 'dots' | 'waves' | 'diamonds' | 'grid' | 'sparkles' | 'ribbons' | 'halos';
+  inkColor: string;
+  chipBg: string;
+  chipText: string;
+  iconGlyph: NeoIconName;
+  pattern:
+    | 'spiral'
+    | 'wavyTop'
+    | 'concentric'
+    | 'dashedRule'
+    | 'halos'
+    | 'ribbonArc'
+    | 'dots'
+    | 'stripes'
+    | 'waves'
+    | 'diamonds';
 }
 
+/**
+ * 10 curated Neo-Y2K Acid-Pop Editorial palettes derived directly from remotion_video_analysis.json.
+ * Base canvas is always warm editorial cream (#F6F3D9) bathed in vibrant neon edge gradients,
+ * iridescent corner metaballs, and fine-line graphic geometry.
+ */
 export const BACKDROP_PALETTES: BackdropPalette[] = [
   {
     id: 0,
-    name: 'Rose Velvet Silk',
-    baseGradient: 'linear-gradient(155deg, #2D1422 0%, #4A1C33 40%, #24101B 78%, #140910 100%)',
-    orb1: 'radial-gradient(circle, rgba(244, 114, 182, 0.36) 0%, rgba(219, 39, 119, 0.14) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(251, 191, 146, 0.30) 0%, rgba(244, 114, 182, 0.10) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(255, 228, 240, 0.20) 0%, transparent 70%)',
-    accent: '#F472B6',
-    accentSoft: 'rgba(244, 114, 182, 0.25)',
-    borderGlow: 'rgba(249, 168, 212, 0.72)',
-    frameBg: 'linear-gradient(145deg, rgba(255, 245, 250, 0.96) 0%, rgba(253, 231, 243, 0.92) 100%)',
-    pattern: 'rings',
+    name: 'Purple Cream Glow',
+    baseGradient:
+      'linear-gradient(0deg, #C753E1 0%, #DF9BF2 24%, #F6F3D9 62%, #F6F3D9 100%)',
+    orb1: 'radial-gradient(circle, rgba(239, 34, 199, 0.44) 0%, rgba(182, 83, 236, 0.20) 52%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(31, 193, 249, 0.36) 0%, rgba(199, 83, 225, 0.16) 52%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(236, 87, 126, 0.30) 0%, transparent 70%)',
+    accent: NEO_COLORS.magenta,
+    accentSoft: 'rgba(239, 34, 199, 0.20)',
+    borderGlow: NEO_COLORS.purple,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'sunburst',
+    pattern: 'dashedRule',
   },
   {
     id: 1,
-    name: 'Champagne Pearl Glow',
-    baseGradient: 'linear-gradient(160deg, #2A1F1A 0%, #432C22 42%, #211714 78%, #140E0C 100%)',
-    orb1: 'radial-gradient(circle, rgba(253, 186, 116, 0.38) 0%, rgba(217, 119, 87, 0.14) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(254, 215, 170, 0.30) 0%, rgba(180, 83, 9, 0.12) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(255, 247, 237, 0.22) 0%, transparent 70%)',
-    accent: '#FDBA74',
-    accentSoft: 'rgba(253, 186, 116, 0.25)',
-    borderGlow: 'rgba(253, 186, 116, 0.75)',
-    frameBg: 'linear-gradient(145deg, rgba(255, 251, 245, 0.96) 0%, rgba(254, 240, 226, 0.92) 100%)',
-    pattern: 'bokeh',
+    name: 'Acid Lime Spiral',
+    baseGradient:
+      'radial-gradient(circle at 50% 45%, #B4FE7C 0%, #C2FF8E 46%, #F6F3D9 92%)',
+    orb1: 'radial-gradient(circle, rgba(144, 252, 65, 0.46) 0%, rgba(180, 254, 124, 0.18) 54%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(182, 83, 236, 0.34) 0%, rgba(241, 68, 154, 0.16) 52%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(31, 193, 249, 0.30) 0%, transparent 70%)',
+    accent: NEO_COLORS.magenta,
+    accentSoft: 'rgba(144, 252, 65, 0.28)',
+    borderGlow: NEO_COLORS.lime,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'flower',
+    pattern: 'spiral',
   },
   {
     id: 2,
-    name: 'Berry Sunset Mesh',
-    baseGradient: 'linear-gradient(150deg, #290F2E 0%, #581C4F 38%, #3B122C 74%, #19091A 100%)',
-    orb1: 'radial-gradient(circle, rgba(251, 113, 133, 0.40) 0%, rgba(225, 29, 72, 0.15) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(253, 164, 175, 0.32) 0%, rgba(192, 38, 211, 0.14) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(254, 205, 211, 0.20) 0%, transparent 70%)',
-    accent: '#FB7185',
-    accentSoft: 'rgba(251, 113, 133, 0.26)',
-    borderGlow: 'rgba(253, 164, 175, 0.75)',
-    frameBg: 'linear-gradient(145deg, rgba(45, 16, 36, 0.95) 0%, rgba(24, 10, 24, 0.98) 100%)',
-    pattern: 'ribbons',
+    name: 'Hot Pink Berry Pop',
+    baseGradient:
+      'linear-gradient(165deg, #F6F3D9 0%, #FDE2EE 34%, #EC577E 76%, #EF3088 100%)',
+    orb1: 'radial-gradient(circle, rgba(239, 48, 136, 0.44) 0%, rgba(236, 87, 126, 0.18) 52%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(140, 255, 61, 0.42) 0%, rgba(180, 254, 124, 0.14) 54%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(249, 255, 21, 0.32) 0%, transparent 70%)',
+    accent: NEO_COLORS.lime,
+    accentSoft: 'rgba(239, 48, 136, 0.22)',
+    borderGlow: NEO_COLORS.hotPink,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.ink,
+    chipText: NEO_COLORS.ribbonYellow,
+    iconGlyph: 'infinity',
+    pattern: 'halos',
   },
   {
     id: 3,
-    name: 'Midnight Sapphire Studio',
-    baseGradient: 'linear-gradient(160deg, #070D19 0%, #0F2142 46%, #0B152C 80%, #060A14 100%)',
-    orb1: 'radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(14, 165, 233, 0.12) 50%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(129, 140, 248, 0.30) 0%, rgba(56, 189, 248, 0.08) 52%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(186, 230, 253, 0.18) 0%, transparent 70%)',
-    accent: '#38BDF8',
-    accentSoft: 'rgba(56, 189, 248, 0.24)',
-    borderGlow: 'rgba(56, 189, 248, 0.72)',
-    frameBg: 'linear-gradient(145deg, rgba(22, 35, 60, 0.95) 0%, rgba(11, 18, 32, 0.97) 100%)',
-    pattern: 'dots',
+    name: 'Sunny Yellow Acid',
+    baseGradient:
+      'linear-gradient(180deg, #B4FE7C 0%, #EBDE53 26%, #F6F3D9 64%, #F6F3D9 100%)',
+    orb1: 'radial-gradient(circle, rgba(249, 255, 21, 0.44) 0%, rgba(144, 252, 65, 0.18) 52%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(31, 193, 249, 0.34) 0%, rgba(239, 34, 199, 0.14) 54%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(241, 68, 154, 0.28) 0%, transparent 70%)',
+    accent: NEO_COLORS.magenta,
+    accentSoft: 'rgba(235, 222, 83, 0.30)',
+    borderGlow: NEO_COLORS.lime,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'hourglass',
+    pattern: 'wavyTop',
   },
   {
     id: 4,
-    name: 'Coral Flash Kinetic',
-    baseGradient: 'linear-gradient(160deg, #1B0B08 0%, #38140C 44%, #1A0B12 80%, #0D090C 100%)',
-    orb1: 'radial-gradient(circle, rgba(238, 77, 45, 0.42) 0%, rgba(238, 77, 45, 0.14) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(255, 214, 0, 0.28) 0%, rgba(238, 77, 45, 0.10) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(255, 237, 213, 0.18) 0%, transparent 70%)',
-    accent: '#FFD600',
-    accentSoft: 'rgba(255, 214, 0, 0.22)',
-    borderGlow: 'rgba(255, 214, 0, 0.78)',
-    frameBg: 'linear-gradient(145deg, rgba(32, 18, 16, 0.96) 0%, rgba(16, 12, 12, 0.98) 100%)',
-    pattern: 'stripes',
+    name: 'Lilac Sunset Prism',
+    baseGradient:
+      'radial-gradient(circle at 50% 44%, #C753E1 0%, #E0A8F5 38%, #F6F3D9 84%)',
+    orb1: 'radial-gradient(circle, rgba(255, 107, 53, 0.44) 0%, rgba(239, 34, 199, 0.20) 52%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(140, 255, 61, 0.40) 0%, rgba(180, 254, 124, 0.14) 54%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(31, 193, 249, 0.28) 0%, transparent 70%)',
+    accent: NEO_COLORS.magenta,
+    accentSoft: 'rgba(199, 83, 225, 0.24)',
+    borderGlow: NEO_COLORS.purpleDeep,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'asterisk',
+    pattern: 'concentric',
   },
   {
     id: 5,
-    name: 'Emerald Botanical Mist',
-    baseGradient: 'linear-gradient(155deg, #071D1B 0%, #0F3834 45%, #092422 80%, #051211 100%)',
-    orb1: 'radial-gradient(circle, rgba(52, 211, 153, 0.34) 0%, rgba(16, 185, 129, 0.12) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, rgba(45, 212, 191, 0.10) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(209, 250, 229, 0.18) 0%, transparent 70%)',
-    accent: '#34D399',
-    accentSoft: 'rgba(52, 211, 153, 0.24)',
-    borderGlow: 'rgba(110, 231, 183, 0.72)',
-    frameBg: 'linear-gradient(145deg, rgba(14, 42, 38, 0.95) 0%, rgba(7, 22, 20, 0.97) 100%)',
+    name: 'Cyan Lime Mint',
+    baseGradient:
+      'linear-gradient(175deg, #F6F3D9 0%, #F6F3D9 42%, #C2FF8E 78%, #90FC41 100%)',
+    orb1: 'radial-gradient(circle, rgba(31, 193, 249, 0.44) 0%, rgba(140, 255, 61, 0.18) 52%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(241, 68, 154, 0.36) 0%, rgba(239, 34, 199, 0.14) 52%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(249, 255, 21, 0.32) 0%, transparent 70%)',
+    accent: NEO_COLORS.cyan,
+    accentSoft: 'rgba(31, 193, 249, 0.24)',
+    borderGlow: NEO_COLORS.cyan,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'arrow',
     pattern: 'waves',
   },
   {
     id: 6,
-    name: 'Lavender Dream Prism',
-    baseGradient: 'linear-gradient(155deg, #1A1033 0%, #2E1B5B 44%, #1E113A 78%, #100920 100%)',
-    orb1: 'radial-gradient(circle, rgba(192, 132, 252, 0.38) 0%, rgba(147, 51, 234, 0.14) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(244, 114, 182, 0.28) 0%, rgba(168, 85, 247, 0.10) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(243, 232, 255, 0.20) 0%, transparent 70%)',
-    accent: '#C084FC',
-    accentSoft: 'rgba(192, 132, 252, 0.25)',
-    borderGlow: 'rgba(216, 180, 254, 0.75)',
-    frameBg: 'linear-gradient(145deg, rgba(34, 21, 64, 0.95) 0%, rgba(17, 10, 34, 0.97) 100%)',
-    pattern: 'diamonds',
+    name: 'Rainbow Top Editorial',
+    baseGradient:
+      'linear-gradient(180deg, #B653EC 0%, #EF74C8 18%, #F6F3D9 48%, #F6F3D9 100%)',
+    orb1: 'radial-gradient(circle, rgba(31, 193, 249, 0.42) 0%, rgba(249, 255, 21, 0.22) 52%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(239, 34, 199, 0.38) 0%, rgba(182, 83, 236, 0.16) 54%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(144, 252, 65, 0.30) 0%, transparent 70%)',
+    accent: NEO_COLORS.purpleDeep,
+    accentSoft: 'rgba(182, 83, 236, 0.24)',
+    borderGlow: NEO_COLORS.magenta,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'asterisk',
+    pattern: 'ribbonArc',
   },
   {
     id: 7,
-    name: 'Sunset Terracotta Warmth',
-    baseGradient: 'linear-gradient(160deg, #2B130B 0%, #522312 42%, #2F150F 78%, #180A07 100%)',
-    orb1: 'radial-gradient(circle, rgba(251, 146, 60, 0.38) 0%, rgba(234, 88, 12, 0.14) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(253, 186, 116, 0.30) 0%, rgba(244, 63, 94, 0.10) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(255, 237, 213, 0.20) 0%, transparent 70%)',
-    accent: '#FB923C',
-    accentSoft: 'rgba(251, 146, 60, 0.26)',
-    borderGlow: 'rgba(253, 186, 116, 0.75)',
-    frameBg: 'linear-gradient(145deg, rgba(255, 248, 240, 0.96) 0%, rgba(254, 232, 214, 0.92) 100%)',
-    pattern: 'sparkles',
+    name: 'Lime Magenta Punch',
+    baseGradient:
+      'linear-gradient(155deg, #90FC41 0%, #C2FF8E 26%, #F6F3D9 62%, #F6F3D9 100%)',
+    orb1: 'radial-gradient(circle, rgba(144, 252, 65, 0.48) 0%, rgba(180, 254, 124, 0.20) 52%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(31, 193, 249, 0.36) 0%, rgba(249, 255, 21, 0.18) 54%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(239, 34, 199, 0.32) 0%, transparent 70%)',
+    accent: NEO_COLORS.magenta,
+    accentSoft: 'rgba(144, 252, 65, 0.28)',
+    borderGlow: NEO_COLORS.magenta,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'flower',
+    pattern: 'dots',
   },
   {
     id: 8,
-    name: 'Mocha Gold Editorial',
-    baseGradient: 'linear-gradient(155deg, #1B1510 0%, #36281A 45%, #201811 80%, #110D09 100%)',
-    orb1: 'radial-gradient(circle, rgba(245, 198, 92, 0.34) 0%, rgba(202, 138, 4, 0.13) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(254, 240, 138, 0.24) 0%, rgba(161, 98, 7, 0.10) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(255, 251, 235, 0.18) 0%, transparent 70%)',
-    accent: '#FACC15',
-    accentSoft: 'rgba(250, 204, 21, 0.22)',
-    borderGlow: 'rgba(253, 224, 71, 0.72)',
-    frameBg: 'linear-gradient(145deg, rgba(36, 28, 20, 0.96) 0%, rgba(18, 14, 10, 0.98) 100%)',
-    pattern: 'grid',
+    name: 'Cream Minimal Blush',
+    baseGradient:
+      'linear-gradient(180deg, #F6F3D9 0%, #F6F3D9 58%, #E6B4F7 84%, #C753E1 100%)',
+    orb1: 'radial-gradient(circle, rgba(31, 193, 249, 0.42) 0%, rgba(199, 83, 225, 0.18) 54%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(236, 87, 126, 0.38) 0%, rgba(241, 68, 154, 0.14) 54%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(249, 255, 21, 0.26) 0%, transparent 70%)',
+    accent: NEO_COLORS.cyan,
+    accentSoft: 'rgba(199, 83, 225, 0.22)',
+    borderGlow: NEO_COLORS.purple,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'hourglass',
+    pattern: 'stripes',
   },
   {
     id: 9,
-    name: 'Cherry Blossom Neon',
-    baseGradient: 'linear-gradient(160deg, #1E0A1B 0%, #441236 42%, #240B24 78%, #100511 100%)',
-    orb1: 'radial-gradient(circle, rgba(255, 92, 168, 0.40) 0%, rgba(236, 72, 153, 0.15) 48%, transparent 72%)',
-    orb2: 'radial-gradient(circle, rgba(255, 180, 218, 0.30) 0%, rgba(244, 63, 94, 0.12) 50%, transparent 74%)',
-    orb3: 'radial-gradient(circle, rgba(255, 240, 248, 0.22) 0%, transparent 70%)',
-    accent: '#FF5CA8',
-    accentSoft: 'rgba(255, 92, 168, 0.26)',
-    borderGlow: 'rgba(255, 166, 212, 0.78)',
-    frameBg: 'linear-gradient(145deg, rgba(40, 14, 34, 0.95) 0%, rgba(20, 7, 18, 0.98) 100%)',
-    pattern: 'halos',
+    name: 'Electric Violet Pop',
+    baseGradient:
+      'linear-gradient(150deg, #B653EC 0%, #D99BF5 30%, #F6F3D9 68%, #EFE9C6 100%)',
+    orb1: 'radial-gradient(circle, rgba(182, 83, 236, 0.45) 0%, rgba(199, 83, 225, 0.18) 52%, transparent 74%)',
+    orb2: 'radial-gradient(circle, rgba(249, 255, 21, 0.40) 0%, rgba(140, 255, 61, 0.20) 54%, transparent 75%)',
+    orb3: 'radial-gradient(circle, rgba(31, 193, 249, 0.36) 0%, transparent 70%)',
+    accent: NEO_COLORS.lime,
+    accentSoft: 'rgba(182, 83, 236, 0.24)',
+    borderGlow: NEO_COLORS.lime,
+    frameBg: NEO_COLORS.cream,
+    inkColor: NEO_COLORS.ink,
+    chipBg: NEO_COLORS.magenta,
+    chipText: NEO_COLORS.white,
+    iconGlyph: 'doubleChevron',
+    pattern: 'diamonds',
   },
 ];
 
-export function resolveBackdropPalette(variant?: number, fallbackTheme?: BackdropTheme): BackdropPalette {
+export function resolveBackdropPalette(
+  variant?: number,
+  fallbackTheme?: BackdropTheme
+): BackdropPalette {
   if (typeof variant === 'number' && Number.isFinite(variant)) {
-    const idx = ((Math.floor(variant) % BACKDROP_PALETTES.length) + BACKDROP_PALETTES.length) % BACKDROP_PALETTES.length;
+    const idx =
+      ((Math.floor(variant) % BACKDROP_PALETTES.length) +
+        BACKDROP_PALETTES.length) %
+      BACKDROP_PALETTES.length;
     return BACKDROP_PALETTES[idx];
   }
-  if (fallbackTheme === 'promo') return BACKDROP_PALETTES[4];
-  if (fallbackTheme === 'editorial') return BACKDROP_PALETTES[3];
+  if (fallbackTheme === 'promo') return BACKDROP_PALETTES[7];
+  if (fallbackTheme === 'editorial') return BACKDROP_PALETTES[1];
   return BACKDROP_PALETTES[0];
 }
 
@@ -167,16 +243,15 @@ export const AnimatedBackdrop: React.FC<{
   const frame = useCurrentFrame();
   const palette = resolveBackdropPalette(variant, theme);
 
-  const phaseOffset = palette.id * 0.95;
-  const t = frame * 0.024 + phaseOffset;
-
-  const orb1X = Math.sin(t * 0.85) * 95;
-  const orb1Y = Math.cos(t * 0.65) * 75;
-  const orb2X = Math.cos(t * 0.72) * 110;
-  const orb2Y = Math.sin(t * 0.88) * 90;
-  const orb3X = Math.sin(t * 0.55 + 1.4) * 80;
-  const orb3Y = Math.cos(t * 0.6 + 0.8) * 100;
-  const shimmerX = ((frame * 6 + palette.id * 210) % 2400) - 650;
+  // Gentle micro-float drift (~4-6 px/s) matching remotion_video_analysis.json hold spec
+  const phase = palette.id * 1.1;
+  const t = frame * 0.022 + phase;
+  const orb1X = Math.sin(t * 0.8) * 32;
+  const orb1Y = Math.cos(t * 0.65) * 28;
+  const orb2X = Math.cos(t * 0.72) * 36;
+  const orb2Y = Math.sin(t * 0.85) * 30;
+  const orb3X = Math.sin(t * 0.55 + 1.4) * 28;
+  const orb3Y = Math.cos(t * 0.6 + 0.8) * 34;
 
   return (
     <AbsoluteFill
@@ -185,123 +260,198 @@ export const AnimatedBackdrop: React.FC<{
         overflow: 'hidden',
       }}
     >
-      {/* Ambient floating light orbs */}
+      {/* Soft edge-bleeding neon orbs (never muddy, always bright & editorial) */}
       <div
         style={{
           position: 'absolute',
-          top: 70 + orb1Y,
-          left: palette.id % 2 === 0 ? -130 + orb1X : undefined,
-          right: palette.id % 2 === 1 ? -130 + orb1X : undefined,
+          top: -120 + orb1Y,
+          left: palette.id % 2 === 0 ? -150 + orb1X : undefined,
+          right: palette.id % 2 === 1 ? -150 + orb1X : undefined,
           width: 720,
           height: 720,
           borderRadius: '50%',
           background: palette.orb1,
-          filter: 'blur(38px)',
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 200 + orb2Y,
-          right: palette.id % 2 === 0 ? -140 + orb2X : undefined,
-          left: palette.id % 2 === 1 ? -140 + orb2X : undefined,
-          width: 740,
-          height: 740,
-          borderRadius: '50%',
-          background: palette.orb2,
           filter: 'blur(42px)',
         }}
       />
       <div
         style={{
           position: 'absolute',
-          top: 780 + orb3Y,
-          left: 250 + orb3X,
-          width: 520,
-          height: 520,
+          bottom: -110 + orb2Y,
+          right: palette.id % 2 === 0 ? -140 + orb2X : undefined,
+          left: palette.id % 2 === 1 ? -140 + orb2X : undefined,
+          width: 760,
+          height: 760,
+          borderRadius: '50%',
+          background: palette.orb2,
+          filter: 'blur(46px)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          top: 760 + orb3Y,
+          left: 260 + orb3X,
+          width: 540,
+          height: 540,
           borderRadius: '50%',
           background: palette.orb3,
-          filter: 'blur(32px)',
+          filter: 'blur(40px)',
         }}
       />
 
-      {/* Pattern layer unique to each of the 10 variants */}
-      {palette.pattern === 'stripes' && (
-        <AbsoluteFill
+      {/* Editorial fine-line graphic geometry inspired by reference sets A–E */}
+      {(palette.pattern === 'spiral' || palette.pattern === 'concentric') && (
+        <svg
+          width="1080"
+          height="1920"
+          style={{ position: 'absolute', inset: 0, opacity: 0.32 }}
+        >
+          {[220, 340, 470, 610].map((r, i) => (
+            <circle
+              key={i}
+              cx={540 + Math.sin(t + i) * 14}
+              cy={960 + Math.cos(t + i) * 14}
+              r={r}
+              fill="none"
+              stroke={NEO_COLORS.ink}
+              strokeWidth={1.8}
+            />
+          ))}
+        </svg>
+      )}
+
+      {palette.pattern === 'wavyTop' && (
+        <svg
+          width="1260"
+          height="110"
+          viewBox="0 0 1260 110"
           style={{
-            backgroundImage: `repeating-linear-gradient(-35deg, ${palette.accentSoft} 0px, ${palette.accentSoft} 2px, transparent 2px, transparent 36px)`,
-            transform: `translateY(${(frame * 1.3) % 72}px)`,
-            opacity: 0.45,
+            position: 'absolute',
+            top: 26,
+            left: -((frame * 1.1) % 120),
+            opacity: 0.65,
           }}
-        />
+        >
+          <path
+            d="M 0 55 Q 30 12, 60 55 T 120 55 T 180 55 T 240 55 T 300 55 T 360 55 T 420 55 T 480 55 T 540 55 T 600 55 T 660 55 T 720 55 T 780 55 T 840 55 T 900 55 T 960 55 T 1020 55 T 1080 55 T 1140 55 T 1200 55 T 1260 55"
+            fill="none"
+            stroke={NEO_COLORS.ink}
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </svg>
+      )}
+
+      {palette.pattern === 'dashedRule' && (
+        <svg
+          width="1080"
+          height="1920"
+          style={{ position: 'absolute', inset: 0, opacity: 0.25 }}
+        >
+          <line
+            x1="44"
+            y1="305"
+            x2="1036"
+            y2="305"
+            stroke={NEO_COLORS.ink}
+            strokeWidth="2.4"
+            strokeDasharray="12 10"
+          />
+          <line
+            x1="44"
+            y1="1540"
+            x2="1036"
+            y2="1540"
+            stroke={NEO_COLORS.ink}
+            strokeWidth="2.4"
+            strokeDasharray="12 10"
+          />
+        </svg>
+      )}
+
+      {palette.pattern === 'halos' && (
+        <svg
+          width="1080"
+          height="1920"
+          style={{ position: 'absolute', inset: 0, opacity: 0.28 }}
+        >
+          <circle
+            cx={120 + orb1X * 0.4}
+            cy={340 + orb1Y * 0.4}
+            r={170}
+            fill="none"
+            stroke={NEO_COLORS.ink}
+            strokeWidth={2}
+          />
+          <circle
+            cx={940 + orb2X * 0.4}
+            cy={1480 + orb2Y * 0.4}
+            r={220}
+            fill="none"
+            stroke={NEO_COLORS.ink}
+            strokeWidth={2}
+          />
+        </svg>
+      )}
+
+      {palette.pattern === 'ribbonArc' && (
+        <svg
+          width="1080"
+          height="1920"
+          style={{ position: 'absolute', inset: 0, opacity: 0.26 }}
+        >
+          <path
+            d={`M -60 ${320 + orb1Y} Q 340 ${160 - orb1Y}, 680 ${380 + orb2Y} T 1160 ${260 - orb2Y}`}
+            fill="none"
+            stroke={NEO_COLORS.ink}
+            strokeWidth="2.5"
+          />
+          <path
+            d={`M -60 ${1580 - orb2Y} Q 380 ${1720 + orb1Y}, 740 ${1490 - orb1Y} T 1160 ${1640 + orb2Y}`}
+            fill="none"
+            stroke={NEO_COLORS.ink}
+            strokeWidth="2.5"
+          />
+        </svg>
       )}
 
       {palette.pattern === 'dots' && (
         <AbsoluteFill
           style={{
-            backgroundImage: `radial-gradient(${palette.accent}44 2px, transparent 2px)`,
+            backgroundImage: `radial-gradient(rgba(14, 9, 7, 0.14) 2px, transparent 2px)`,
             backgroundSize: '42px 42px',
-            backgroundPosition: `${(frame * 0.45) % 42}px ${(frame * 0.45) % 42}px`,
-            opacity: 0.55,
+            backgroundPosition: `${(frame * 0.35) % 42}px ${(frame * 0.35) % 42}px`,
           }}
         />
       )}
 
-      {palette.pattern === 'grid' && (
+      {palette.pattern === 'stripes' && (
         <AbsoluteFill
           style={{
-            backgroundImage: `linear-gradient(${palette.accent}1E 1px, transparent 1px), linear-gradient(90deg, ${palette.accent}1E 1px, transparent 1px)`,
-            backgroundSize: '64px 64px',
-            backgroundPosition: `${(frame * 0.35) % 64}px ${(frame * 0.35) % 64}px`,
-            opacity: 0.6,
+            backgroundImage:
+              'repeating-linear-gradient(-35deg, rgba(14, 9, 7, 0.06) 0px, rgba(14, 9, 7, 0.06) 2px, transparent 2px, transparent 40px)',
+            transform: `translateY(${(frame * 0.9) % 80}px)`,
           }}
         />
       )}
 
-      {(palette.pattern === 'rings' || palette.pattern === 'halos') && (
-        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: 0.24 }}>
-          <circle cx={140 + orb3X * 0.45} cy={310 + orb1Y * 0.4} r={145} fill="none" stroke={palette.accent} strokeWidth={2} />
-          <circle cx={930 + orb2X * 0.35} cy={1480 + orb2Y * 0.35} r={195} fill="none" stroke={palette.accent} strokeWidth={2} />
-          <circle cx={920 - orb1X * 0.25} cy={420 + orb3Y * 0.3} r={95} fill="none" stroke="#FFFFFF" strokeWidth={1.5} opacity={0.5} />
-          {palette.pattern === 'halos' && (
-            <circle cx={150 + orb2X * 0.3} cy={1380 - orb1Y * 0.3} r={120} fill="none" stroke="#FFFFFF" strokeWidth={1.5} opacity={0.45} />
-          )}
-        </svg>
-      )}
-
-      {(palette.pattern === 'bokeh' || palette.pattern === 'sparkles') && (
-        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: 0.32 }}>
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-            const bx = ((i * 157 + 90) % 980) + Math.sin(t + i) * 28;
-            const by = ((i * 251 + 140 - frame * (0.7 + (i % 3) * 0.35)) % 1920 + 1920) % 1920;
-            const r = palette.pattern === 'bokeh' ? 18 + (i % 4) * 14 : 5 + (i % 3) * 4;
-            return (
-              <circle
-                key={i}
-                cx={bx}
-                cy={by}
-                r={r}
-                fill={i % 2 === 0 ? palette.accent : '#FFFFFF'}
-                opacity={0.35 + (i % 3) * 0.18}
-              />
-            );
-          })}
-        </svg>
-      )}
-
-      {(palette.pattern === 'waves' || palette.pattern === 'ribbons') && (
-        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: 0.26 }}>
-          {[0, 1, 2, 3].map((row) => {
-            const baseY = 260 + row * 440;
-            const shift = Math.sin(t * 0.9 + row * 1.1) * 55;
+      {palette.pattern === 'waves' && (
+        <svg
+          width="1080"
+          height="1920"
+          style={{ position: 'absolute', inset: 0, opacity: 0.24 }}
+        >
+          {[0, 1, 2].map((row) => {
+            const baseY = 360 + row * 560;
+            const shift = Math.sin(t * 0.8 + row) * 32;
             return (
               <path
                 key={row}
-                d={`M -60 ${baseY + shift} Q 270 ${baseY - 90 - shift}, 540 ${baseY + shift} T 1140 ${baseY - shift}`}
+                d={`M -60 ${baseY + shift} Q 270 ${baseY - 60 - shift}, 540 ${baseY + shift} T 1140 ${baseY - shift}`}
                 fill="none"
-                stroke={row % 2 === 0 ? palette.accent : '#FFFFFF'}
-                strokeWidth={palette.pattern === 'ribbons' ? 4 : 2.2}
-                opacity={0.6}
+                stroke={NEO_COLORS.ink}
+                strokeWidth="2.2"
               />
             );
           })}
@@ -309,14 +459,18 @@ export const AnimatedBackdrop: React.FC<{
       )}
 
       {palette.pattern === 'diamonds' && (
-        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: 0.24 }}>
+        <svg
+          width="1080"
+          height="1920"
+          style={{ position: 'absolute', inset: 0, opacity: 0.22 }}
+        >
           {[
-            { cx: 110, cy: 360, s: 75 },
-            { cx: 960, cy: 620, s: 90 },
-            { cx: 120, cy: 1380, s: 85 },
-            { cx: 940, cy: 1560, s: 70 },
+            { cx: 110, cy: 360, s: 72 },
+            { cx: 960, cy: 620, s: 84 },
+            { cx: 120, cy: 1420, s: 78 },
+            { cx: 950, cy: 1580, s: 68 },
           ].map((d, i) => {
-            const rot = (frame * 0.4 + i * 25) % 360;
+            const rot = (frame * 0.35 + i * 25) % 360;
             return (
               <rect
                 key={i}
@@ -326,7 +480,7 @@ export const AnimatedBackdrop: React.FC<{
                 height={d.s}
                 rx={14}
                 fill="none"
-                stroke={i % 2 === 0 ? palette.accent : '#FFFFFF'}
+                stroke={NEO_COLORS.ink}
                 strokeWidth={2}
                 transform={`rotate(${rot} ${d.cx} ${d.cy})`}
               />
@@ -334,20 +488,6 @@ export const AnimatedBackdrop: React.FC<{
           })}
         </svg>
       )}
-
-      {/* Subtle diagonal sheen sweep */}
-      <div
-        style={{
-          position: 'absolute',
-          top: -220,
-          left: shimmerX,
-          width: 320,
-          height: 2450,
-          transform: 'rotate(22deg)',
-          background:
-            'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%)',
-        }}
-      />
     </AbsoluteFill>
   );
 };

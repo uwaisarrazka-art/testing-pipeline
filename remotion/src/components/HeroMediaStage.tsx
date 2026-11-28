@@ -1,7 +1,19 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import {
+  AbsoluteFill,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 import { LayoutMode, SegmentMediaKind } from '../types';
 import { BackdropPalette } from './AnimatedBackdrop';
+import {
+  HolographicBlob,
+  NEO_COLORS,
+  RainbowCornerRibbon,
+  RibbonCorner,
+} from './NeoY2kAccents';
 import { SmartMedia } from './SmartMedia';
 
 interface HeroMediaStageProps {
@@ -12,17 +24,20 @@ interface HeroMediaStageProps {
   mediaHeight?: number;
   durationFrames: number;
   palette: BackdropPalette;
+  segmentIndex?: number;
   enterDirection?: 'up' | 'left' | 'right' | 'zoom';
   kenBurnsMode?: 'zoomIn' | 'zoomOut' | 'panLeft' | 'panRight' | 'none';
   tagLabel?: string;
+  fontFamily?: string;
   heroTop?: number;
   heroHeight?: number;
 }
 
 /**
- * Computes exact framed card dimensions so:
- * - Portrait 9:16 media is LARGE (hero centerpiece) with <= 6% total vertical crop (<= 3% top/bottom)
- * - 3:4, 1:1, and 16:9 media render at 0% crop (exact natural aspect ratio)
+ * Computes exact framed card dimensions strictly honoring the user's crop ceiling:
+ * - Portrait 9:16-like media: at most 4.5% total vertical crop (~2.25% top + 2.25% bottom),
+ *   hard-clamped so crop NEVER exceeds 9% (always <= 10% max rule).
+ * - 3:4, 1:1, and 16:9 media: strictly 0% crop (exact natural aspect ratio).
  */
 function computeAdaptiveFrameBox(
   mediaType: SegmentMediaKind,
@@ -38,19 +53,21 @@ function computeAdaptiveFrameBox(
       ? 9 / 16
       : 3 / 4;
 
-  // Portrait 9:16-like media: allow at most 5.5% total top/bottom crop (2.75% each) for a fuller hero card
+  // Portrait 9:16-like media: exact height fit + <= 4.5% width expansion (never > 9% crop)
   if (natAR <= 0.64) {
     const innerH = maxInnerH;
     const exactW = innerH * natAR;
-    const expandedW = Math.min(maxInnerW, Math.round(exactW * 1.055));
+    const maxSafeW = Math.round(exactW * 1.09);
+    const preferredW = Math.round(exactW * 1.045);
+    const innerW = Math.min(maxInnerW, maxSafeW, Math.max(Math.round(exactW), preferredW));
     return {
-      innerW: Math.max(660, expandedW),
+      innerW,
       innerH,
       fitMode: 'cover',
     };
   }
 
-  // 3:4, 1:1, or landscape media: 0% crop! Match natural aspect ratio cleanly inside max bounds
+  // 3:4, 1:1, or landscape media: strictly 0% crop! Match natural aspect ratio cleanly
   let innerW = maxInnerW;
   let innerH = Math.round(innerW / natAR);
   if (innerH > maxInnerH) {
@@ -64,6 +81,13 @@ function computeAdaptiveFrameBox(
   };
 }
 
+const CORNER_PAIRS: [RibbonCorner, RibbonCorner][] = [
+  ['topRight', 'bottomLeft'],
+  ['topLeft', 'bottomRight'],
+  ['topRight', 'bottomRight'],
+  ['topLeft', 'bottomLeft'],
+];
+
 export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
   layoutMode,
   mediaType,
@@ -72,11 +96,13 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
   mediaHeight,
   durationFrames,
   palette,
+  segmentIndex = 0,
   enterDirection = 'up',
   kenBurnsMode = 'zoomIn',
   tagLabel,
-  heroTop = 276,
-  heroHeight = 1230,
+  fontFamily = '"Archivo", "Arial Black", "Segoe UI", sans-serif',
+  heroTop = 318,
+  heroHeight = 1150,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -88,10 +114,18 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
       ? 9 / 16
       : 3 / 4;
 
-  // === MODE 1: FULL SCREEN VIDEO (0% crop on 9:16, uncropped full-width hero on wider photos) ===
+  const [cornerA, cornerB] = CORNER_PAIRS[(segmentIndex + palette.id) % CORNER_PAIRS.length];
+  const blobVariant =
+    (segmentIndex + palette.id) % 3 === 0
+      ? 'rainbow'
+      : (segmentIndex + palette.id) % 3 === 1
+      ? 'limeCyan'
+      : 'pinkPurple';
+
+  // === MODE 1: FULL SCREEN VIDEO (0% crop on 9:16, 0% crop hero on wider photos) ===
   if (layoutMode === 'fullscreen') {
-    const isPortraitFullBleed = natAR <= 0.66;
-    const fadeIn = interpolate(frame, [0, 6], [0.85, 1], {
+    const isPortraitFullBleed = natAR <= 0.62;
+    const fadeIn = interpolate(frame, [0, 5], [0.88, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
@@ -107,16 +141,29 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
             kenBurnsMode={mediaType === 'video' ? 'none' : kenBurnsMode}
             style={{ width: '100%', height: '100%' }}
           />
-          {/* Subtle top & bottom readability scrims — center hero product stays 100% clear */}
+          {/* Light editorial edge framing — playful Neo-Y2K ribbons tucked at far corners */}
+          <RainbowCornerRibbon
+            corner={cornerA}
+            uid={`fs-${palette.id}-${segmentIndex}`}
+            scale={0.78}
+            opacity={0.86}
+          />
+          <RainbowCornerRibbon
+            corner={cornerB}
+            uid={`fs2-${palette.id}-${segmentIndex}`}
+            scale={0.74}
+            opacity={0.84}
+          />
+          {/* Subtle top/bottom soft edge tint only for safe UI readability */}
           <div
             style={{
               position: 'absolute',
               top: 0,
               left: 0,
               right: 0,
-              height: 410,
+              height: 260,
               background:
-                'linear-gradient(180deg, rgba(8, 10, 16, 0.72) 0%, rgba(8, 10, 16, 0.34) 55%, transparent 100%)',
+                'linear-gradient(180deg, rgba(14, 9, 7, 0.32) 0%, transparent 100%)',
               pointerEvents: 'none',
             }}
           />
@@ -126,9 +173,9 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
               bottom: 0,
               left: 0,
               right: 0,
-              height: 580,
+              height: 360,
               background:
-                'linear-gradient(0deg, rgba(8, 10, 16, 0.82) 0%, rgba(8, 10, 16, 0.42) 52%, transparent 100%)',
+                'linear-gradient(0deg, rgba(14, 9, 7, 0.36) 0%, transparent 100%)',
               pointerEvents: 'none',
             }}
           />
@@ -136,9 +183,9 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
       );
     }
 
-    // Wider photo (3:4, 1:1, 16:9) in fullscreen mode: full-width uncropped hero over animated backdrop
-    const maxW = 1044;
-    const maxH = 1260;
+    // Wider photo/video (3:4, 1:1, 16:9) in fullscreen mode: 0% crop rounded-rect hero over bright cream+neon backdrop
+    const maxW = 1000;
+    const maxH = Math.min(1220, heroHeight);
     let w = maxW;
     let h = Math.round(w / natAR);
     if (h > maxH) {
@@ -149,7 +196,7 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
     const enter = spring({
       frame,
       fps,
-      config: { damping: 16, stiffness: 140 },
+      config: { damping: 16, stiffness: 145 },
     });
 
     return (
@@ -168,22 +215,41 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
         >
           <div
             style={{
+              position: 'relative',
               width: w,
               height: h,
-              borderRadius: 24,
-              overflow: 'hidden',
-              boxShadow: `0 24px 64px rgba(0, 0, 0, 0.58), 0 0 0 2px ${palette.borderGlow}`,
               transform: `scale(${interpolate(enter, [0, 1], [0.94, 1])})`,
               opacity: fadeIn,
             }}
           >
-            <SmartMedia
-              mediaType={mediaType}
-              mediaSrc={mediaSrc}
-              durationFrames={durationFrames}
-              fitMode="contain"
-              kenBurnsMode={mediaType === 'video' ? 'none' : kenBurnsMode}
-              borderRadius={24}
+            <div
+              style={{
+                width: '100%',
+                height: '100%',
+                borderRadius: 46,
+                overflow: 'hidden',
+                boxShadow: '0 22px 54px rgba(14, 9, 7, 0.18)',
+              }}
+            >
+              <SmartMedia
+                mediaType={mediaType}
+                mediaSrc={mediaSrc}
+                durationFrames={durationFrames}
+                fitMode="contain"
+                kenBurnsMode={mediaType === 'video' ? 'none' : kenBurnsMode}
+                borderRadius={46}
+              />
+            </div>
+            <RainbowCornerRibbon
+              corner={cornerA}
+              uid={`fsw-${palette.id}-${segmentIndex}`}
+              scale={0.8}
+            />
+            <HolographicBlob
+              position={cornerB}
+              variant={blobVariant}
+              size={220}
+              opacity={0.9}
             />
           </div>
         </div>
@@ -191,45 +257,34 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
     );
   }
 
-  // === MODE 2: FRAMED HERO VIDEO (LARGE adaptive frame, <= 5.5% top/bottom crop or 0% crop!) ===
+  // === MODE 2: NEO-Y2K FRAMED HERO CARD (Borderless rounded-rect window, <= 4.5% or 0% crop!) ===
   const enter = spring({
     frame,
     fps,
-    config: { damping: 16, stiffness: 145, mass: 0.9 },
+    config: { damping: 17, stiffness: 135, mass: 0.95 },
   });
 
-  const exitStart = Math.max(12, durationFrames - 8);
-  const exitProgress = interpolate(frame, [exitStart, durationFrames], [0, 1], {
+  // Gentle micro-float hold matching remotion_video_analysis.json
+  const floatY = Math.sin(frame * 0.065) * 3.5;
+  const enterTx =
+    enterDirection === 'left'
+      ? interpolate(enter, [0, 1], [-55, 0])
+      : enterDirection === 'right'
+      ? interpolate(enter, [0, 1], [55, 0])
+      : 0;
+  const enterTy = enterDirection === 'up' ? interpolate(enter, [0, 1], [55, 0]) : 0;
+  const enterScale =
+    enterDirection === 'zoom'
+      ? interpolate(enter, [0, 1], [0.91, 1])
+      : interpolate(enter, [0, 1], [0.96, 1]);
+
+  const opacity = interpolate(frame, [0, 5], [0.85, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const floatY = Math.sin(frame * 0.075) * 3.5;
-  const enterTx =
-    enterDirection === 'left'
-      ? interpolate(enter, [0, 1], [-85, 0])
-      : enterDirection === 'right'
-      ? interpolate(enter, [0, 1], [85, 0])
-      : 0;
-  const enterTy = enterDirection === 'up' ? interpolate(enter, [0, 1], [70, 0]) : 0;
-  const enterScale =
-    enterDirection === 'zoom'
-      ? interpolate(enter, [0, 1], [0.88, 1])
-      : interpolate(enter, [0, 1], [0.94, 1]);
-
-  const exitScale = interpolate(exitProgress, [0, 1], [1, 0.96]);
-  const exitTy = interpolate(exitProgress, [0, 1], [0, -24]);
-  const opacity =
-    interpolate(frame, [0, 5], [0, 1], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    }) * interpolate(exitProgress, [0, 1], [1, 0]);
-
-  const glossX = interpolate(frame % 120, [0, 58, 120], [-280, 1150, 1150]);
-
-  const framePad = 12;
-  const maxInnerW = 948;
-  const maxInnerH = Math.max(600, heroHeight - framePad * 2);
+  const maxInnerW = 928;
+  const maxInnerH = Math.max(600, heroHeight - 16);
   const { innerW, innerH, fitMode } = computeAdaptiveFrameBox(
     mediaType,
     mediaWidth,
@@ -255,29 +310,24 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
       <div
         style={{
           position: 'relative',
-          width: innerW + framePad * 2,
-          height: innerH + framePad * 2,
-          padding: framePad,
-          boxSizing: 'border-box',
-          borderRadius: 34,
-          background: palette.frameBg,
-          border: `3px solid ${palette.borderGlow}`,
-          boxShadow: `0 28px 72px rgba(0, 0, 0, 0.56), 0 0 42px ${palette.accentSoft}`,
+          width: innerW,
+          height: innerH,
           opacity,
-          transform: `translate(${enterTx}px, ${enterTy + floatY + exitTy}px) scale(${
-            enterScale * exitScale
-          })`,
+          transform: `translate(${enterTx}px, ${enterTy + floatY}px) scale(${enterScale})`,
           transformOrigin: 'center center',
         }}
       >
+        {/* Clean borderless rounded-rectangle media window (z=4 in cardLayerStack) */}
         <div
           style={{
             position: 'relative',
             width: '100%',
             height: '100%',
-            borderRadius: 24,
+            borderRadius: 48,
             overflow: 'hidden',
-            backgroundColor: '#0B0F19',
+            backgroundColor: NEO_COLORS.cream,
+            boxShadow: '0 22px 54px rgba(14, 9, 7, 0.18)',
+            zIndex: 10,
           }}
         >
           <SmartMedia
@@ -286,47 +336,45 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
             durationFrames={durationFrames}
             fitMode={fitMode}
             kenBurnsMode={mediaType === 'video' ? 'none' : kenBurnsMode}
-            borderRadius={24}
+            borderRadius={48}
           />
 
-          {/* Subtle glossy sweep */}
-          <div
-            style={{
-              position: 'absolute',
-              top: -80,
-              left: glossX,
-              width: 150,
-              height: '140%',
-              transform: 'rotate(22deg)',
-              background:
-                'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.16) 50%, transparent 100%)',
-              pointerEvents: 'none',
-            }}
-          />
-
-          {/* Clean top-left media tag */}
+          {/* Minimal neo-editorial media tag — auto-flips away from corner ribbon */}
           {tagLabel ? (
             <div
               style={{
                 position: 'absolute',
-                top: 18,
-                left: 18,
+                top: 22,
+                left: cornerA === 'topLeft' ? undefined : 22,
+                right: cornerA === 'topLeft' ? 22 : undefined,
                 padding: '8px 18px',
-                borderRadius: 999,
-                backgroundColor: 'rgba(12, 14, 22, 0.82)',
-                border: `2px solid ${palette.borderGlow}`,
-                color: '#FFFFFF',
-                fontSize: 22,
+                backgroundColor: NEO_COLORS.ink,
+                color: NEO_COLORS.white,
+                fontFamily,
+                fontSize: 20,
                 fontWeight: 800,
-                letterSpacing: '0.05em',
-                backdropFilter: 'blur(8px)',
-                boxShadow: '0 8px 20px rgba(0,0,0,0.38)',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                boxShadow: '4px 4px 0 rgba(239, 34, 199, 0.85)',
               }}
             >
               {tagLabel}
             </div>
           ) : null}
         </div>
+
+        {/* Playful corner-hugging holographic blob & rainbow brush-stroke ribbon */}
+        <RainbowCornerRibbon
+          corner={cornerA}
+          uid={`fr-${palette.id}-${segmentIndex}`}
+          scale={0.82}
+        />
+        <HolographicBlob
+          position={cornerB}
+          variant={blobVariant}
+          size={215}
+          opacity={0.92}
+        />
       </div>
     </div>
   );

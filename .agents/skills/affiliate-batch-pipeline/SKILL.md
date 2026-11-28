@@ -9,18 +9,19 @@ description: >-
   process a new product batch, generate affiliate videos, or ingest rendered bundles.
 ---
 
-# Affiliate Batch Pipeline SOP (v3)
+# Affiliate Batch Pipeline SOP (v4 — Neo-Y2K Acid-Pop Editorial)
 
 ## Stage 1 — Scan & Inspect Pending Products
 1. Run `python scripts/scan_and_prepare.py --all-status` to list `pending` products vs already `rendered` / `skipped_no_media`.
 2. Inspect `product_info.json` descriptions and run `select_best_review_videos` (from `kaggle/ffmpeg_prep.py`) to verify top-5 portrait review clips per product.
 
-## Stage 2 — Author Bespoke TTS-Safe Scripts (`v3`)
+## Stage 2 — Author Bespoke TTS-Safe Scripts (`v3+`)
 1. Write `state/scripts/<itemId>_scripts_enhanced.json` for each pending product (`generatedBy: "antigravity_bespoke_v3"`).
-2. Assign balanced `layoutMode` (`50% fullscreen`, `50% framed`) and shuffled `backdropVariant` (`0..9`, 3 distinct per product, all 10 covered in framed mode).
-3. Spell out all numbers, decimals, prices, units (`ml` → `mililiter`, `gr` → `gram`), and listicle markers (`Pertama/Kedua/Ketiga`) in `spokenText`.
-4. Validate every script with `validate_enhanced_scripts(data, strict_tts=True)` and run `python scripts/test_pipeline.py`.
-5. If any Remotion component changed, verify `cd remotion && npx tsc --noEmit` and render `--local-preview` stills on 1–2 representative products, then visually inspect the PNGs via `read_file`.
+2. Assign balanced `layoutMode` (`50% fullscreen`, `50% framed`) and shuffled Neo-Y2K `backdropVariant` (`0..9`, 3 distinct per product, all 10 covered in framed mode).
+3. Ensure zero/minimal media crop (`0%` on fullscreen 9:16 & wider photos, `<= 4.5%` / max `<= 10%` on framed 9:16 clips) and preserve `Archivo` typography + `slotPushUp` transitions + corner-only rainbow ribbons/blobs.
+4. Spell out all numbers, decimals, prices, units (`ml` → `mililiter`, `gr` → `gram`), and listicle markers (`Pertama/Kedua/Ketiga`) in `spokenText`.
+5. Validate every script with `validate_enhanced_scripts(data, strict_tts=True)` and run `python scripts/test_pipeline.py`.
+6. If any Remotion component changed, verify `cd remotion && npx tsc --noEmit` and render `--local-preview` stills on 1–2 representative products, then visually inspect the PNGs via `read_file`.
 
 ## Stage 3 — Export Voice Batch Job
 1. Verify `assets/voices/Sample Suara.mp3` (default affiliate voice) and matching `assets/voices/Sample Suara.txt` are intact.
