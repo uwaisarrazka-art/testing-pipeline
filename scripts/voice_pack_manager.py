@@ -115,6 +115,12 @@ def validate_voice_pack_dir(pack_dir: Path, expected_item_id: str | None = None)
             raise ValueError(f"Voiceover audio {vo_name} too short ({dur:.2f}s < 10s).")
         if not st.get("segments") or not st.get("words"):
             raise ValueError(f"Style '{sid}' missing segments or aligned words.")
+        wps = len(st["words"]) / max(1.0, dur)
+        if wps > 4.0:
+            raise ValueError(
+                f"Voiceover {vo_name} speaks abnormally fast ({wps:.2f} words/sec, {len(st['words'])} words in {dur:.2f}s) — "
+                f"likely ref_audio vs ref_text mismatch! Re-run TTS notebook."
+            )
     return data
 
 
