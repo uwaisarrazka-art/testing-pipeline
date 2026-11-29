@@ -1,0 +1,238 @@
+{
+  "itemId": "47810181183",
+  "shopId": "900850262",
+  "category": "balok_susun_magnetic_tiles_warna_transpa",
+  "folderName": "47810181183_WETECH_Magnetic_Blocks_100_150_200_Pcs_Magnet_Building",
+  "title": "WETECH Magnetic Blocks 100/150/200 Pcs Magnet Building Blok Magnet Kuat Balok Bangunan Magnetik",
+  "priceDisplay": "Harga Promo",
+  "rating": 0,
+  "soldCount": 521,
+  "productUrl": "https://shopee.co.id/WETECH-Magnetic-Blocks-100-150-200-Pcs-Magnet-Building-Blok-Magnet-Kuat-Balok-Bangunan-Magnetik-i.900850262.47810181183?extraParams=%7B%22display_model_id%22%3A360893149379%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztm-msappy1nsv7k7d",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v3",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "47810181183_WETECH_Magnetic_Blocks_100_150_200_Pcs__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 5,
+      "hookBadge": "POV: Balok Magnet Paling Kepake!",
+      "priceLabel": "Harga Promo",
+      "socialProofLabel": "521+ Terjual • Produk Pilihan",
+      "ctaButtonLabel": "Cek Keranjang Kiri Bawah",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Daripada anak terus nonton layar, cobain deh mainan susun magnet transparan ini.",
+          "onScreenTitle": "POV: Balok Magnet Paling Kepake!",
+          "bulletPoints": [
+            "Isi 200 PCS Lengkap",
+            "Harga Promo"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Kenalan sama WETECH Magnetic Blocks seratus seratus lima puluh, isinya lengkap sampai dua ratus keping.",
+          "onScreenTitle": "Isi 200 PCS Lengkap",
+          "bulletPoints": [
+            "Isi 200 PCS Lengkap",
+            "Warna Cerah Menarik"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Selain itu, warna warnanya cerah transparan dan langsung menarik perhatian anak, jadi beneran cocok buat anak biar makin kreatif tanpa ketagihan gadget.",
+          "onScreenTitle": "Warna Cerah Menarik",
+          "bulletPoints": [
+            "Magnet Kuat & Aman",
+            "Latih Kreativitas 3D"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Sudah ratusan paket terjual dan banyak orang tua yang puas sama kualitas barangnya.",
+          "onScreenTitle": "521+ Terjual",
+          "bulletPoints": [
+            "521+ Terjual",
+            "Review Pembeli Asli"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Mumpung harga promonya lagi menarik banget, langsung klik keranjang kiri bawah sekarang sebelum stok promonya habis ya.",
+          "onScreenTitle": "Cek Promo Hari Ini",
+          "bulletPoints": [
+            "Klik Keranjang Kiri",
+            "Stok Promo Terbatas"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "POV: Balok Magnet Paling Kepake!",
+        "caption": "Spill jujur WETECH Magnetic Blocks 100 150. Praktis bantu melatih motorik halus, imajinasi bangun tiga dimensi, dan pengenalan warna (521+ Terjual • Produk Pilihan).",
+        "ctaLine": "Mumpung promo masih aktif, langsung cek keranjang kiri bawah sekarang!",
+        "hashtags": "#ShopeeVideo #RacunShopee #MagneticTiles #MainanEdukasiAnak #MainanMontessori #BalokMagnet",
+        "fullText": "POV: Balok Magnet Paling Kepake!\n\nWETECH Magnetic Blocks 100/150/200 Pcs Magnet Building Blok Magnet Kuat Balok Bangunan Magnetik\nHarga: Harga Promo | 521+ Terjual • Produk Pilihan\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/WETECH-Magnetic-Blocks-100-150-200-Pcs-Magnet-Building-Blok-Magnet-Kuat-Balok-Bangunan-Magnetik-i.900850262.47810181183?extraParams=%7B%22display_model_id%22%3A360893149379%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztm-msappy1nsv7k7d\n\n#ShopeeVideo #RacunShopee #MagneticTiles #MainanEdukasiAnak #MainanMontessori #BalokMagnet"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "47810181183_WETECH_Magnetic_Blocks_100_150_200_Pcs__Gaya2_Racun_Shopee",
+      "layoutMode": "fullscreen",
+      "backdropVariant": 2,
+      "hookBadge": "RACUN! Balok Magnet Wajib Punya!",
+      "priceLabel": "Harga Promo",
+      "socialProofLabel": "521+ Terjual • Produk Pilihan",
+      "ctaButtonLabel": "Checkout Keranjang Kiri!",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Racun mainan edukasi terbaik! Sekali main balok magnet ini anak langsung lupa hape!",
+          "onScreenTitle": "RACUN! Balok Magnet Wajib Punya!",
+          "bulletPoints": [
+            "WETECH Magnetic Blocks",
+            "Harga Promo"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Lihat deh WETECH Magnetic Blocks seratus seratus lima puluh ini, isinya lengkap sampai dua ratus keping, plus warna warnanya cerah transparan dan langsung menarik perhatian anak!",
+          "onScreenTitle": "Isi 200 PCS Lengkap!",
+          "bulletPoints": [
+            "Isi 200 PCS Lengkap",
+            "Warna Cerah Menarik"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "proof",
+          "spokenText": "Sudah ratusan paket terjual dan banyak orang tua yang puas sama kualitas barangnya.",
+          "onScreenTitle": "521+ Terjual",
+          "bulletPoints": [
+            "521+ Terjual",
+            "Latih Kreativitas 3D"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "cta",
+          "spokenText": "Dengan penawaran harga promonya lagi menarik banget, ini beneran sayang banget kalau dilewatkan! Buruan checkout di keranjang kiri bawah sekarang!",
+          "onScreenTitle": "CHECKOUT SEKARANG!",
+          "bulletPoints": [
+            "Harga Promo",
+            "Klik Keranjang Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "RACUN! Balok Magnet Wajib Punya!",
+        "caption": "Racun Shopee wajib checkout! WETECH Magnetic Blocks 100 150. Praktis bantu melatih motorik halus, imajinasi bangun tiga dimensi, dan pengenalan warna (521+ Terjual • Produk Pilihan).",
+        "ctaLine": "Stok promo cepat habis, buruan klik keranjang kiri bawah sekarang!",
+        "hashtags": "#ShopeeVideo #RacunShopee #MagneticTiles #MainanEdukasiAnak #MainanMontessori #BalokMagnet",
+        "fullText": "RACUN! Balok Magnet Wajib Punya!\n\nWETECH Magnetic Blocks 100/150/200 Pcs Magnet Building Blok Magnet Kuat Balok Bangunan Magnetik\nHarga: Harga Promo | 521+ Terjual • Produk Pilihan\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/WETECH-Magnetic-Blocks-100-150-200-Pcs-Magnet-Building-Blok-Magnet-Kuat-Balok-Bangunan-Magnetik-i.900850262.47810181183?extraParams=%7B%22display_model_id%22%3A360893149379%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztm-msappy1nsv7k7d\n\n#ShopeeVideo #RacunShopee #MagneticTiles #MainanEdukasiAnak #MainanMontessori #BalokMagnet"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "47810181183_WETECH_Magnetic_Blocks_100_150_200_Pcs__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 9,
+      "hookBadge": "3 Alasan Pilih Balok Magnet",
+      "priceLabel": "Harga Promo",
+      "socialProofLabel": "521+ Terjual • Produk Pilihan",
+      "ctaButtonLabel": "Lihat Promo di Keranjang",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Tiga alasan kenapa mainan balok magnet ini wajib masuk daftar mainan edukasi di rumah.",
+          "onScreenTitle": "3 Alasan Wajib Punya",
+          "bulletPoints": [
+            "WETECH Magnetic Blocks",
+            "Harga Promo"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Pertama, WETECH Magnetic Blocks seratus seratus lima puluh ini isinya lengkap sampai dua ratus keping.",
+          "onScreenTitle": "01/03 — Isi 200 PCS Lengkap",
+          "bulletPoints": [
+            "Isi 200 PCS Lengkap",
+            "Magnet Kuat & Aman"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "feature",
+          "spokenText": "Kedua, warna warnanya cerah transparan dan langsung menarik perhatian anak, sehingga efektif membantu melatih motorik halus, imajinasi bangun tiga dimensi, dan pengenalan warna.",
+          "onScreenTitle": "02/03 — Warna Cerah Menarik",
+          "bulletPoints": [
+            "Warna Cerah Menarik",
+            "Latih Kreativitas 3D"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, sudah ratusan paket terjual dan banyak orang tua yang puas sama kualitas barangnya.",
+          "onScreenTitle": "03/03 — 521+ Terjual",
+          "bulletPoints": [
+            "521+ Terjual",
+            "Worth It Banget"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Mumpung harga promonya lagi menarik banget, langsung simpan video ini dan cek variannya di keranjang kiri bawah ya.",
+          "onScreenTitle": "Cek Promo Promo",
+          "bulletPoints": [
+            "Klik Keranjang Kiri",
+            "Pilih Varian Favorit"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "3 Alasan Pilih Balok Magnet",
+        "caption": "3 Alasan wajib punya WETECH Magnetic Blocks 100 150. Praktis bantu melatih motorik halus, imajinasi bangun tiga dimensi, dan pengenalan warna (521+ Terjual • Produk Pilihan).",
+        "ctaLine": "Simpan video ini & cek pilihan varian di keranjang kiri bawah.",
+        "hashtags": "#ShopeeVideo #RacunShopee #MagneticTiles #MainanEdukasiAnak #MainanMontessori #BalokMagnet",
+        "fullText": "3 Alasan Pilih Balok Magnet\n\nWETECH Magnetic Blocks 100/150/200 Pcs Magnet Building Blok Magnet Kuat Balok Bangunan Magnetik\nHarga: Harga Promo | 521+ Terjual • Produk Pilihan\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/WETECH-Magnetic-Blocks-100-150-200-Pcs-Magnet-Building-Blok-Magnet-Kuat-Balok-Bangunan-Magnetik-i.900850262.47810181183?extraParams=%7B%22display_model_id%22%3A360893149379%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztm-msappy1nsv7k7d\n\n#ShopeeVideo #RacunShopee #MagneticTiles #MainanEdukasiAnak #MainanMontessori #BalokMagnet"
+      }
+    }
+  ]
+}

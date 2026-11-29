@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -21,6 +22,7 @@ from kaggle.ffmpeg_prep import prepare_product_media
 from kaggle.llm_fallback import generate_enhanced_scripts_with_qwen
 from kaggle.tts_engine import OfflineIndonesianTTS
 from scripts.script_schema import format_description_txt, validate_enhanced_scripts
+from scripts.shopee_manifest import build_video_sidecar, write_video_sidecar
 
 BGM_BY_STYLE = {
     "gaya1_pov": ("assets/bgm/bgm_gaya1_lofi.mp3", 0.14),
@@ -36,6 +38,195 @@ SFX_BY_STYLE_AND_ROLE = {
 
 
 NUM_BACKDROP_VARIANTS = 10
+MAX_PHOTO_SEC = 3.0
+
+
+def _partition_for_style(items: list[dict[str, Any]], style_idx: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Deterministically partition items modulo-3 so each style owns an exclusive primary slice."""
+    n = len(items)
+    primary = [items[i] for i in range(n) if i % 3 == style_idx]
+    overflow = [
+        items[i]
+        for offset in (1, 2)
+        for i in range(n)
+        if i % 3 == (style_idx + offset) % 3
+    ]
+    return primary, overflow
+
+
+def _build_style_media_pools(
+    prepared: dict[str, list[dict[str, Any]]],
+    style_idx: int,
+) -> dict[str, list[dict[str, Any]]]:
+    """Build style-specific primary and overflow media pools for cross-style clip diversity."""
+    rev_p, rev_o = _partition_for_style(prepared.get("reviewVideos", []), style_idx)
+    prod_p, prod_o = _partition_for_style(prepared.get("productVideos", []), style_idx)
+    ph_p, ph_o = _partition_for_style(prepared.get("photos", []), style_idx)
+    return {
+        "review_primary": rev_p,
+        "review_overflow": rev_o,
+        "prod_primary": prod_p,
+        "prod_overflow": prod_o,
+        "photos_primary": ph_p,
+        "photos_overflow": ph_o,
+    }
+
+
+def _pick_from_pool_chain(
+    pool_chain: list[list[dict[str, Any]]],
+    used_rel_paths: set[str],
+    exclude_rel: str | None = None,
+    rotate_offset: int = 0,
+) -> dict[str, Any] | None:
+    """Pick first unused entry across ordered pool_chain, falling back cleanly if all used."""
+    for pool in pool_chain:
+        for cand in pool:
+            rel = cand.get("relPath", "")
+            if rel and rel not in used_rel_paths and rel != exclude_rel:
+                return cand
+    # All items already used: pick one avoiding exclude_rel if possible
+    for pool in pool_chain:
+        if not pool:
+            continue
+        start = rotate_offset % len(pool)
+        for step in range(len(pool)):
+            cand = pool[(start + step) % len(pool)]
+            if cand.get("relPath") != exclude_rel:
+                return cand
+        return pool[start]
+    return None
+
+
+def _entry_to_slice(entry: dict[str, Any], item_id: str, duration_frames: int) -> dict[str, Any]:
+    return {
+        "mediaType": entry["mediaType"],
+        "mediaSrc": f"jobs/{item_id}/media/{entry['relPath']}",
+        "mediaWidth": int(entry.get("width") or 0),
+        "mediaHeight": int(entry.get("height") or 0),
+        "durationFrames": max(1, int(duration_frames)),
+    }
+
+
+def _build_segment_media_timeline(
+    style_pools: dict[str, list[dict[str, Any]]],
+    preferred: str,
+    seg_dur_frames: int,
+    fps: int,
+    item_id: str,
+    used_rel_paths: set[str],
+    seg_idx: int = 0,
+    media_hint: str | None = None,
+) -> list[dict[str, Any]]:
+    """Build segment media timeline enforcing <= MAX_PHOTO_SEC per photo slice."""
+    max_photo_frames = max(30, int(round(MAX_PHOTO_SEC * fps)))
+    all_pools_order = [
+        style_pools["photos_primary"],
+        style_pools["photos_overflow"],
+        style_pools["prod_primary"],
+        style_pools["prod_overflow"],
+        style_pools["review_primary"],
+        style_pools["review_overflow"],
+    ]
+
+    primary: dict[str, Any] | None = None
+    if media_hint:
+        for pool in all_pools_order:
+            for entry in pool:
+                if entry.get("relPath") == media_hint:
+                    primary = entry
+                    break
+            if primary is not None:
+                break
+
+    if primary is None:
+        if preferred == "product_video":
+            chain = [
+                style_pools["prod_primary"],
+                style_pools["review_primary"],
+                style_pools["prod_overflow"],
+                style_pools["review_overflow"],
+                style_pools["photos_primary"],
+                style_pools["photos_overflow"],
+            ]
+        elif preferred == "review" or preferred == "split":
+            chain = [
+                style_pools["review_primary"],
+                style_pools["prod_primary"],
+                style_pools["review_overflow"],
+                style_pools["prod_overflow"],
+                style_pools["photos_primary"],
+                style_pools["photos_overflow"],
+            ]
+        elif preferred == "photo":
+            chain = [
+                style_pools["photos_primary"],
+                style_pools["photos_overflow"],
+                style_pools["review_primary"],
+                style_pools["prod_primary"],
+                style_pools["review_overflow"],
+                style_pools["prod_overflow"],
+            ]
+        else:
+            chain = [
+                style_pools["review_primary"],
+                style_pools["prod_primary"],
+                style_pools["photos_primary"],
+                style_pools["review_overflow"],
+                style_pools["prod_overflow"],
+                style_pools["photos_overflow"],
+            ]
+        primary = _pick_from_pool_chain(chain, used_rel_paths, rotate_offset=seg_idx)
+
+    if primary is None:
+        return [
+            {
+                "mediaType": "image",
+                "mediaSrc": "",
+                "mediaWidth": 1080,
+                "mediaHeight": 1920,
+                "durationFrames": max(1, int(seg_dur_frames)),
+            }
+        ]
+
+    used_rel_paths.add(primary["relPath"])
+    if primary["mediaType"] == "video" or seg_dur_frames <= max_photo_frames:
+        return [_entry_to_slice(primary, item_id, seg_dur_frames)]
+
+    # Photo exceeds max_photo_frames (3.0s): cut cleanly into <= 3.0s photo + video (priority) or distinct photos
+    first_dur = min(max_photo_frames, seg_dur_frames)
+    if seg_dur_frames - first_dur < 24 and seg_dur_frames >= 72:
+        first_dur = min(max_photo_frames, seg_dur_frames - 36)
+    rem = seg_dur_frames - first_dur
+    timeline = [_entry_to_slice(primary, item_id, first_dur)]
+
+    video_chain = [
+        style_pools["review_primary"],
+        style_pools["prod_primary"],
+        style_pools["review_overflow"],
+        style_pools["prod_overflow"],
+    ]
+    sub_vid = _pick_from_pool_chain(video_chain, used_rel_paths, rotate_offset=seg_idx + 1)
+    if sub_vid is not None:
+        used_rel_paths.add(sub_vid["relPath"])
+        timeline.append(_entry_to_slice(sub_vid, item_id, rem))
+        return timeline
+
+    # Photo-only product fallback: split remainder into balanced <= max_photo_frames slices
+    k = max(1, math.ceil(rem / max_photo_frames))
+    base, extra = divmod(rem, k)
+    photo_chain = [style_pools["photos_primary"], style_pools["photos_overflow"]]
+    prev_rel = primary["relPath"]
+    for i in range(k):
+        chunk_dur = base + (1 if i < extra else 0)
+        next_ph = _pick_from_pool_chain(
+            photo_chain, used_rel_paths, exclude_rel=prev_rel, rotate_offset=seg_idx + i + 1
+        )
+        chosen = next_ph or primary
+        used_rel_paths.add(chosen["relPath"])
+        prev_rel = chosen["relPath"]
+        timeline.append(_entry_to_slice(chosen, item_id, chunk_dur))
+
+    return timeline
 
 
 def _resolve_layout_and_backdrop(
@@ -367,7 +558,13 @@ def run_pipeline(
         if job_public_dir.exists():
             shutil.rmtree(job_public_dir)
         prepared_media_dir = job_public_dir / "media"
-        prepared_media = prepare_product_media(product, media_root, prepared_media_dir, clip_target_sec=9.5)
+        prepared_media = prepare_product_media(
+            product,
+            media_root,
+            prepared_media_dir,
+            clip_target_sec=9.5,
+            max_review_sources=None,
+        )
 
         prod_out_dir = out_dir / item_id
         prod_out_dir.mkdir(parents=True, exist_ok=True)
@@ -406,25 +603,28 @@ def run_pipeline(
                 vo_res = get_tts().generate_style_voiceover(style_obj, vo_work, vo_wav, fps=fps)
                 vo_public_rel = f"jobs/{item_id}/vo_{style_id}.wav"
 
-            # 4. Map segments to distinct top-ranked clips/photos + resolve layoutMode & backdropVariant
+            # 4. Map segments to style-partitioned clips/photos + <=3s photo sub-cuts + layoutMode & backdropVariant
             layout_mode, backdrop_variant = _resolve_layout_and_backdrop(
                 item_id, style_id, s_idx, style_obj
             )
+            style_pools = _build_style_media_pools(prepared_media, s_idx)
             sfx_map_for_style = SFX_BY_STYLE_AND_ROLE.get(style_id, {})
             orig_segs = style_obj.get("narrationSegments", [])
             remotion_segments: list[dict[str, Any]] = []
             used_rel_paths: set[str] = set()
             for seg_idx, seg in enumerate(vo_res["segments"]):
                 hint = orig_segs[seg_idx].get("mediaHint") if seg_idx < len(orig_segs) else None
-                picked = _pick_media_for_segment(
-                    prepared_media,
-                    seg["preferredMedia"],
-                    s_idx,
-                    seg_idx,
-                    item_id,
-                    media_hint=hint,
+                timeline = _build_segment_media_timeline(
+                    style_pools=style_pools,
+                    preferred=seg["preferredMedia"],
+                    seg_dur_frames=int(seg["durationFrames"]),
+                    fps=fps,
+                    item_id=item_id,
                     used_rel_paths=used_rel_paths,
+                    seg_idx=seg_idx,
+                    media_hint=hint,
                 )
+                first_slice = timeline[0]
                 seg_payload: dict[str, Any] = {
                     "id": seg["id"],
                     "role": seg["role"],
@@ -432,17 +632,13 @@ def run_pipeline(
                     "durationFrames": seg["durationFrames"],
                     "onScreenTitle": seg["onScreenTitle"],
                     "bulletPoints": seg["bulletPoints"],
-                    "mediaType": picked["mediaType"],
-                    "mediaSrc": picked["mediaSrc"],
-                    "mediaWidth": picked.get("mediaWidth", 0),
-                    "mediaHeight": picked.get("mediaHeight", 0),
+                    "mediaType": first_slice["mediaType"],
+                    "mediaSrc": first_slice["mediaSrc"],
+                    "mediaWidth": first_slice.get("mediaWidth", 0),
+                    "mediaHeight": first_slice.get("mediaHeight", 0),
+                    "mediaTimeline": timeline,
                     "sfxName": sfx_map_for_style.get(seg["role"], ""),
                 }
-                if picked.get("secondaryMediaSrc"):
-                    seg_payload["secondaryMediaType"] = picked["secondaryMediaType"]
-                    seg_payload["secondaryMediaSrc"] = picked["secondaryMediaSrc"]
-                    seg_payload["secondaryMediaWidth"] = picked.get("secondaryMediaWidth", 0)
-                    seg_payload["secondaryMediaHeight"] = picked.get("secondaryMediaHeight", 0)
                 remotion_segments.append(seg_payload)
 
             bgm_src, bgm_vol = BGM_BY_STYLE.get(style_id, ("assets/bgm/bgm_gaya1_lofi.mp3", 0.14))
@@ -485,6 +681,17 @@ def run_pipeline(
             desc_txt_path = prod_out_dir / f"{basename}.txt"
             desc_txt_path.write_text(format_description_txt(product, style_obj), encoding="utf-8")
 
+            # Write ShopeeBatchUploader sidecar .json beside the .mp4
+            merged_product_meta = dict(enhanced)
+            for k, v in product.items():
+                if v not in (None, ""):
+                    merged_product_meta[k] = v
+            json_out_path = prod_out_dir / f"{basename}.json"
+            sidecar_payload = build_video_sidecar(
+                merged_product_meta, style_obj, video_file=f"{basename}.mp4"
+            )
+            write_video_sidecar(json_out_path, sidecar_payload)
+
             mp4_out_path = prod_out_dir / f"{basename}.mp4"
             render_tasks.append(
                 {
@@ -496,6 +703,7 @@ def run_pipeline(
                     "propsData": props_payload,
                     "mp4Out": mp4_out_path,
                     "txtOut": desc_txt_path,
+                    "jsonOut": json_out_path,
                     "durationSec": vo_res["durationSec"],
                     "ttsBackend": vo_res["backend"],
                 }
@@ -508,6 +716,7 @@ def run_pipeline(
                     "basename": basename,
                     "mp4File": f"{item_id}/{basename}.mp4",
                     "txtFile": f"{item_id}/{basename}.txt",
+                    "jsonFile": f"{item_id}/{basename}.json",
                     "durationSec": vo_res["durationSec"],
                     "ttsBackend": vo_res["backend"],
                 }

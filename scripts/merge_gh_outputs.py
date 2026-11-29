@@ -95,6 +95,14 @@ def merge_outputs(in_dir: Path, out_dir: Path) -> dict[str, Any]:
             if txt_src.is_file():
                 shutil.copy2(txt_src, out_dir / o["txtFile"])
 
+            json_rel = o.get("jsonFile") or str(Path(o["mp4File"]).with_suffix(".json")).replace("\\", "/")
+            json_src = in_dir / json_rel
+            if json_src.is_file():
+                json_dst = out_dir / json_rel
+                json_dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(json_src, json_dst)
+                o["jsonFile"] = json_rel
+
             size_mb = mp4_dst.stat().st_size / (1024 * 1024)
             summary_lines.append(
                 f"| {iid} | {o['styleId']} | `{mp4_dst.name}` | {probe['width']}x{probe['height']} | {probe['durationSec']}s | {size_mb:.2f} MB |"

@@ -7,8 +7,8 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
-import { loadFont } from '@remotion/google-fonts/Archivo';
-import { ArrowDownLeft } from 'lucide-react';
+import { loadFont } from '@remotion/google-fonts/PlusJakartaSans';
+import { ArrowDownLeft, Sparkles } from 'lucide-react';
 import { LayoutMode, VideoJobProps, VideoSegmentProp } from '../types';
 import {
   AnimatedBackdrop,
@@ -19,34 +19,22 @@ import { HeroMediaStage } from '../components/HeroMediaStage';
 import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
-import {
-  NEO_COLORS,
-  NeoIconGlyph,
-  NeoIconName,
-  StackedLabelChip,
-} from '../components/NeoY2kAccents';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
+import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
 
-const { fontFamily: archivoFont } = loadFont('normal', {
-  weights: ['700', '800', '900'],
+const { fontFamily: jakartaFont } = loadFont('normal', {
+  weights: ['700', '800'],
   subsets: ['latin'],
 });
-const FONT_FAMILY = `${archivoFont}, "Arial Black", "Segoe UI", sans-serif`;
-
-const GLYPH_ROTATION: NeoIconName[] = [
-  'sunburst',
-  'flower',
-  'hourglass',
-  'asterisk',
-  'bowtie',
-];
+const FONT_FAMILY = `${jakartaFont}, "Segoe UI", sans-serif`;
 
 const BeautySegmentVisual: React.FC<{
   seg: VideoSegmentProp;
   idx: number;
   layoutMode: LayoutMode;
   palette: BackdropPalette;
+  themePalette: StyleThemePalette;
   hookBadge: string;
   priceLabel: string;
   socialProofLabel: string;
@@ -56,6 +44,7 @@ const BeautySegmentVisual: React.FC<{
   idx,
   layoutMode,
   palette,
+  themePalette,
   hookBadge,
   priceLabel,
   socialProofLabel,
@@ -67,61 +56,61 @@ const BeautySegmentVisual: React.FC<{
   const headerSpring = spring({
     frame,
     fps,
-    config: { damping: 16, stiffness: 150 },
+    config: { damping: 18, stiffness: 130 },
   });
-  const headerY = interpolate(headerSpring, [0, 1], [-22, 0]);
-  const headerOp = interpolate(frame, [0, 5], [0, 1], {
+  const headerY = interpolate(headerSpring, [0, 1], [-18, 0]);
+  const headerOp = interpolate(frame, [0, 6], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const ctaPulse = 1 + Math.sin(frame * 0.2) * 0.025;
+  const ctaPulse = 1 + Math.sin(frame * 0.16) * 0.022;
   const directions = ['up', 'right', 'zoom', 'left'] as const;
   const kenBurnsModes = ['zoomIn', 'panRight', 'zoomOut', 'panLeft'] as const;
   const mediaTag =
     seg.role === 'hook'
-      ? 'SPILL JUJUR'
+      ? 'Spill Jujur'
       : seg.role === 'proof'
-      ? 'REAL REVIEW'
+      ? 'Real Review'
       : seg.mediaType === 'image'
-      ? 'DETAIL PRODUK'
-      : 'LIVE DEMO';
+      ? 'Detail Produk'
+      : 'Live Demo';
 
   const displayTitle = seg.role === 'hook' ? hookBadge : seg.onScreenTitle;
   const subInfo =
     seg.role === 'hook'
-      ? 'POV • SPILL JUJUR'
+      ? 'POV • Spill Jujur'
       : seg.role === 'cta'
-      ? 'PROMO HARI INI'
+      ? 'Promo Hari Ini'
       : socialProofLabel.split('(')[0].trim();
-  const glyph = GLYPH_ROTATION[(idx + palette.id) % GLYPH_ROTATION.length];
-  const isFullscreen = layoutMode === 'fullscreen';
 
   return (
     <AbsoluteFill>
-      {/* Hero Video / Photo Stage (Fullscreen 0% crop OR Framed <= 4.5% / 0% crop) */}
       <HeroMediaStage
         layoutMode={layoutMode}
         mediaType={seg.mediaType}
         mediaSrc={seg.mediaSrc}
         mediaWidth={seg.mediaWidth}
         mediaHeight={seg.mediaHeight}
+        mediaTimeline={seg.mediaTimeline}
         durationFrames={seg.durationFrames}
         palette={palette}
+        themePalette={themePalette}
+        visualStyle="ugc_warm"
         segmentIndex={idx}
         enterDirection={directions[idx % directions.length]}
         kenBurnsMode={kenBurnsModes[idx % kenBurnsModes.length]}
         tagLabel={layoutMode === 'framed' ? mediaTag : undefined}
         fontFamily={FONT_FAMILY}
-        heroTop={310}
-        heroHeight={1195}
+        heroTop={314}
+        heroHeight={1185}
       />
 
-      {/* Top Neo-Y2K Editorial Header */}
+      {/* Top Warm Aesthetic Soft-UGC Pill Header */}
       <div
         style={{
           position: 'absolute',
-          top: 94,
+          top: 90,
           left: 42,
           right: 42,
           opacity: headerOp,
@@ -133,98 +122,86 @@ const BeautySegmentVisual: React.FC<{
         <div
           style={{
             width: '100%',
-            backgroundColor: isFullscreen ? NEO_COLORS.cream : 'transparent',
-            border: isFullscreen ? `3.5px solid ${NEO_COLORS.ink}` : 'none',
-            borderBottom: isFullscreen
-              ? `3.5px solid ${NEO_COLORS.ink}`
-              : `2.5px dashed rgba(14, 9, 7, 0.45)`,
-            borderRadius: isFullscreen ? 22 : 0,
-            padding: isFullscreen ? '16px 24px' : '4px 4px 14px 4px',
-            boxShadow: isFullscreen ? `7px 7px 0 ${NEO_COLORS.ink}` : 'none',
+            backgroundColor: 'rgba(255, 249, 242, 0.94)',
+            border: `2px solid ${themePalette.borderColor}`,
+            borderRadius: 28,
+            padding: '18px 26px',
+            boxShadow: `0 16px 38px ${themePalette.shadowColor}`,
           }}
         >
-          {/* Wide-tracked small eyebrow + crisp price tag */}
+          {/* Soft eyebrow pill + warm coral price pill */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 12,
-              marginBottom: 8,
+              marginBottom: 10,
             }}
           >
             <div
               style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
                 fontFamily: FONT_FAMILY,
-                fontSize: 21,
-                fontWeight: 800,
-                color: NEO_COLORS.ink,
-                letterSpacing: '0.24em',
-                textTransform: 'uppercase',
+                fontSize: 20,
+                fontWeight: 700,
+                color: themePalette.inkMuted,
+                backgroundColor: themePalette.surfaceAlt,
+                padding: '5px 14px',
+                borderRadius: 999,
+                letterSpacing: '0.04em',
               }}
             >
-              {subInfo}
+              <Sparkles size={18} color={themePalette.primary} strokeWidth={2.5} />
+              <span>{subInfo}</span>
             </div>
             <div
               style={{
                 fontFamily: FONT_FAMILY,
                 fontSize: 22,
-                fontWeight: 900,
-                color: NEO_COLORS.white,
-                backgroundColor: NEO_COLORS.magenta,
-                padding: '5px 16px',
-                letterSpacing: '0.02em',
+                fontWeight: 800,
+                color: themePalette.primaryText,
+                backgroundColor: themePalette.primary,
+                padding: '6px 18px',
+                borderRadius: 999,
                 whiteSpace: 'nowrap',
-                boxShadow: `4px 4px 0 ${NEO_COLORS.ink}`,
+                boxShadow: `0 6px 16px ${themePalette.borderColor}`,
               }}
             >
               {priceLabel}
             </div>
           </div>
 
-          {/* Heavy Archivo Black Scramble Headline + Vector Glyph */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 16,
-            }}
-          >
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <ScrambleHeadline
-                text={displayTitle}
-                fontFamily={FONT_FAMILY}
-                fontSize={seg.role === 'hook' ? 48 : 44}
-                color={NEO_COLORS.ink}
-                uppercase
-                lineHeight={0.98}
-                letterSpacing="-0.02em"
-              />
-            </div>
-            <NeoIconGlyph name={glyph} size={62} color={NEO_COLORS.ink} />
-          </div>
+          <ScrambleHeadline
+            text={displayTitle}
+            fontFamily={FONT_FAMILY}
+            fontSize={seg.role === 'hook' ? 46 : 42}
+            color={themePalette.ink}
+            uppercase={false}
+            lineHeight={1.08}
+            letterSpacing="-0.02em"
+          />
 
-          {/* Compact Neo-Y2K Bullet Chips */}
+          {/* Soft Rounded Bullet Pills */}
           {seg.bulletPoints.length > 0 && seg.role !== 'hook' && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 10 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12 }}>
               {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
                 <span
                   key={bIdx}
                   style={{
                     fontFamily: FONT_FAMILY,
-                    fontSize: 22,
-                    fontWeight: 800,
-                    color: NEO_COLORS.ink,
-                    backgroundColor:
-                      bIdx === 0 ? NEO_COLORS.limeLight : NEO_COLORS.cream,
-                    border: `2.5px solid ${NEO_COLORS.ink}`,
-                    padding: '4px 14px',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.02em',
+                    fontSize: 21,
+                    fontWeight: 700,
+                    color: themePalette.ink,
+                    backgroundColor: bIdx === 0 ? themePalette.surfaceAlt : themePalette.surfaceBg,
+                    border: `1.5px solid ${themePalette.borderColor}`,
+                    borderRadius: 999,
+                    padding: '5px 16px',
                   }}
                 >
-                  ✦ {bp}
+                  • {bp}
                 </span>
               ))}
             </div>
@@ -232,7 +209,7 @@ const BeautySegmentVisual: React.FC<{
         </div>
       </div>
 
-      {/* Bottom-left Iconic Black-Tab + Hot-Magenta CTA Chip on Final Segment */}
+      {/* Warm Soft-Rounded Floating Pill CTA */}
       {seg.role === 'cta' && (
         <div
           style={{
@@ -245,18 +222,40 @@ const BeautySegmentVisual: React.FC<{
             maxWidth: 840,
           }}
         >
-          <StackedLabelChip
-            tabText={`CEK SEKARANG • ${priceLabel}`}
-            chipText={ctaButtonLabel}
-            fontFamily={FONT_FAMILY}
-            chipBg={NEO_COLORS.magenta}
-            chipColor={NEO_COLORS.white}
-            tabBg={NEO_COLORS.ink}
-            tabColor={NEO_COLORS.lime}
-            chipFontSize={34}
-            tabFontSize={21}
-            icon={<ArrowDownLeft size={34} strokeWidth={3} color={NEO_COLORS.white} />}
-          />
+          <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
+            <div
+              style={{
+                backgroundColor: themePalette.ink,
+                color: '#FFF9F2',
+                fontFamily: FONT_FAMILY,
+                fontSize: 19,
+                fontWeight: 700,
+                padding: '5px 16px',
+                borderRadius: 999,
+                letterSpacing: '0.04em',
+              }}
+            >
+              Cek Sekarang • {priceLabel}
+            </div>
+            <div
+              style={{
+                backgroundColor: themePalette.primary,
+                color: themePalette.primaryText,
+                fontFamily: FONT_FAMILY,
+                fontSize: 33,
+                fontWeight: 800,
+                padding: '14px 28px',
+                borderRadius: 999,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 12,
+                boxShadow: `0 14px 30px ${themePalette.shadowColor}`,
+              }}
+            >
+              <ArrowDownLeft size={32} strokeWidth={2.8} color={themePalette.primaryText} />
+              <span>{ctaButtonLabel}</span>
+            </div>
+          </div>
         </div>
       )}
     </AbsoluteFill>
@@ -277,11 +276,12 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
     backdropVariant,
   } = props;
 
-  const palette = resolveBackdropPalette(backdropVariant, 'beauty');
+  const themePalette = resolveStyleTheme('ugc_warm', backdropVariant);
+  const palette = resolveBackdropPalette(backdropVariant, 'ugc_warm');
 
   return (
-    <AbsoluteFill style={{ backgroundColor: NEO_COLORS.cream }}>
-      <AnimatedBackdrop theme="beauty" variant={backdropVariant} />
+    <AbsoluteFill style={{ backgroundColor: themePalette.canvasBg }}>
+      <AnimatedBackdrop theme="ugc_warm" variant={backdropVariant} />
       <AudioLayer
         audio={audio}
         segments={segments}
@@ -304,6 +304,7 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
                   idx={idx}
                   layoutMode={layoutMode}
                   palette={palette}
+                  themePalette={themePalette}
                   hookBadge={hookBadge}
                   priceLabel={priceLabel}
                   socialProofLabel={socialProofLabel}
@@ -312,7 +313,10 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
               </TransitionSeries.Sequence>
               {!isLast && (
                 <TransitionSeries.Transition
-                  presentation={slotPushUp({ gapPct: 1.5 })}
+                  presentation={slotPushUp({
+                    gapPct: 1.4,
+                    backgroundColor: themePalette.canvasBg,
+                  })}
                   timing={linearTiming({ durationInFrames: SLOT_PUSH_FRAMES })}
                 />
               )}
@@ -325,15 +329,15 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
         words={words}
         theme="beauty"
         fontFamily={FONT_FAMILY}
-        accentOverride={palette.accent}
-        topPx={1235}
+        accentOverride={themePalette.primary}
+        topPx={1165}
       />
 
       <KaraokeCaptions
         words={words}
         variant="ugc"
         fontFamily={FONT_FAMILY}
-        accentColor={NEO_COLORS.magenta}
+        accentColor={themePalette.primary}
         bottomPx={305}
       />
     </AbsoluteFill>

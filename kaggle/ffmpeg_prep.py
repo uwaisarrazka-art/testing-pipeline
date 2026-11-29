@@ -9,6 +9,12 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+MIN_VIDEO_SHORT_SIDE = 540
+MIN_PHOTO_SHORT_SIDE = 600
+MIN_VIDEO_DURATION_SEC = 2.0
+MIN_VIDEO_BYTES = 150_000
+SOFT_FALLBACK_MAX_VIDEOS = 2
+
 
 def probe_video_meta(file_path: Path) -> dict[str, Any]:
     cmd = [
@@ -221,31 +227,181 @@ def score_review_video(src: Path, item_meta: dict[str, Any] | None = None) -> tu
     }
 
 
-def select_best_review_videos(
+def select_quality_review_videos(
     review_items: list[dict[str, Any]],
     product_media_root: Path,
-    max_selected: int = 5,
+    min_short_side: int = MIN_VIDEO_SHORT_SIDE,
+    max_selected: int | None = None,
+    min_portrait_count: int = 3,
 ) -> list[dict[str, Any]]:
-    """Rank review videos by technical + visual quality and return top candidates."""
-    scored: list[tuple[float, dict[str, Any], dict[str, Any]]] = []
+    """Filter out corrupted/low-res clips, retain ALL passing portrait videos, and soft-fallback if 0 pass."""
+    usable: list[tuple[float, dict[str, Any], dict[str, Any], int, float]] = []
     for item in review_items:
         src = product_media_root / item["relPath"]
         if not src.is_file():
             continue
         sc, diag = score_review_video(src, item)
-        scored.append((sc, item, diag))
+        w = int(diag.get("width") or 0)
+        h = int(diag.get("height") or 0)
+        dur = float(diag.get("durationSec") or 0.0)
+        size_bytes = int(item.get("sizeBytes") or src.stat().st_size)
+        short_side = min(w, h) if (w and h) else 0
+        ar = float(diag.get("aspectRatio") or ((w / h) if (w and h) else 1.0))
+        luma = diag.get("luma")
+        contrast = diag.get("contrast")
 
-    scored.sort(key=lambda t: t[0], reverse=True)
-    if scored:
-        print(f"[media-rank] Ranked {len(scored)} review video(s) -> keeping top {min(max_selected, len(scored))}:")
-        for rank, (sc, it, diag) in enumerate(scored, start=1):
-            mark = "KEEP" if rank <= max_selected else "DROP"
+        if w <= 0 or h <= 0 or dur < MIN_VIDEO_DURATION_SEC or size_bytes < MIN_VIDEO_BYTES:
+            print(f"  [DROP-CORRUPT] {item.get('filename', src.name)} {w}x{h} dur={dur:.1f}s bytes={size_bytes}")
+            continue
+        if (luma is not None and luma < 35.0) or (contrast is not None and contrast < 10.0):
+            print(f"  [DROP-DARK] {item.get('filename', src.name)} luma={luma} contrast={contrast}")
+            continue
+
+        usable.append((sc, item, diag, short_side, ar))
+
+    passing = [t for t in usable if t[3] >= min_short_side]
+    low_res = [t for t in usable if t[3] < min_short_side]
+
+    selected_tuples: list[tuple[float, dict[str, Any], dict[str, Any], int, float]] = []
+    if passing:
+        portrait_pass = sorted([t for t in passing if t[4] <= 0.85], key=lambda t: t[0], reverse=True)
+        other_pass = sorted([t for t in passing if t[4] > 0.85], key=lambda t: t[0], reverse=True)
+        selected_tuples = list(portrait_pass)
+        if len(portrait_pass) < min_portrait_count and other_pass:
+            need = max(0, min_portrait_count - len(portrait_pass))
+            selected_tuples.extend(other_pass[:need] if len(portrait_pass) > 0 else other_pass)
+        if max_selected is not None:
+            selected_tuples = selected_tuples[:max_selected]
+
+        kept_paths = {t[1]["relPath"] for t in selected_tuples}
+        print(
+            f"[media-rank] Evaluated {len(review_items)} review video(s): "
+            f"{len(passing)} passed >={min_short_side}px, keeping {len(selected_tuples)} good clip(s):"
+        )
+        for rank, (sc, it, diag, ss, ar) in enumerate(
+            sorted(usable, key=lambda t: (t[1]["relPath"] in kept_paths, t[0]), reverse=True),
+            start=1,
+        ):
+            mark = "KEEP" if it["relPath"] in kept_paths else ("DROP-RES" if ss < min_short_side else "RESERVE")
             print(
                 f"  #{rank} [{mark}] {it['filename']:<16} score={sc:>6.1f} "
                 f"{diag['width']}x{diag['height']} dur={diag['durationSec']}s "
                 f"kbps={diag['kbps']} luma={diag.get('luma','-')} sharp={diag.get('sharpness','-')}"
             )
-    return [it for _, it, _ in scored[:max_selected]]
+    elif low_res:
+        low_sorted = sorted(
+            low_res,
+            key=lambda t: (1 if t[4] <= 0.85 else 0, t[3], t[0]),
+            reverse=True,
+        )
+        fb_limit = SOFT_FALLBACK_MAX_VIDEOS if max_selected is None else min(SOFT_FALLBACK_MAX_VIDEOS, max_selected)
+        selected_tuples = low_sorted[:fb_limit]
+        print(
+            f"[media-rank] SOFT-FALLBACK: 0 videos >= {min_short_side}px; "
+            f"keeping {len(selected_tuples)} highest-res fallback clip(s): "
+            + ", ".join(f"{t[1]['filename']}({t[2]['width']}x{t[2]['height']})" for t in selected_tuples)
+        )
+
+    return [t[1] for t in selected_tuples]
+
+
+def select_best_review_videos(
+    review_items: list[dict[str, Any]],
+    product_media_root: Path,
+    max_selected: int | None = None,
+    min_short_side: int = MIN_VIDEO_SHORT_SIDE,
+) -> list[dict[str, Any]]:
+    """Backwards-compatible wrapper around select_quality_review_videos."""
+    return select_quality_review_videos(
+        review_items=review_items,
+        product_media_root=product_media_root,
+        min_short_side=min_short_side,
+        max_selected=max_selected,
+    )
+
+
+def select_quality_product_videos(
+    prod_video_items: list[dict[str, Any]],
+    product_media_root: Path,
+    min_short_side: int = MIN_VIDEO_SHORT_SIDE,
+) -> list[dict[str, Any]]:
+    """Filter product demo videos by minimum resolution with soft fallback."""
+    usable: list[tuple[int, int, dict[str, Any], dict[str, Any]]] = []
+    for item in prod_video_items:
+        src = product_media_root / item["relPath"]
+        if not src.is_file():
+            continue
+        meta = probe_video_meta(src)
+        w = int(item.get("width") or meta.get("width") or 0)
+        h = int(item.get("height") or meta.get("height") or 0)
+        dur = float(item.get("durationSec") or meta.get("durationSec") or 0.0)
+        size_bytes = int(item.get("sizeBytes") or src.stat().st_size)
+        if w <= 0 or h <= 0 or dur < MIN_VIDEO_DURATION_SEC or size_bytes < MIN_VIDEO_BYTES:
+            continue
+        ss = min(w, h)
+        ar = w / h
+        usable.append((ss, 1 if ar <= 0.85 else 0, item, {"width": w, "height": h, "durationSec": dur}))
+
+    passing = [t for t in usable if t[0] >= min_short_side]
+    if passing:
+        return [t[2] for t in passing]
+    if usable:
+        fb = sorted(usable, key=lambda t: (t[1], t[0]), reverse=True)[:SOFT_FALLBACK_MAX_VIDEOS]
+        print(
+            f"[media-filter] SOFT-FALLBACK productVideos: 0 >= {min_short_side}px; "
+            f"keeping {len(fb)} fallback clip(s)"
+        )
+        return [t[2] for t in fb]
+    return []
+
+
+def select_quality_photos(
+    photo_items: list[dict[str, Any]],
+    product_media_root: Path,
+    min_short_side: int = MIN_PHOTO_SHORT_SIDE,
+    max_selected: int | None = 16,
+) -> list[dict[str, Any]]:
+    """Filter photos by minimum resolution (portrait-first), with soft fallback if 0 pass."""
+    probed: list[tuple[int, int, int, dict[str, Any]]] = []
+    for idx, item in enumerate(photo_items):
+        src = product_media_root / item["relPath"]
+        if not src.is_file():
+            continue
+        pw, ph = probe_image_size(src)
+        if pw <= 0 or ph <= 0:
+            continue
+        ss = min(pw, ph)
+        ar = pw / ph
+        orient_rank = 0 if ar <= 0.85 else (1 if ar <= 1.1 else 2)
+        probed.append((orient_rank, ss, idx, {**item, "width": pw, "height": ph}))
+
+    passing = [t for t in probed if t[1] >= min_short_side]
+    if passing:
+        passing.sort(key=lambda t: (t[0], t[2]))
+        chosen = passing if max_selected is None else passing[:max_selected]
+        return [t[3] for t in chosen]
+
+    if probed:
+        fb = sorted(probed, key=lambda t: (t[1], t[3]["width"] * t[3]["height"]), reverse=True)
+        fb_limit = min(6, max_selected) if max_selected is not None else 6
+        chosen = fb[:fb_limit]
+        print(
+            f"[media-filter] SOFT-FALLBACK photos: 0 >= {min_short_side}px; "
+            f"keeping {len(chosen)} highest-res photo(s)"
+        )
+        return [t[3] for t in chosen]
+    return []
+
+
+def _compute_clip_windows(dur: float, clip_target_sec: float = 9.5) -> list[float]:
+    """Compute distinct non-overlapping start offsets for short, medium, and long videos."""
+    if dur >= 28.0:
+        return [round(dur * 0.06, 2), round(dur * 0.38, 2), round(dur * 0.70, 2)]
+    if dur >= 18.0:
+        return [round(dur * 0.08, 2), round(dur * 0.54, 2)]
+    if dur >= 12.0:
+        return [round(dur * 0.12, 2)]
+    return [0.0]
 
 
 def _normalize_video_clip(
@@ -309,9 +465,9 @@ def prepare_product_media(
     product_media_root: Path,
     prepared_dir: Path,
     clip_target_sec: float = 9.5,
-    max_review_sources: int = 5,
+    max_review_sources: int | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Prepare normalized photos and top-ranked highlight video clips with exact dimensions."""
+    """Prepare resolution-filtered photos and multi-window video clips (interleaved by window)."""
     prepared_dir.mkdir(parents=True, exist_ok=True)
     media = product_entry.get("media", {})
 
@@ -319,17 +475,19 @@ def prepare_product_media(
     out_prod_videos: list[dict[str, Any]] = []
     out_rev_videos: list[dict[str, Any]] = []
 
-    # 1. Product Videos (extract up to 2 highlight windows from long product demos)
+    # 1. Product Videos (resolution-filtered + non-overlapping multi-window slicing)
+    good_prod_videos = select_quality_product_videos(
+        media.get("productVideos", []),
+        product_media_root,
+    )
     pv_counter = 1
-    for item in media.get("productVideos", []):
+    for src_idx, item in enumerate(good_prod_videos):
         src = product_media_root / item["relPath"]
         if not src.is_file():
             continue
         dur = float(item.get("durationSec") or 0) or probe_duration(src)
-        windows = [max(0.0, dur * 0.15)] if dur >= 12.0 else [0.0]
-        if dur >= 20.0:
-            windows.append(max(0.0, dur * 0.55))
-        for start_sec in windows:
+        windows = _compute_clip_windows(dur, clip_target_sec)
+        for w_idx, start_sec in enumerate(windows):
             name = f"pv_{pv_counter:02d}.mp4"
             dst = prepared_dir / name
             w, h = _normalize_video_clip(src, dst, start_sec, clip_target_sec, dur)
@@ -341,30 +499,26 @@ def prepare_product_media(
                     "width": w,
                     "height": h,
                     "sourceFile": item["filename"],
+                    "windowIndex": w_idx,
+                    "sourceRank": src_idx,
                 }
             )
             pv_counter += 1
 
-    # 2. Review Videos: rank ALL available review videos and pick the TOP quality portrait clips!
-    best_reviews = select_best_review_videos(
+    # 2. Review Videos: retain ALL quality clips (no cap of 5) + multi-window slicing
+    best_reviews = select_quality_review_videos(
         media.get("reviewVideos", []),
         product_media_root,
         max_selected=max_review_sources,
     )
     rv_counter = 1
-    for item in best_reviews:
+    for src_idx, item in enumerate(best_reviews):
         src = product_media_root / item["relPath"]
         if not src.is_file():
             continue
         dur = float(item.get("durationSec") or 0) or probe_duration(src)
-        if dur >= 24.0:
-            windows = [dur * 0.14, dur * 0.52]
-        elif dur >= 13.0:
-            windows = [dur * 0.14]
-        else:
-            windows = [0.0]
-
-        for start_sec in windows:
+        windows = _compute_clip_windows(dur, clip_target_sec)
+        for w_idx, start_sec in enumerate(windows):
             name = f"rv_{rv_counter:02d}.mp4"
             dst = prepared_dir / name
             w, h = _normalize_video_clip(src, dst, start_sec, clip_target_sec, dur)
@@ -376,24 +530,24 @@ def prepare_product_media(
                     "width": w,
                     "height": h,
                     "sourceFile": item["filename"],
+                    "windowIndex": w_idx,
+                    "sourceRank": src_idx,
                 }
             )
             rv_counter += 1
 
-    # 3. Photos (up to 12, portrait photos prioritized first so hero stays tall & crisp!)
-    raw_photos = []
-    for item in media.get("photos", [])[:12]:
-        src = product_media_root / item["relPath"]
-        if not src.is_file():
-            continue
-        pw, ph = probe_image_size(src)
-        ar = (pw / ph) if (pw and ph) else 1.0
-        # Sort portrait photos first (lower AR = taller), preserving original order for ties
-        raw_photos.append((0 if ar <= 0.85 else (1 if ar <= 1.1 else 2), item))
-    raw_photos.sort(key=lambda t: t[0])
+    # Interleave by windowIndex so distinct source files are distributed before 2nd/3rd windows
+    out_prod_videos.sort(key=lambda c: (int(c.get("windowIndex", 0)), int(c.get("sourceRank", 0))))
+    out_rev_videos.sort(key=lambda c: (int(c.get("windowIndex", 0)), int(c.get("sourceRank", 0))))
 
+    # 3. Photos (resolution-filtered >= 600px, portrait first, soft fallback)
+    good_photos = select_quality_photos(
+        media.get("photos", []),
+        product_media_root,
+        max_selected=16,
+    )
     ph_counter = 1
-    for _, item in raw_photos:
+    for item in good_photos:
         src = product_media_root / item["relPath"]
         name = f"ph_{ph_counter:02d}.jpg"
         dst = prepared_dir / name

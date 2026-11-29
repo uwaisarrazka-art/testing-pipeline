@@ -136,13 +136,42 @@ def cmd_export(cfg: dict[str, Any], args: argparse.Namespace) -> int:
 
     if getattr(args, "all_pending", False):
         scan_res = scan_downloads(cfg, probe_videos=False, persist_registry=False)
-        pending_ids = [
+        candidates = [
             str(p["itemId"])
             for p in scan_res["products"]
             if p["eligible"] and p["hasEnhancedScripts"]
         ]
-        if not pending_ids:
+        if not candidates:
             raise RuntimeError("No eligible pending products with enhanced scripts found.")
+
+        voices_root = Path(cfg["stateDir"]) / "voices"
+        force_voices = getattr(args, "force_voices", False)
+        skipped_existing: list[str] = []
+        pending_ids: list[str] = []
+        for iid in candidates:
+            vdir = voices_root / iid
+            if not force_voices and (vdir / "voice_timings.json").is_file():
+                try:
+                    validate_voice_pack_dir(vdir, expected_item_id=iid)
+                    skipped_existing.append(iid)
+                    continue
+                except Exception:
+                    pass
+            pending_ids.append(iid)
+
+        if skipped_existing:
+            print(
+                f"[export-batch] Skipped {len(skipped_existing)} product(s) with existing valid voice packs "
+                f"(use --force-voices to override)."
+            )
+
+        limit = getattr(args, "limit", None)
+        if limit is not None and limit > 0:
+            pending_ids = pending_ids[:limit]
+
+        if not pending_ids:
+            print("[export-batch] All pending products already have validated voice packs. Nothing to export.")
+            return 0
 
         validated_scripts: list[tuple[str, Path]] = []
         for iid in pending_ids:
@@ -236,6 +265,39 @@ def cmd_import(cfg: dict[str, Any], args: argparse.Namespace) -> int:
             shutil.rmtree(tmp_extract, ignore_errors=True)
 
 
+def cmd_status(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    scan_res = scan_downloads(cfg, probe_videos=False, persist_registry=False)
+    voices_root = Path(cfg["stateDir"]) / "voices"
+    pending = [p for p in scan_res["products"] if p["eligible"]]
+    has_scripts = [p for p in pending if p["hasEnhancedScripts"]]
+    voiced_valid: list[str] = []
+    needs_tts: list[str] = []
+
+    for p in has_scripts:
+        iid = str(p["itemId"])
+        vdir = voices_root / iid
+        if (vdir / "voice_timings.json").is_file():
+            try:
+                validate_voice_pack_dir(vdir, expected_item_id=iid)
+                voiced_valid.append(iid)
+                continue
+            except Exception:
+                pass
+        needs_tts.append(iid)
+
+    print(
+        f"\nVoice Pack Status: pending={len(pending)}, scripts_ready={len(has_scripts)}, "
+        f"voiced_valid={len(voiced_valid)}, needs_tts={len(needs_tts)}, "
+        f"needs_scripts={len(pending) - len(has_scripts)}"
+    )
+    if needs_tts:
+        print("Needs TTS:", ", ".join(needs_tts[:20]) + (" ..." if len(needs_tts) > 20 else ""))
+    if voiced_valid:
+        print("Ready to stage:", ", ".join(voiced_valid[:20]) + (" ..." if len(voiced_valid) > 20 else ""))
+    print()
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Manage Google Colab F5-TTS-Indo voice packs.")
     parser.add_argument("--config", type=Path, default=None, help="Path to config.json")
@@ -243,11 +305,15 @@ def main() -> int:
 
     p_exp = sub.add_parser("export", help="Export scripts + voice sample zip for Google Colab")
     p_exp.add_argument("--product", type=str, default=None, help="Target itemId")
-    p_exp.add_argument("--all-pending", action="store_true", help="Bundle ALL eligible pending products into one batch zip")
+    p_exp.add_argument("--all-pending", action="store_true", help="Bundle eligible pending products into one batch zip")
+    p_exp.add_argument("--limit", type=int, default=None, help="Optional max products per wave (e.g. 10 or 15)")
+    p_exp.add_argument("--force-voices", action="store_true", help="Include products that already have validated voice packs")
     p_exp.add_argument("--voice", type=Path, default=None, help="Explicit path to reference voice audio")
 
     p_imp = sub.add_parser("import", help="Import finished voice_pack zip (single or batch) from Google Colab")
     p_imp.add_argument("source", type=str, help="Path to voice_pack_*.zip or extracted folder")
+
+    sub.add_parser("status", help="Show pending scripts vs validated voice packs")
 
     args = parser.parse_args()
     cfg = load_config(args.config)
@@ -256,6 +322,8 @@ def main() -> int:
         return cmd_export(cfg, args)
     if args.command == "import":
         return cmd_import(cfg, args)
+    if args.command == "status":
+        return cmd_status(cfg, args)
     return 1
 
 

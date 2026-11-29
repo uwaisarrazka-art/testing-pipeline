@@ -108,31 +108,40 @@ export const KeywordVisualCallout: React.FC<{
 
   const palette = {
     beauty: {
-      chipBg: NEO_COLORS.cream,
-      headline: NEO_COLORS.ink,
-      tabBg: NEO_COLORS.ink,
-      tabColor: NEO_COLORS.white,
-      badgeBg: NEO_COLORS.magenta,
-      iconColor: NEO_COLORS.white,
-      shadow: `7px 7px 0 ${NEO_COLORS.ink}`,
+      chipBg: '#FFF9F2',
+      headline: '#2A1E1B',
+      tabBg: accentOverride || '#FF5C77',
+      tabColor: '#FFFFFF',
+      badgeBg: accentOverride || '#FF5C77',
+      iconColor: '#FFFFFF',
+      border: '2px solid rgba(255, 92, 119, 0.35)',
+      radius: 22,
+      tabRadius: 999,
+      shadow: '0 12px 28px rgba(42, 30, 27, 0.16)',
     },
     promo: {
-      chipBg: NEO_COLORS.magenta,
-      headline: NEO_COLORS.white,
-      tabBg: NEO_COLORS.ink,
-      tabColor: NEO_COLORS.lime,
-      badgeBg: NEO_COLORS.lime,
-      iconColor: NEO_COLORS.ink,
-      shadow: `7px 7px 0 ${NEO_COLORS.ink}`,
+      chipBg: '#0E0E12',
+      headline: '#FFFFFF',
+      tabBg: accentOverride || '#FFE600',
+      tabColor: '#0E0E12',
+      badgeBg: '#FF3B30',
+      iconColor: '#FFFFFF',
+      border: `3.5px solid ${accentOverride || '#FFE600'}`,
+      radius: 6,
+      tabRadius: 4,
+      shadow: '7px 7px 0 #FF3B30',
     },
     editorial: {
-      chipBg: NEO_COLORS.limeLight,
-      headline: NEO_COLORS.ink,
-      tabBg: NEO_COLORS.ink,
-      tabColor: NEO_COLORS.cream,
-      badgeBg: accentOverride || NEO_COLORS.cyan,
-      iconColor: NEO_COLORS.ink,
-      shadow: `7px 7px 0 ${NEO_COLORS.ink}`,
+      chipBg: '#FFFFFF',
+      headline: '#0F1D3A',
+      tabBg: '#0F1D3A',
+      tabColor: '#FFFFFF',
+      badgeBg: accentOverride || '#00A878',
+      iconColor: '#FFFFFF',
+      border: '2.5px solid #0F1D3A',
+      radius: 10,
+      tabRadius: 6,
+      shadow: `6px 6px 0 ${accentOverride || '#00A878'}`,
     },
   }[theme];
 
@@ -149,18 +158,18 @@ export const KeywordVisualCallout: React.FC<{
         pointerEvents: 'none',
       }}
     >
-      {/* Signature Neo-Y2K stacked mini black tab + bold poster sticker */}
-      <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: theme === 'beauty' ? 6 : 0 }}>
         <div
           style={{
             backgroundColor: palette.tabBg,
             color: palette.tabColor,
             fontFamily,
-            fontSize: 19,
+            fontSize: 18,
             fontWeight: 800,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            padding: '5px 15px',
+            padding: '5px 16px',
+            borderRadius: palette.tabRadius,
             lineHeight: 1.05,
           }}
         >
@@ -173,9 +182,10 @@ export const KeywordVisualCallout: React.FC<{
             gap: 14,
             padding: '12px 22px 12px 14px',
             backgroundColor: palette.chipBg,
-            border: `3px solid ${NEO_COLORS.ink}`,
+            border: palette.border,
+            borderRadius: palette.radius,
             boxShadow: palette.shadow,
-            maxWidth: 520,
+            maxWidth: 540,
           }}
         >
           <CalloutIcon
@@ -187,7 +197,7 @@ export const KeywordVisualCallout: React.FC<{
           <div
             style={{
               fontFamily,
-              fontSize: 36,
+              fontSize: 35,
               fontWeight: 900,
               color: palette.headline,
               lineHeight: 1.04,

@@ -8,7 +8,7 @@ import {
 } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { loadFont } from '@remotion/google-fonts/Archivo';
-import { ArrowDownLeft } from 'lucide-react';
+import { ArrowDownLeft, Zap } from 'lucide-react';
 import { LayoutMode, VideoJobProps, VideoSegmentProp } from '../types';
 import {
   AnimatedBackdrop,
@@ -19,14 +19,10 @@ import { HeroMediaStage } from '../components/HeroMediaStage';
 import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
-import {
-  NEO_COLORS,
-  NeoIconGlyph,
-  NeoIconName,
-  StackedLabelChip,
-} from '../components/NeoY2kAccents';
+import { StackedLabelChip } from '../components/NeoY2kAccents';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
+import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
 
 const { fontFamily: archivoFont } = loadFont('normal', {
   weights: ['700', '800', '900'],
@@ -34,19 +30,12 @@ const { fontFamily: archivoFont } = loadFont('normal', {
 });
 const FONT_FAMILY = `${archivoFont}, Impact, "Arial Black", sans-serif`;
 
-const PROMO_GLYPHS: NeoIconName[] = [
-  'bowtie',
-  'asterisk',
-  'hourglass',
-  'sunburst',
-  'flower',
-];
-
 const PromoSegment: React.FC<{
   seg: VideoSegmentProp;
   idx: number;
   layoutMode: LayoutMode;
   palette: BackdropPalette;
+  themePalette: StyleThemePalette;
   hookBadge: string;
   priceLabel: string;
   socialProofLabel: string;
@@ -56,6 +45,7 @@ const PromoSegment: React.FC<{
   idx,
   layoutMode,
   palette,
+  themePalette,
   hookBadge,
   priceLabel,
   socialProofLabel,
@@ -67,26 +57,27 @@ const PromoSegment: React.FC<{
   const punch = spring({
     frame,
     fps,
-    config: { damping: 15, stiffness: 180 },
+    config: { damping: 14, stiffness: 190 },
   });
-  const slideY = interpolate(punch, [0, 1], [-26, 0]);
+  const slideY = interpolate(punch, [0, 1], [-28, 0]);
   const ctaBounce = Math.sin(frame * 0.28) * 5;
 
   const directions = ['zoom', 'left', 'right', 'up'] as const;
-  const glyph = PROMO_GLYPHS[(idx + palette.id) % PROMO_GLYPHS.length];
   const isHook = seg.role === 'hook';
 
   return (
     <AbsoluteFill>
-      {/* Hero Video / Photo Stage — Strictly <= 4.5% or 0% crop, zero dual-split */}
       <HeroMediaStage
         layoutMode={layoutMode}
         mediaType={seg.mediaType}
         mediaSrc={seg.mediaSrc}
         mediaWidth={seg.mediaWidth}
         mediaHeight={seg.mediaHeight}
+        mediaTimeline={seg.mediaTimeline}
         durationFrames={seg.durationFrames}
         palette={palette}
+        themePalette={themePalette}
+        visualStyle="street_promo"
         segmentIndex={idx}
         enterDirection={directions[idx % directions.length]}
         kenBurnsMode={idx % 2 === 0 ? 'zoomIn' : 'zoomOut'}
@@ -98,15 +89,15 @@ const PromoSegment: React.FC<{
             : undefined
         }
         fontFamily={FONT_FAMILY}
-        heroTop={318}
-        heroHeight={1185}
+        heroTop={320}
+        heroHeight={1180}
       />
 
-      {/* Signature Neo-Y2K Stacked Header (Black Mini Tab + Hot Magenta / Ink Block) */}
+      {/* Bold High-Energy Street Flash-Promo Header */}
       <div
         style={{
           position: 'absolute',
-          top: 92,
+          top: 90,
           left: 42,
           right: 42,
           display: 'flex',
@@ -117,114 +108,108 @@ const PromoSegment: React.FC<{
           pointerEvents: 'none',
         }}
       >
-        {/* Top Row: Black Tab ("RACUN SHOPEE") + Acid-Lime Price Tag + Proof */}
+        {/* Top Row: Skewed RACUN SHOPEE Tab + High-Contrast Price + Proof */}
         <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'stretch',
             gap: 8,
+            marginBottom: 4,
           }}
         >
           <div
             style={{
-              backgroundColor: NEO_COLORS.ink,
-              color: NEO_COLORS.white,
+              backgroundColor: themePalette.secondary,
+              color: themePalette.secondaryText,
+              border: `3px solid ${themePalette.ink}`,
               fontFamily: FONT_FAMILY,
               fontSize: 21,
-              fontWeight: 800,
+              fontWeight: 900,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              padding: '7px 18px',
+              padding: '6px 18px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
             }}
           >
-            RACUN SHOPEE
+            <Zap size={18} strokeWidth={3} />
+            <span>RACUN SHOPEE</span>
           </div>
           <div
             style={{
-              backgroundColor: NEO_COLORS.lime,
-              color: NEO_COLORS.ink,
-              border: `2.5px solid ${NEO_COLORS.ink}`,
+              backgroundColor: themePalette.primary,
+              color: themePalette.primaryText,
+              border: `3px solid ${themePalette.ink}`,
               fontFamily: FONT_FAMILY,
               fontSize: 22,
               fontWeight: 900,
-              padding: '5px 16px',
+              padding: '6px 16px',
             }}
           >
             {priceLabel}
           </div>
           <div
             style={{
-              backgroundColor: NEO_COLORS.cream,
-              color: NEO_COLORS.ink,
-              border: `2.5px solid ${NEO_COLORS.ink}`,
+              backgroundColor: themePalette.surfaceBg,
+              color: '#FFFFFF',
+              border: `3px solid ${themePalette.borderColor}`,
               fontFamily: FONT_FAMILY,
               fontSize: 20,
               fontWeight: 800,
-              padding: '5px 14px',
+              padding: '6px 14px',
             }}
           >
             {socialProofLabel.split('(')[0].trim()}
           </div>
         </div>
 
-        {/* Main Bold Graphic Headline Block (Hot Magenta #EF22C7 like 'LIKE BUTTON!') */}
+        {/* Brutalist Dark/Electric Headline Slab */}
         <div
           style={{
             width: '100%',
-            backgroundColor: isHook ? NEO_COLORS.magenta : NEO_COLORS.ink,
-            border: `3.5px solid ${NEO_COLORS.ink}`,
+            backgroundColor: isHook ? themePalette.primary : themePalette.surfaceBg,
+            border: `4px solid ${isHook ? themePalette.ink : themePalette.primary}`,
+            borderRadius: 8,
             padding: '15px 24px',
-            boxShadow: isHook
-              ? `8px 8px 0 ${NEO_COLORS.ink}`
-              : `8px 8px 0 ${NEO_COLORS.magenta}`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 14,
+            boxShadow: `9px 9px 0 ${themePalette.secondary}`,
           }}
         >
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <ScrambleHeadline
-              text={isHook ? hookBadge : seg.onScreenTitle}
-              fontFamily={FONT_FAMILY}
-              fontSize={isHook ? 48 : 44}
-              color={NEO_COLORS.white}
-              uppercase
-              lineHeight={0.98}
-              letterSpacing="-0.015em"
-            />
-            {seg.bulletPoints.length > 0 && !isHook && (
-              <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
-                  <span
-                    key={bIdx}
-                    style={{
-                      fontFamily: FONT_FAMILY,
-                      fontSize: 22,
-                      fontWeight: 800,
-                      backgroundColor:
-                        bIdx === 0 ? NEO_COLORS.lime : NEO_COLORS.cream,
-                      color: NEO_COLORS.ink,
-                      padding: '4px 14px',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    ✓ {bp}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-          <NeoIconGlyph
-            name={glyph}
-            size={60}
-            color={isHook ? NEO_COLORS.white : NEO_COLORS.lime}
+          <ScrambleHeadline
+            text={isHook ? hookBadge : seg.onScreenTitle}
+            fontFamily={FONT_FAMILY}
+            fontSize={isHook ? 48 : 44}
+            color={isHook ? themePalette.primaryText : '#FFFFFF'}
+            uppercase
+            lineHeight={0.96}
+            letterSpacing="-0.02em"
           />
+          {seg.bulletPoints.length > 0 && !isHook && (
+            <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
+                <span
+                  key={bIdx}
+                  style={{
+                    fontFamily: FONT_FAMILY,
+                    fontSize: 22,
+                    fontWeight: 900,
+                    backgroundColor: bIdx === 0 ? themePalette.primary : themePalette.secondary,
+                    color: bIdx === 0 ? themePalette.primaryText : themePalette.secondaryText,
+                    padding: '4px 14px',
+                    textTransform: 'uppercase',
+                    borderRadius: 4,
+                  }}
+                >
+                  ⚡ {bp}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* High-impact Stacked CTA pointing to bottom-left Shopee basket */}
+      {/* High-Impact Brutalist Stacked CTA */}
       {seg.role === 'cta' && (
         <div
           style={{
@@ -240,13 +225,13 @@ const PromoSegment: React.FC<{
             tabText={`STOK TERBATAS • ${priceLabel}`}
             chipText={ctaButtonLabel}
             fontFamily={FONT_FAMILY}
-            chipBg={NEO_COLORS.lime}
-            chipColor={NEO_COLORS.ink}
-            tabBg={NEO_COLORS.ink}
-            tabColor={NEO_COLORS.white}
+            chipBg={themePalette.primary}
+            chipColor={themePalette.primaryText}
+            tabBg={themePalette.secondary}
+            tabColor={themePalette.secondaryText}
             chipFontSize={34}
             tabFontSize={21}
-            icon={<ArrowDownLeft size={34} strokeWidth={3} color={NEO_COLORS.ink} />}
+            icon={<ArrowDownLeft size={34} strokeWidth={3} color={themePalette.primaryText} />}
           />
         </div>
       )}
@@ -268,11 +253,12 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
     backdropVariant,
   } = props;
 
-  const palette = resolveBackdropPalette(backdropVariant, 'promo');
+  const themePalette = resolveStyleTheme('street_promo', backdropVariant);
+  const palette = resolveBackdropPalette(backdropVariant, 'street_promo');
 
   return (
-    <AbsoluteFill style={{ backgroundColor: NEO_COLORS.cream }}>
-      <AnimatedBackdrop theme="promo" variant={backdropVariant} />
+    <AbsoluteFill style={{ backgroundColor: themePalette.canvasBg }}>
+      <AnimatedBackdrop theme="street_promo" variant={backdropVariant} />
       <AudioLayer
         audio={audio}
         segments={segments}
@@ -295,6 +281,7 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
                   idx={idx}
                   layoutMode={layoutMode}
                   palette={palette}
+                  themePalette={themePalette}
                   hookBadge={hookBadge}
                   priceLabel={priceLabel}
                   socialProofLabel={socialProofLabel}
@@ -303,7 +290,10 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
               </TransitionSeries.Sequence>
               {!isLast && (
                 <TransitionSeries.Transition
-                  presentation={slotPushUp({ gapPct: 1.6 })}
+                  presentation={slotPushUp({
+                    gapPct: 1.8,
+                    backgroundColor: themePalette.canvasBg,
+                  })}
                   timing={linearTiming({ durationInFrames: SLOT_PUSH_FRAMES })}
                 />
               )}
@@ -316,15 +306,18 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
         words={words}
         theme="promo"
         fontFamily={FONT_FAMILY}
-        topPx={1230}
+        accentOverride={themePalette.primary}
+        topPx={1165}
       />
 
       <KaraokeCaptions
         words={words}
         variant="promo"
         fontFamily={FONT_FAMILY}
+        accentColor={themePalette.primary}
         bottomPx={305}
       />
     </AbsoluteFill>
   );
 };
+

@@ -6,6 +6,14 @@ export type SegmentRole = 'hook' | 'problem' | 'feature' | 'proof' | 'cta';
 
 export type SegmentMediaKind = 'video' | 'image';
 
+export type SegmentMediaSlice = {
+  mediaType: SegmentMediaKind;
+  mediaSrc: string;
+  mediaWidth?: number;
+  mediaHeight?: number;
+  durationFrames: number;
+};
+
 export type VideoSegmentProp = {
   id: string;
   role: SegmentRole;
@@ -17,6 +25,7 @@ export type VideoSegmentProp = {
   mediaSrc: string;
   mediaWidth?: number;
   mediaHeight?: number;
+  mediaTimeline?: SegmentMediaSlice[];
   secondaryMediaType?: SegmentMediaKind;
   secondaryMediaSrc?: string;
   secondaryMediaWidth?: number;

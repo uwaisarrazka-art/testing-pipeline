@@ -1,0 +1,238 @@
+{
+  "itemId": "56801451540",
+  "shopId": "7002360",
+  "category": "mainan_flashcard_bicara_belajar_kosakata",
+  "folderName": "56801451540_Membuat_Kalimat_Sederhana_SPOK_-_Flashcard_Terapi_Kartu",
+  "title": "Membuat Kalimat Sederhana SPOK - Flashcard Terapi Kartu Wicara Speech Delay Autis ABK",
+  "priceDisplay": "Rp36.900",
+  "rating": 5,
+  "soldCount": 10000,
+  "productUrl": "https://shopee.co.id/Membuat-Kalimat-Sederhana-SPOK-Flashcard-Terapi-Kartu-Wicara-Speech-Delay-Autis-ABK-i.7002360.56801451540?extraParams=%7B%22display_model_id%22%3A385133564167%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-82250-mh37hyioqqdna2",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v3",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "56801451540_Membuat_Kalimat_Sederhana_SPOK_Flashcard__Gaya1_POV_Storytelling",
+      "layoutMode": "fullscreen",
+      "backdropVariant": 7,
+      "hookBadge": "POV: Flashcard Edukasi Paling Kepake!",
+      "priceLabel": "Rp36.900",
+      "socialProofLabel": "10.000+ Terjual • ★ 5.0 (4rb Ulasan)",
+      "ctaButtonLabel": "Cek Keranjang Kiri Bawah",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Jujur ini mainan belajar paling worth it, ukurannya pas di tangan anak dan gambarnya menarik.",
+          "onScreenTitle": "POV: Flashcard Edukasi Paling Kepake!",
+          "bulletPoints": [
+            "Audio & Kosakata",
+            "Rp36.900"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Kenalan sama Membuat Kalimat Sederhana es pe o ka Flashcard, mendukung suara interaktif dan pengenalan kosakata dua bahasa.",
+          "onScreenTitle": "Audio & Kosakata",
+          "bulletPoints": [
+            "Audio & Kosakata",
+            "Warna Cerah Menarik"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Selain itu, warna warnanya cerah transparan dan langsung menarik perhatian anak, jadi beneran cocok buat si kecil yang sedang aktif belajar bicara dan mengenal kata baru.",
+          "onScreenTitle": "Warna Cerah Menarik",
+          "bulletPoints": [
+            "Tambah Kosakata Anak",
+            "Belajar Jadi Seru"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Sudah terbukti dengan lebih dari empat ribu ulasan dan rating lima sempurna, benar benar jadi favorit banyak pembeli di Shopee.",
+          "onScreenTitle": "★ 5.0 • 4rb Ulasan",
+          "bulletPoints": [
+            "★ 5.0 • 4rb Ulasan",
+            "Review Pembeli Asli"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Mumpung mulai tiga puluh enam ribuan aja, langsung klik keranjang kiri bawah sekarang sebelum stok promonya habis ya.",
+          "onScreenTitle": "Promo Rp36.900",
+          "bulletPoints": [
+            "Klik Keranjang Kiri",
+            "Stok Promo Terbatas"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "POV: Flashcard Edukasi Paling Kepake!",
+        "caption": "Spill jujur Membuat Kalimat Sederhana SPOK Flashcard. Praktis bantu melatih pengenalan kata, daya ingat, serta semangat belajar anak secara interaktif (10.000+ Terjual • ★ 5.0 (4rb Ulasan)). Harga Rp36.900.",
+        "ctaLine": "Mumpung promo masih aktif, langsung cek keranjang kiri bawah sekarang!",
+        "hashtags": "#ShopeeVideo #RacunShopee #FlashcardAnak #MainanEdukasi #BelajarBicara #KartuPintar",
+        "fullText": "POV: Flashcard Edukasi Paling Kepake!\n\nMembuat Kalimat Sederhana SPOK - Flashcard Terapi Kartu Wicara Speech Delay Autis ABK\nHarga: Rp36.900 | 10.000+ Terjual • ★ 5.0 (4rb Ulasan)\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Membuat-Kalimat-Sederhana-SPOK-Flashcard-Terapi-Kartu-Wicara-Speech-Delay-Autis-ABK-i.7002360.56801451540?extraParams=%7B%22display_model_id%22%3A385133564167%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-82250-mh37hyioqqdna2\n\n#ShopeeVideo #RacunShopee #FlashcardAnak #MainanEdukasi #BelajarBicara #KartuPintar"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "56801451540_Membuat_Kalimat_Sederhana_SPOK_Flashcard__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 4,
+      "hookBadge": "RACUN! Flashcard Edukasi Wajib Punya!",
+      "priceLabel": "Rp36.900",
+      "socialProofLabel": "10.000+ Terjual • ★ 5.0 (4rb Ulasan)",
+      "ctaButtonLabel": "Checkout Keranjang Kiri!",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Lagi cari media belajar seru di rumah? Flashcard edukasi ini udah jadi favorit ribuan bunda!",
+          "onScreenTitle": "RACUN! Flashcard Edukasi Wajib Punya!",
+          "bulletPoints": [
+            "Membuat Kalimat Sederhana",
+            "Rp36.900"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Lihat deh Membuat Kalimat Sederhana es pe o ka Flashcard ini, mendukung suara interaktif dan pengenalan kosakata dua bahasa, plus warna warnanya cerah transparan dan langsung menarik perhatian anak!",
+          "onScreenTitle": "Audio & Kosakata!",
+          "bulletPoints": [
+            "Audio & Kosakata",
+            "Warna Cerah Menarik"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "proof",
+          "spokenText": "Sudah terbukti dengan lebih dari empat ribu ulasan dan rating lima sempurna, benar benar jadi favorit banyak pembeli di Shopee.",
+          "onScreenTitle": "★ 5.0 • 4rb Ulasan",
+          "bulletPoints": [
+            "★ 5.0 • 4rb Ulasan",
+            "Belajar Jadi Seru"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "cta",
+          "spokenText": "Dengan penawaran mulai tiga puluh enam ribuan aja, ini beneran sayang banget kalau dilewatkan! Buruan checkout di keranjang kiri bawah sekarang!",
+          "onScreenTitle": "CHECKOUT SEKARANG!",
+          "bulletPoints": [
+            "Rp36.900",
+            "Klik Keranjang Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "RACUN! Flashcard Edukasi Wajib Punya!",
+        "caption": "Racun Shopee wajib checkout! Membuat Kalimat Sederhana SPOK Flashcard. Praktis bantu melatih pengenalan kata, daya ingat, serta semangat belajar anak secara interaktif (10.000+ Terjual • ★ 5.0 (4rb Ulasan)). Harga Rp36.900.",
+        "ctaLine": "Stok promo cepat habis, buruan klik keranjang kiri bawah sekarang!",
+        "hashtags": "#ShopeeVideo #RacunShopee #FlashcardAnak #MainanEdukasi #BelajarBicara #KartuPintar",
+        "fullText": "RACUN! Flashcard Edukasi Wajib Punya!\n\nMembuat Kalimat Sederhana SPOK - Flashcard Terapi Kartu Wicara Speech Delay Autis ABK\nHarga: Rp36.900 | 10.000+ Terjual • ★ 5.0 (4rb Ulasan)\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Membuat-Kalimat-Sederhana-SPOK-Flashcard-Terapi-Kartu-Wicara-Speech-Delay-Autis-ABK-i.7002360.56801451540?extraParams=%7B%22display_model_id%22%3A385133564167%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-82250-mh37hyioqqdna2\n\n#ShopeeVideo #RacunShopee #FlashcardAnak #MainanEdukasi #BelajarBicara #KartuPintar"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "56801451540_Membuat_Kalimat_Sederhana_SPOK_Flashcard__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "fullscreen",
+      "backdropVariant": 1,
+      "hookBadge": "3 Alasan Pilih Flashcard Edukasi",
+      "priceLabel": "Rp36.900",
+      "socialProofLabel": "10.000+ Terjual • ★ 5.0 (4rb Ulasan)",
+      "ctaButtonLabel": "Lihat Promo di Keranjang",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Ini tiga manfaat mainan kartu pintar yang bikin si kecil makin semangat mengenal kata baru.",
+          "onScreenTitle": "3 Alasan Wajib Punya",
+          "bulletPoints": [
+            "Membuat Kalimat Sederhana",
+            "Rp36.900"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Pertama, Membuat Kalimat Sederhana es pe o ka Flashcard ini mendukung suara interaktif dan pengenalan kosakata dua bahasa.",
+          "onScreenTitle": "01/03 — Audio & Kosakata",
+          "bulletPoints": [
+            "Audio & Kosakata",
+            "Tambah Kosakata Anak"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "feature",
+          "spokenText": "Kedua, warna warnanya cerah transparan dan langsung menarik perhatian anak, sehingga efektif membantu melatih pengenalan kata, daya ingat, serta semangat belajar anak secara interaktif.",
+          "onScreenTitle": "02/03 — Warna Cerah Menarik",
+          "bulletPoints": [
+            "Warna Cerah Menarik",
+            "Belajar Jadi Seru"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, sudah terbukti dengan lebih dari empat ribu ulasan dan rating lima sempurna, benar benar jadi favorit banyak pembeli di Shopee.",
+          "onScreenTitle": "03/03 — ★ 5.0 • 4rb Ulasan",
+          "bulletPoints": [
+            "★ 5.0 • 4rb Ulasan",
+            "Worth It Banget"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Mumpung mulai tiga puluh enam ribuan aja, langsung simpan video ini dan cek variannya di keranjang kiri bawah ya.",
+          "onScreenTitle": "Cek Promo Rp36.900",
+          "bulletPoints": [
+            "Klik Keranjang Kiri",
+            "Pilih Varian Favorit"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "3 Alasan Pilih Flashcard Edukasi",
+        "caption": "3 Alasan wajib punya Membuat Kalimat Sederhana SPOK Flashcard. Praktis bantu melatih pengenalan kata, daya ingat, serta semangat belajar anak secara interaktif (10.000+ Terjual • ★ 5.0 (4rb Ulasan)). Harga Rp36.900.",
+        "ctaLine": "Simpan video ini & cek pilihan varian di keranjang kiri bawah.",
+        "hashtags": "#ShopeeVideo #RacunShopee #FlashcardAnak #MainanEdukasi #BelajarBicara #KartuPintar",
+        "fullText": "3 Alasan Pilih Flashcard Edukasi\n\nMembuat Kalimat Sederhana SPOK - Flashcard Terapi Kartu Wicara Speech Delay Autis ABK\nHarga: Rp36.900 | 10.000+ Terjual • ★ 5.0 (4rb Ulasan)\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Membuat-Kalimat-Sederhana-SPOK-Flashcard-Terapi-Kartu-Wicara-Speech-Delay-Autis-ABK-i.7002360.56801451540?extraParams=%7B%22display_model_id%22%3A385133564167%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-82250-mh37hyioqqdna2\n\n#ShopeeVideo #RacunShopee #FlashcardAnak #MainanEdukasi #BelajarBicara #KartuPintar"
+      }
+    }
+  ]
+}

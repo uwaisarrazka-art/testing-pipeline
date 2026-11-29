@@ -28,6 +28,12 @@ from scripts.scan_and_prepare import (
     scan_downloads,
 )
 from scripts.script_schema import format_manual_upload_txt
+from scripts.shopee_manifest import (
+    index_product_infos,
+    resolve_video_metadata,
+    sync_shopee_manifests,
+    write_video_sidecar,
+)
 
 MIN_RENDERED_MP4_BYTES = 150 * 1024
 
@@ -104,6 +110,8 @@ def cmd_pack(cfg: dict[str, Any], args: argparse.Namespace) -> int:
         for rel_file in [
             "scripts/__init__.py",
             "scripts/script_schema.py",
+            "scripts/tts_normalizer.py",
+            "scripts/shopee_manifest.py",
             "kaggle/__init__.py",
             "kaggle/ffmpeg_prep.py",
             "kaggle/llm_fallback.py",
@@ -294,6 +302,8 @@ def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path) -> int:
 
     output_root = Path(cfg["outputDir"])
     state_root = Path(cfg["stateDir"])
+    source_dl_dir = Path(cfg["sourceDownloadsDir"]) if cfg.get("sourceDownloadsDir") else None
+    product_infos_by_id = index_product_infos(source_dl_dir)
     reg_path = state_root / "processed_registry.json"
     registry = load_registry(reg_path)
     reg_products = registry.setdefault("products", {})
@@ -314,10 +324,17 @@ def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path) -> int:
         if csv_src.is_file():
             shutil.copy2(csv_src, dest_dir / "descriptions_summary.csv")
 
+        script_file = state_root / "scripts" / f"{item_id}_scripts_enhanced.json"
+        script_data: dict[str, Any] | None = None
+        if script_file.is_file():
+            script_data = json.loads(script_file.read_text(encoding="utf-8"))
+
         saved_mp4s: list[str] = []
         for out_item in prod.get("outputs", []):
             mp4_src = output_base / out_item["mp4File"]
             txt_src = output_base / out_item["txtFile"]
+            json_rel = out_item.get("jsonFile") or str(Path(out_item["mp4File"]).with_suffix(".json")).replace("\\", "/")
+            json_src = output_base / json_rel
 
             if not mp4_src.is_file():
                 raise FileNotFoundError(f"Missing rendered MP4: {mp4_src}")
@@ -335,6 +352,20 @@ def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path) -> int:
             if txt_src.is_file():
                 shutil.copy2(txt_src, dest_dir / txt_src.name)
 
+            json_dst = dest_dir / f"{mp4_src.stem}.json"
+            if json_src.is_file():
+                shutil.copy2(json_src, json_dst)
+            else:
+                synthesized = resolve_video_metadata(
+                    mp4_path=mp4_dst,
+                    output_root=output_root,
+                    state_dir=state_root,
+                    product_infos_by_id=product_infos_by_id,
+                )
+                if not synthesized.get("category"):
+                    synthesized["category"] = category
+                write_video_sidecar(json_dst, synthesized)
+
             print(
                 f"[verified] {mp4_dst.name} -> {probe['width']}x{probe['height']} "
                 f"{probe['fps']}fps {probe['durationSec']}s audio={probe['hasAudio']}"
@@ -342,9 +373,7 @@ def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path) -> int:
 
         if len(saved_mp4s) == 3:
             # Generate consolidated UPLOAD_MANUAL.txt (product link + all 3 captions) inside product subfolder
-            script_file = state_root / "scripts" / f"{item_id}_scripts_enhanced.json"
-            if script_file.is_file():
-                script_data = json.loads(script_file.read_text(encoding="utf-8"))
+            if script_data is not None:
                 manual_txt = format_manual_upload_txt(script_data, saved_mp4s=saved_mp4s)
                 (dest_dir / "UPLOAD_MANUAL.txt").write_text(manual_txt, encoding="utf-8")
 
@@ -362,6 +391,15 @@ def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path) -> int:
             all_verified = False
 
     save_registry(reg_path, registry)
+    manifest_summary = sync_shopee_manifests(
+        output_root=output_root,
+        state_dir=state_root,
+        source_downloads_dir=source_dl_dir,
+    )
+    print(
+        f"[manifest] Updated {manifest_summary['masterPath']} "
+        f"({manifest_summary['totalRows']} total video(s), categories={len(manifest_summary['categoryManifests'])})"
+    )
     if all_verified:
         print(f"\n[pull] Synced and verified {len(report.get('products', []))} product(s) -> {output_root}")
     return 0 if all_verified else 1

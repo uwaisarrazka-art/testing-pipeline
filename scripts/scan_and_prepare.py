@@ -254,6 +254,7 @@ def scan_downloads(
         discovered.append(
             {
                 "itemId": item_id,
+                "shopId": str(info.get("shopId") or "").strip(),
                 "category": category,
                 "folderName": folder_name,
                 "sourceDir": str(product_dir),

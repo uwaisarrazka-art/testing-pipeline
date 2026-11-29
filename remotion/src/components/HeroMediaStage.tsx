@@ -1,20 +1,16 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Sequence,
   interpolate,
   spring,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { LayoutMode, SegmentMediaKind } from '../types';
+import { LayoutMode, SegmentMediaKind, SegmentMediaSlice } from '../types';
 import { BackdropPalette } from './AnimatedBackdrop';
-import {
-  HolographicBlob,
-  NEO_COLORS,
-  RainbowCornerRibbon,
-  RibbonCorner,
-} from './NeoY2kAccents';
 import { SmartMedia } from './SmartMedia';
+import { StyleThemePalette, VisualStyleId, resolveStyleTheme } from './StyleThemes';
 
 interface HeroMediaStageProps {
   layoutMode: LayoutMode;
@@ -22,8 +18,11 @@ interface HeroMediaStageProps {
   mediaSrc: string;
   mediaWidth?: number;
   mediaHeight?: number;
+  mediaTimeline?: SegmentMediaSlice[];
   durationFrames: number;
   palette: BackdropPalette;
+  themePalette?: StyleThemePalette;
+  visualStyle?: VisualStyleId;
   segmentIndex?: number;
   enterDirection?: 'up' | 'left' | 'right' | 'zoom';
   kenBurnsMode?: 'zoomIn' | 'zoomOut' | 'panLeft' | 'panRight' | 'none';
@@ -81,46 +80,140 @@ function computeAdaptiveFrameBox(
   };
 }
 
-const CORNER_PAIRS: [RibbonCorner, RibbonCorner][] = [
-  ['topRight', 'bottomLeft'],
-  ['topLeft', 'bottomRight'],
-  ['topRight', 'bottomRight'],
-  ['topLeft', 'bottomLeft'],
-];
+const SliceTransitionWrapper: React.FC<{
+  isSubCut: boolean;
+  children: React.ReactNode;
+}> = ({ isSubCut, children }) => {
+  const localFrame = useCurrentFrame();
+  const fade = isSubCut
+    ? interpolate(localFrame, [0, 5], [0.25, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 1;
+  return (
+    <AbsoluteFill style={{ opacity: fade }}>{children}</AbsoluteFill>
+  );
+};
 
-export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
+const SingleSliceStage: React.FC<{
+  slice: SegmentMediaSlice;
+  isSubCut: boolean;
+  layoutMode: LayoutMode;
+  visualStyle: VisualStyleId;
+  activeTheme: StyleThemePalette;
+  segmentIndex: number;
+  enterDirection: 'up' | 'left' | 'right' | 'zoom';
+  kenBurnsMode: 'zoomIn' | 'zoomOut' | 'panLeft' | 'panRight' | 'none';
+  tagLabel?: string;
+  fontFamily: string;
+  heroTop: number;
+  heroHeight: number;
+}> = ({
+  slice,
+  isSubCut,
   layoutMode,
-  mediaType,
-  mediaSrc,
-  mediaWidth,
-  mediaHeight,
-  durationFrames,
-  palette,
-  segmentIndex = 0,
-  enterDirection = 'up',
-  kenBurnsMode = 'zoomIn',
+  visualStyle,
+  activeTheme,
+  segmentIndex,
+  enterDirection,
+  kenBurnsMode,
   tagLabel,
-  fontFamily = '"Archivo", "Arial Black", "Segoe UI", sans-serif',
-  heroTop = 318,
-  heroHeight = 1150,
+  fontFamily,
+  heroTop,
+  heroHeight,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const natAR =
-    mediaWidth && mediaHeight && mediaWidth > 0 && mediaHeight > 0
-      ? mediaWidth / mediaHeight
-      : mediaType === 'video'
+    slice.mediaWidth && slice.mediaHeight && slice.mediaWidth > 0 && slice.mediaHeight > 0
+      ? slice.mediaWidth / slice.mediaHeight
+      : slice.mediaType === 'video'
       ? 9 / 16
       : 3 / 4;
 
-  const [cornerA, cornerB] = CORNER_PAIRS[(segmentIndex + palette.id) % CORNER_PAIRS.length];
-  const blobVariant =
-    (segmentIndex + palette.id) % 3 === 0
-      ? 'rainbow'
-      : (segmentIndex + palette.id) % 3 === 1
-      ? 'limeCyan'
-      : 'pinkPurple';
+  const isUgc = visualStyle === 'ugc_warm';
+  const isStreet = visualStyle === 'street_promo';
+  const frameRadius = isUgc ? 42 : isStreet ? 14 : 18;
+
+  const renderBadge = (cornerLeft: boolean) => {
+    if (!tagLabel) return null;
+    if (isUgc) {
+      return (
+        <div
+          style={{
+            position: 'absolute',
+            top: 22,
+            left: cornerLeft ? 22 : undefined,
+            right: cornerLeft ? undefined : 22,
+            padding: '8px 18px',
+            backgroundColor: 'rgba(255, 249, 242, 0.94)',
+            color: activeTheme.ink,
+            borderRadius: 999,
+            border: `1.5px solid ${activeTheme.borderColor}`,
+            fontFamily,
+            fontSize: 19,
+            fontWeight: 800,
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            boxShadow: `0 6px 18px ${activeTheme.shadowColor}`,
+          }}
+        >
+          {tagLabel}
+        </div>
+      );
+    }
+    if (isStreet) {
+      return (
+        <div
+          style={{
+            position: 'absolute',
+            top: 20,
+            left: cornerLeft ? 20 : undefined,
+            right: cornerLeft ? undefined : 20,
+            padding: '8px 18px',
+            backgroundColor: activeTheme.primary,
+            color: activeTheme.primaryText,
+            border: `3px solid ${activeTheme.ink}`,
+            borderRadius: 4,
+            fontFamily,
+            fontSize: 20,
+            fontWeight: 900,
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            transform: 'skewX(-7deg)',
+            boxShadow: `5px 5px 0 ${activeTheme.secondary}`,
+          }}
+        >
+          {tagLabel}
+        </div>
+      );
+    }
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          top: 20,
+          left: cornerLeft ? 20 : undefined,
+          right: cornerLeft ? undefined : 20,
+          padding: '7px 16px',
+          backgroundColor: activeTheme.surfaceBg,
+          color: activeTheme.ink,
+          border: `2px solid ${activeTheme.ink}`,
+          borderRadius: 8,
+          fontFamily,
+          fontSize: 19,
+          fontWeight: 700,
+          letterSpacing: '0.12em',
+          textTransform: 'uppercase',
+          boxShadow: `4px 4px 0 ${activeTheme.secondary}`,
+        }}
+      >
+        FIG.0{segmentIndex + 1} • {tagLabel}
+      </div>
+    );
+  };
 
   // === MODE 1: FULL SCREEN VIDEO (0% crop on 9:16, 0% crop hero on wider photos) ===
   if (layoutMode === 'fullscreen') {
@@ -132,58 +225,48 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
 
     if (isPortraitFullBleed) {
       return (
-        <AbsoluteFill style={{ opacity: fadeIn }}>
-          <SmartMedia
-            mediaType={mediaType}
-            mediaSrc={mediaSrc}
-            durationFrames={durationFrames}
-            fitMode="cover"
-            kenBurnsMode={mediaType === 'video' ? 'none' : kenBurnsMode}
-            style={{ width: '100%', height: '100%' }}
-          />
-          {/* Light editorial edge framing — playful Neo-Y2K ribbons tucked at far corners */}
-          <RainbowCornerRibbon
-            corner={cornerA}
-            uid={`fs-${palette.id}-${segmentIndex}`}
-            scale={0.78}
-            opacity={0.86}
-          />
-          <RainbowCornerRibbon
-            corner={cornerB}
-            uid={`fs2-${palette.id}-${segmentIndex}`}
-            scale={0.74}
-            opacity={0.84}
-          />
-          {/* Subtle top/bottom soft edge tint only for safe UI readability */}
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 260,
-              background:
-                'linear-gradient(180deg, rgba(14, 9, 7, 0.32) 0%, transparent 100%)',
-              pointerEvents: 'none',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: 360,
-              background:
-                'linear-gradient(0deg, rgba(14, 9, 7, 0.36) 0%, transparent 100%)',
-              pointerEvents: 'none',
-            }}
-          />
-        </AbsoluteFill>
+        <SliceTransitionWrapper isSubCut={isSubCut}>
+          <AbsoluteFill style={{ opacity: fadeIn }}>
+            <SmartMedia
+              mediaType={slice.mediaType}
+              mediaSrc={slice.mediaSrc}
+              durationFrames={slice.durationFrames}
+              fitMode="cover"
+              kenBurnsMode={slice.mediaType === 'video' ? 'none' : kenBurnsMode}
+              style={{ width: '100%', height: '100%' }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                height: 260,
+                background: isStreet
+                  ? 'linear-gradient(180deg, rgba(14, 14, 18, 0.56) 0%, transparent 100%)'
+                  : 'linear-gradient(180deg, rgba(15, 23, 42, 0.30) 0%, transparent 100%)',
+                pointerEvents: 'none',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: 360,
+                background: isStreet
+                  ? 'linear-gradient(0deg, rgba(14, 14, 18, 0.56) 0%, transparent 100%)'
+                  : 'linear-gradient(0deg, rgba(15, 23, 42, 0.34) 0%, transparent 100%)',
+                pointerEvents: 'none',
+              }}
+            />
+          </AbsoluteFill>
+        </SliceTransitionWrapper>
       );
     }
 
-    // Wider photo/video (3:4, 1:1, 16:9) in fullscreen mode: 0% crop rounded-rect hero over bright cream+neon backdrop
+    // Wider photo/video (3:4, 1:1, 16:9) in fullscreen mode: 0% crop rounded-rect hero
     const maxW = 1000;
     const maxH = Math.min(1220, heroHeight);
     let w = maxW;
@@ -200,82 +283,79 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
     });
 
     return (
-      <AbsoluteFill>
-        <div
-          style={{
-            position: 'absolute',
-            top: heroTop,
-            left: 0,
-            right: 0,
-            height: heroHeight,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
+      <SliceTransitionWrapper isSubCut={isSubCut}>
+        <AbsoluteFill>
           <div
             style={{
-              position: 'relative',
-              width: w,
-              height: h,
-              transform: `scale(${interpolate(enter, [0, 1], [0.94, 1])})`,
-              opacity: fadeIn,
+              position: 'absolute',
+              top: heroTop,
+              left: 0,
+              right: 0,
+              height: heroHeight,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
             }}
           >
             <div
               style={{
-                width: '100%',
-                height: '100%',
-                borderRadius: 46,
-                overflow: 'hidden',
-                boxShadow: '0 22px 54px rgba(14, 9, 7, 0.18)',
+                position: 'relative',
+                width: w,
+                height: h,
+                transform: `scale(${interpolate(enter, [0, 1], [0.94, 1])})`,
+                opacity: fadeIn,
               }}
             >
-              <SmartMedia
-                mediaType={mediaType}
-                mediaSrc={mediaSrc}
-                durationFrames={durationFrames}
-                fitMode="contain"
-                kenBurnsMode={mediaType === 'video' ? 'none' : kenBurnsMode}
-                borderRadius={46}
-              />
+              <div
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  borderRadius: frameRadius,
+                  overflow: 'hidden',
+                  border: isStreet
+                    ? `4px solid ${activeTheme.primary}`
+                    : isUgc
+                    ? `2px solid ${activeTheme.borderColor}`
+                    : `2.5px solid ${activeTheme.primary}`,
+                  boxShadow: isStreet
+                    ? `10px 10px 0 ${activeTheme.secondary}`
+                    : `0 22px 54px ${activeTheme.shadowColor}`,
+                }}
+              >
+                <SmartMedia
+                  mediaType={slice.mediaType}
+                  mediaSrc={slice.mediaSrc}
+                  durationFrames={slice.durationFrames}
+                  fitMode="contain"
+                  kenBurnsMode={slice.mediaType === 'video' ? 'none' : kenBurnsMode}
+                  borderRadius={frameRadius}
+                />
+              </div>
             </div>
-            <RainbowCornerRibbon
-              corner={cornerA}
-              uid={`fsw-${palette.id}-${segmentIndex}`}
-              scale={0.8}
-            />
-            <HolographicBlob
-              position={cornerB}
-              variant={blobVariant}
-              size={220}
-              opacity={0.9}
-            />
           </div>
-        </div>
-      </AbsoluteFill>
+        </AbsoluteFill>
+      </SliceTransitionWrapper>
     );
   }
 
-  // === MODE 2: NEO-Y2K FRAMED HERO CARD (Borderless rounded-rect window, <= 4.5% or 0% crop!) ===
+  // === MODE 2: FRAMED HERO CARD (<= 4.5% or 0% crop!) ===
   const enter = spring({
     frame,
     fps,
     config: { damping: 17, stiffness: 135, mass: 0.95 },
   });
 
-  // Gentle micro-float hold matching remotion_video_analysis.json
-  const floatY = Math.sin(frame * 0.065) * 3.5;
+  const floatY = isStreet ? 0 : Math.sin(frame * 0.065) * 3.0;
   const enterTx =
     enterDirection === 'left'
-      ? interpolate(enter, [0, 1], [-55, 0])
+      ? interpolate(enter, [0, 1], [-45, 0])
       : enterDirection === 'right'
-      ? interpolate(enter, [0, 1], [55, 0])
+      ? interpolate(enter, [0, 1], [45, 0])
       : 0;
-  const enterTy = enterDirection === 'up' ? interpolate(enter, [0, 1], [55, 0]) : 0;
+  const enterTy = enterDirection === 'up' ? interpolate(enter, [0, 1], [45, 0]) : 0;
   const enterScale =
     enterDirection === 'zoom'
-      ? interpolate(enter, [0, 1], [0.91, 1])
+      ? interpolate(enter, [0, 1], [0.92, 1])
       : interpolate(enter, [0, 1], [0.96, 1]);
 
   const opacity = interpolate(frame, [0, 5], [0.85, 1], {
@@ -286,96 +366,139 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
   const maxInnerW = 928;
   const maxInnerH = Math.max(600, heroHeight - 16);
   const { innerW, innerH, fitMode } = computeAdaptiveFrameBox(
-    mediaType,
-    mediaWidth,
-    mediaHeight,
+    slice.mediaType,
+    slice.mediaWidth,
+    slice.mediaHeight,
     maxInnerW,
     maxInnerH
   );
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: heroTop,
-        left: 0,
-        right: 0,
-        height: heroHeight,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        pointerEvents: 'none',
-      }}
-    >
+    <SliceTransitionWrapper isSubCut={isSubCut}>
       <div
         style={{
-          position: 'relative',
-          width: innerW,
-          height: innerH,
-          opacity,
-          transform: `translate(${enterTx}px, ${enterTy + floatY}px) scale(${enterScale})`,
-          transformOrigin: 'center center',
+          position: 'absolute',
+          top: heroTop,
+          left: 0,
+          right: 0,
+          height: heroHeight,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          pointerEvents: 'none',
         }}
       >
-        {/* Clean borderless rounded-rectangle media window (z=4 in cardLayerStack) */}
         <div
           style={{
             position: 'relative',
-            width: '100%',
-            height: '100%',
-            borderRadius: 48,
-            overflow: 'hidden',
-            backgroundColor: NEO_COLORS.cream,
-            boxShadow: '0 22px 54px rgba(14, 9, 7, 0.18)',
-            zIndex: 10,
+            width: innerW,
+            height: innerH,
+            opacity,
+            transform: `translate(${enterTx}px, ${enterTy + floatY}px) scale(${enterScale})`,
+            transformOrigin: 'center center',
           }}
         >
-          <SmartMedia
-            mediaType={mediaType}
-            mediaSrc={mediaSrc}
-            durationFrames={durationFrames}
-            fitMode={fitMode}
-            kenBurnsMode={mediaType === 'video' ? 'none' : kenBurnsMode}
-            borderRadius={48}
-          />
-
-          {/* Minimal neo-editorial media tag — auto-flips away from corner ribbon */}
-          {tagLabel ? (
-            <div
-              style={{
-                position: 'absolute',
-                top: 22,
-                left: cornerA === 'topLeft' ? undefined : 22,
-                right: cornerA === 'topLeft' ? 22 : undefined,
-                padding: '8px 18px',
-                backgroundColor: NEO_COLORS.ink,
-                color: NEO_COLORS.white,
-                fontFamily,
-                fontSize: 20,
-                fontWeight: 800,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                boxShadow: '4px 4px 0 rgba(239, 34, 199, 0.85)',
-              }}
-            >
-              {tagLabel}
-            </div>
-          ) : null}
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              borderRadius: frameRadius,
+              overflow: 'hidden',
+              backgroundColor: activeTheme.surfaceBg,
+              border: isStreet
+                ? `4px solid ${activeTheme.primary}`
+                : isUgc
+                ? `2px solid ${activeTheme.borderColor}`
+                : `2.5px solid ${activeTheme.ink}`,
+              boxShadow: isStreet
+                ? `10px 10px 0 ${activeTheme.secondary}`
+                : `0 22px 54px ${activeTheme.shadowColor}`,
+              zIndex: 10,
+            }}
+          >
+            <SmartMedia
+              mediaType={slice.mediaType}
+              mediaSrc={slice.mediaSrc}
+              durationFrames={slice.durationFrames}
+              fitMode={fitMode}
+              kenBurnsMode={slice.mediaType === 'video' ? 'none' : kenBurnsMode}
+              borderRadius={frameRadius}
+            />
+            {renderBadge(segmentIndex % 2 === 0)}
+          </div>
         </div>
-
-        {/* Playful corner-hugging holographic blob & rainbow brush-stroke ribbon */}
-        <RainbowCornerRibbon
-          corner={cornerA}
-          uid={`fr-${palette.id}-${segmentIndex}`}
-          scale={0.82}
-        />
-        <HolographicBlob
-          position={cornerB}
-          variant={blobVariant}
-          size={215}
-          opacity={0.92}
-        />
       </div>
-    </div>
+    </SliceTransitionWrapper>
   );
 };
+
+export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
+  layoutMode,
+  mediaType,
+  mediaSrc,
+  mediaWidth,
+  mediaHeight,
+  mediaTimeline,
+  durationFrames,
+  palette,
+  themePalette,
+  visualStyle = 'ugc_warm',
+  segmentIndex = 0,
+  enterDirection = 'up',
+  kenBurnsMode = 'zoomIn',
+  tagLabel,
+  fontFamily = '"Plus Jakarta Sans", "Archivo", sans-serif',
+  heroTop = 318,
+  heroHeight = 1150,
+}) => {
+  const activeTheme = themePalette || resolveStyleTheme(visualStyle, palette?.id ?? 0);
+
+  const slices: SegmentMediaSlice[] =
+    mediaTimeline && mediaTimeline.length > 0
+      ? mediaTimeline
+      : [
+          {
+            mediaType,
+            mediaSrc,
+            mediaWidth,
+            mediaHeight,
+            durationFrames: Math.max(1, durationFrames),
+          },
+        ];
+
+  let cursor = 0;
+  return (
+    <AbsoluteFill>
+      {slices.map((slice, sIdx) => {
+        const fromFrame = cursor;
+        const sliceDur = Math.max(1, slice.durationFrames);
+        cursor += sliceDur;
+        return (
+          <Sequence
+            key={`${segmentIndex}-${sIdx}-${slice.mediaSrc}`}
+            from={fromFrame}
+            durationInFrames={sliceDur}
+            layout="none"
+          >
+            <SingleSliceStage
+              slice={slice}
+              isSubCut={sIdx > 0}
+              layoutMode={layoutMode}
+              visualStyle={visualStyle}
+              activeTheme={activeTheme}
+              segmentIndex={segmentIndex}
+              enterDirection={enterDirection}
+              kenBurnsMode={kenBurnsMode}
+              tagLabel={tagLabel}
+              fontFamily={fontFamily}
+              heroTop={heroTop}
+              heroHeight={heroHeight}
+            />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+

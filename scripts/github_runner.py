@@ -14,7 +14,11 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from kaggle.ffmpeg_prep import select_best_review_videos
+from kaggle.ffmpeg_prep import (
+    select_best_review_videos,
+    select_quality_photos,
+    select_quality_product_videos,
+)
 from scripts.kaggle_runner import _ingest_output_dir
 from scripts.merge_gh_outputs import merge_outputs
 from scripts.scan_and_prepare import build_batch_manifest, load_config, scan_downloads
@@ -83,8 +87,10 @@ def cmd_stage(cfg: dict[str, Any], args: argparse.Namespace) -> int:
         media_dst = gh_job_dir / "products" / item_id / "media"
         src_dir = Path(prod["sourceDir"])
         media = prod["media"]
-        best_reviews = select_best_review_videos(media["reviewVideos"], src_dir, max_selected=5)
-        for m in media["photos"][:10] + media["productVideos"] + best_reviews:
+        best_reviews = select_best_review_videos(media["reviewVideos"], src_dir, max_selected=None)
+        good_photos = select_quality_photos(media["photos"], src_dir, max_selected=16)
+        good_prod_vids = select_quality_product_videos(media["productVideos"], src_dir)
+        for m in good_photos + good_prod_vids + best_reviews:
             src_file = src_dir / m["relPath"]
             if src_file.is_file():
                 dst_file = media_dst / m["relPath"]

@@ -23,23 +23,42 @@ from scripts.script_schema import (
 def test_scanner_and_skip_no_media() -> None:
     cfg = load_config()
     with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        dl_dir = tmp_dir / "downloads"
+        # Product A: has photo media -> pending
+        p_ok = dl_dir / "CatTest" / "1000001_Produk_Bagus"
+        (p_ok / "produk").mkdir(parents=True)
+        (p_ok / "produk" / "p1.jpg").write_bytes(b"jpgdata")
+        (p_ok / "product_info.json").write_text(
+            json.dumps({"itemId": "1000001", "shopId": "5001", "title": "Produk Bagus Banget"}),
+            encoding="utf-8",
+        )
+        # Product B: no media -> skipped_no_media
+        p_empty = dl_dir / "CatTest" / "1860906290_No_Media"
+        p_empty.mkdir(parents=True)
+        (p_empty / "product_info.json").write_text(
+            json.dumps({"itemId": "1860906290", "shopId": "5002", "title": "Produk Tanpa Media"}),
+            encoding="utf-8",
+        )
+
         cfg_isolated = dict(cfg)
-        cfg_isolated["outputDir"] = str(Path(tmp) / "empty_out")
-        reg_path = Path(tmp) / "registry.json"
+        cfg_isolated["sourceDownloadsDir"] = str(dl_dir)
+        cfg_isolated["outputDir"] = str(tmp_dir / "empty_out")
+        cfg_isolated["stateDir"] = str(tmp_dir / "state")
+        reg_path = tmp_dir / "registry.json"
         res = scan_downloads(
             cfg_isolated, registry_path=reg_path, probe_videos=False, persist_registry=True
         )
-        assert res["totalFolders"] >= 10, f"Expected >= 10 folders, got {res['totalFolders']}"
-        assert res["countsByStatus"]["pending"] >= 9, f"Expected >= 9 pending, got {res['countsByStatus']}"
+        assert res["totalFolders"] == 2, f"Expected 2 folders, got {res['totalFolders']}"
+        assert res["countsByStatus"]["pending"] == 1, f"Expected 1 pending, got {res['countsByStatus']}"
         assert res["countsByStatus"]["skipped_no_media"] == 1, f"Expected 1 skipped_no_media, got {res['countsByStatus']}"
 
         no_media = [p for p in res["products"] if p["itemId"] == "1860906290"]
         assert len(no_media) == 1 and no_media[0]["status"] == "skipped_no_media"
 
-    # Also verify real output/registry state marks Product 1 (18266314619) as rendered
+    # Also verify real sourceDownloadsDir scans cleanly
     real_res = scan_downloads(cfg, probe_videos=False, persist_registry=False)
-    prod1 = [p for p in real_res["products"] if p["itemId"] == "18266314619"][0]
-    assert prod1["status"] == "rendered" and not prod1["eligible"], f"Expected 18266314619 rendered, got {prod1['status']}"
+    assert real_res["totalFolders"] >= 1, "Expected at least 1 product in sourceDownloadsDir"
     print("PASS: test_scanner_and_skip_no_media")
 
 
@@ -59,11 +78,23 @@ def test_anti_duplicate_registry_and_physical_files() -> None:
     cfg = load_config()
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
+        dl_dir = tmp_dir / "downloads"
+        for iid, title in [("18266314619", "Botol Minum Lion Star Sport"), ("18266314620", "Botol Minum Kedua")]:
+            pdir = dl_dir / "Botol_Minum" / f"{iid}_Folder"
+            (pdir / "produk").mkdir(parents=True)
+            (pdir / "produk" / "p1.jpg").write_bytes(b"jpgdata")
+            (pdir / "product_info.json").write_text(
+                json.dumps({"itemId": iid, "shopId": "30532109", "title": title}),
+                encoding="utf-8",
+            )
+
         reg_path = tmp_dir / "registry.json"
 
         # Case 1: Registry marks 18266314619 as rendered -> scan must skip it
         cfg_case1 = dict(cfg)
+        cfg_case1["sourceDownloadsDir"] = str(dl_dir)
         cfg_case1["outputDir"] = str(tmp_dir / "out_case1")
+        cfg_case1["stateDir"] = str(tmp_dir / "state")
         save_registry(
             reg_path,
             {
@@ -87,7 +118,7 @@ def test_anti_duplicate_registry_and_physical_files() -> None:
 
         # Case 2: Fresh registry, but 3 physical MP4 files exist in output -> auto-syncs to rendered and skips!
         reg_path2 = tmp_dir / "registry2.json"
-        cfg_copy = dict(cfg)
+        cfg_copy = dict(cfg_case1)
         cfg_copy["outputDir"] = str(tmp_dir / "out")
         prod_out = Path(cfg_copy["outputDir"]) / target["category"] / target["folderName"]
         prod_out.mkdir(parents=True, exist_ok=True)
@@ -196,6 +227,24 @@ def test_voice_pack_and_gh_merge() -> None:
                 check=True,
             )
             (merged_in / "18266314619" / f"{bn}.txt").write_text("desc", encoding="utf-8")
+            (merged_in / "18266314619" / f"{bn}.json").write_text(
+                json.dumps(
+                    {
+                        "item_id": "18266314619",
+                        "shop_id": "297682305",
+                        "product_title": script_data["title"],
+                        "product_url": "https://shopee.co.id/product/297682305/18266314619",
+                        "affiliate_url": "",
+                        "caption": "Botol minum praktis buat harian. Cek keranjang kiri bawah!",
+                        "hashtags": "#ShopeeVideo #RacunShopee",
+                        "style_id": sid,
+                        "category": "Botol_Minum",
+                        "video_file": f"{bn}.mp4",
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
             (merged_in / f"batch_report_{sid}.json").write_text(
                 json.dumps({
                     "mode": "production_render",
@@ -210,6 +259,7 @@ def test_voice_pack_and_gh_merge() -> None:
                             "basename": bn,
                             "mp4File": f"18266314619/{bn}.mp4",
                             "txtFile": f"18266314619/{bn}.txt",
+                            "jsonFile": f"18266314619/{bn}.json",
                             "durationSec": 11.0,
                             "ttsBackend": "f5_tts_indo_v2",
                         }],
@@ -227,6 +277,9 @@ def test_voice_pack_and_gh_merge() -> None:
         assert merged["totalVideosPlanned"] == 3
         assert len(merged["products"][0]["outputs"]) == 3
         assert (merged_out / "descriptions_summary.csv").is_file()
+        for out_entry in merged["products"][0]["outputs"]:
+            assert out_entry.get("jsonFile", "").endswith(".json")
+            assert (merged_out / out_entry["jsonFile"]).is_file(), f"Missing merged sidecar: {out_entry['jsonFile']}"
 
     print("PASS: test_voice_pack_and_gh_merge")
 
@@ -259,12 +312,537 @@ def test_tts_normalizer_and_layout_assignment() -> None:
     print("PASS: test_tts_normalizer_and_layout_assignment")
 
 
+def test_shopee_sidecar_and_cumulative_manifests() -> None:
+    import csv
+    import shutil
+    import subprocess
+    from scripts.kaggle_runner import _ingest_output_dir
+    from scripts.shopee_manifest import (
+        MANIFEST_COLUMNS,
+        MANIFEST_FILENAME,
+        SIDECAR_KEYS,
+        build_canonical_product_url,
+        build_clean_shopee_caption,
+        build_video_sidecar,
+        extract_shop_and_item_id,
+        write_video_sidecar,
+    )
+
+    # 1. Shop & item ID extraction + canonical URL
+    assert extract_shop_and_item_id(
+        "https://shopee.co.id/Produk-Test-i.121802576.2873448387?extraParams=abc",
+        explicit_shop_id="",
+        explicit_item_id="2873448387",
+    ) == ("121802576", "2873448387")
+    assert extract_shop_and_item_id(
+        "https://shopee.co.id/product/998877/112233?sp_atk=xyz",
+    ) == ("998877", "112233")
+    assert (
+        build_canonical_product_url("121802576", "2873448387", "https://shopee.co.id/foo")
+        == "https://shopee.co.id/product/121802576/2873448387"
+    )
+    assert (
+        build_canonical_product_url("", "", "https://shopee.co.id/Custom-Slug?extraParams=123#frag")
+        == "https://shopee.co.id/Custom-Slug"
+    )
+
+    # 2. Clean caption: no raw URLs, no hashtags, CTA preserved, <= 220 chars
+    cap = build_clean_shopee_caption(
+        caption=(
+            "Spill jujur BIOAQUA Lip Serum dengan nama produk super panjang banget "
+            "yang kalau ditulis semua di deskripsi bakal kepanjangan https://shopee.co.id/foo-i.1.2?x=1 #bioaqua #lipserum "
+            "melembapkan bibir kering seharian penuh tanpa lengket dan bikin warna pink natural merona"
+        ),
+        cta_line="Cek keranjang kiri bawah sekarang! #racunshopee",
+    )
+    assert "http" not in cap.lower() and "shopee.co.id" not in cap.lower()
+    assert "#" not in cap
+    assert "Cek keranjang kiri bawah sekarang!" in cap
+    assert len(cap) <= 220, f"Caption exceeded 220 chars: {len(cap)}"
+
+    # 3. Build sidecar JSON using real 12302321666_scripts_enhanced.json + mock product_info.json
+    real_script = json.loads(
+        (PROJECT_ROOT / "state" / "scripts" / "12302321666_scripts_enhanced.json").read_text(encoding="utf-8")
+    )
+    mock_product_info = {
+        "itemId": "12302321666",
+        "shopId": "297682305",
+        "title": "BIOAQUA Moist & Protective Lip Serum Original Asli",
+        "productUrl": "https://shopee.co.id/BIOAQUA-i.297682305.12302321666?extraParams=xyz",
+        "affiliateUrl": "https://s.shopee.co.id/affil123",
+    }
+    sidecar = build_video_sidecar(
+        {
+            "itemId": "12302321666",
+            "category": "lip_serum_pelembab_bibir_gelap_berubah_p",
+            "title": "Clickbait Fallback Should Not Override",
+        },
+        real_script["styles"][0],
+        product_info=mock_product_info,
+    )
+    assert tuple(sidecar.keys()) == SIDECAR_KEYS
+    assert sidecar["item_id"] == "12302321666"
+    assert sidecar["shop_id"] == "297682305"
+    assert sidecar["product_title"] == "BIOAQUA Moist & Protective Lip Serum Original Asli"
+    assert sidecar["product_url"] == "https://shopee.co.id/product/297682305/12302321666"
+    assert sidecar["affiliate_url"] == "https://s.shopee.co.id/affil123"
+    assert sidecar["style_id"] == "gaya1_pov"
+    assert sidecar["category"] == "lip_serum_pelembab_bibir_gelap_berubah_p"
+    assert sidecar["video_file"].endswith(".mp4")
+    assert len(sidecar["caption"]) <= 220 and "#" not in sidecar["caption"] and "http" not in sidecar["caption"]
+    assert sidecar["hashtags"].startswith("#")
+
+    # 4. End-to-end _ingest_output_dir cumulative manifest & deduplication test
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        dl_dir = tmp_dir / "downloads"
+        out_dir = tmp_dir / "output"
+        state_dir = tmp_dir / "state"
+        (state_dir / "scripts").mkdir(parents=True, exist_ok=True)
+
+        # Create reusable valid 1080x1920 MP4 >= 150KB
+        base_mp4 = tmp_dir / "base_1080x1920.mp4"
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-f", "lavfi", "-i", "testsrc=size=1080x1920:rate=30:duration=6.0",
+                "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                "-t", "6.0", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-b:v", "500k", "-c:a", "aac",
+                str(base_mp4),
+            ],
+            capture_output=True,
+            check=True,
+        )
+        assert base_mp4.stat().st_size >= 150 * 1024
+
+        def make_bundle(bundle_root: Path, item_id: str, shop_id: str, category: str, folder: str, prod_title: str, affil: str) -> None:
+            (dl_dir / category / folder).mkdir(parents=True, exist_ok=True)
+            (dl_dir / category / folder / "product_info.json").write_text(
+                json.dumps(
+                    {
+                        "itemId": item_id,
+                        "shopId": shop_id,
+                        "title": prod_title,
+                        "productUrl": f"https://shopee.co.id/Produk-i.{shop_id}.{item_id}?extraParams=test",
+                        "affiliateUrl": affil,
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            script_styles = []
+            outputs = []
+            (bundle_root / item_id).mkdir(parents=True, exist_ok=True)
+            for spec in STYLE_SPECS:
+                sid = spec["styleId"]
+                bn = build_output_basename(item_id, prod_title, spec["fileSuffix"])
+                shutil.copy2(base_mp4, bundle_root / item_id / f"{bn}.mp4")
+                st_obj = {
+                    "styleId": sid,
+                    "compositionId": spec["compositionId"],
+                    "styleLabel": spec["styleLabel"],
+                    "fileSuffix": spec["fileSuffix"],
+                    "outputBasename": bn,
+                    "hookBadge": f"Hook {sid}",
+                    "priceLabel": "Rp25.000",
+                    "socialProofLabel": "1.000+ Terjual",
+                    "ctaButtonLabel": "Cek Keranjang",
+                    "ttsSpeed": 1.05,
+                    "narrationSegments": [
+                        {
+                            "id": f"{sid}_s1",
+                            "role": "hook",
+                            "spokenText": "Produk ini enak banget dipakai setiap hari.",
+                            "onScreenTitle": "Hook",
+                            "bulletPoints": ["A", "B"],
+                            "preferredMedia": "photo",
+                        }
+                    ] * 3,
+                    "description": {
+                        "title": f"Judul Clickbait {sid}",
+                        "caption": f"Review {prod_title} yang super nyaman dipakai.",
+                        "ctaLine": "Langsung cek keranjang kiri bawah!",
+                        "hashtags": "#ShopeeVideo #RacunShopee",
+                        "fullText": f"Judul Clickbait {sid}\nhttps://shopee.co.id/Produk-i.{shop_id}.{item_id}\n#ShopeeVideo",
+                    },
+                }
+                script_styles.append(st_obj)
+                (bundle_root / item_id / f"{bn}.txt").write_text(
+                    format_description_txt(
+                        {"itemId": item_id, "title": prod_title, "productUrl": f"https://shopee.co.id/Produk-i.{shop_id}.{item_id}", "affiliateUrl": affil},
+                        st_obj,
+                    ),
+                    encoding="utf-8",
+                )
+                sc = build_video_sidecar(
+                    {"itemId": item_id, "shopId": shop_id, "category": category, "title": prod_title, "productUrl": f"https://shopee.co.id/Produk-i.{shop_id}.{item_id}?extraParams=test", "affiliateUrl": affil},
+                    st_obj,
+                    video_file=f"{bn}.mp4",
+                    product_info={},
+                )
+                write_video_sidecar(bundle_root / item_id / f"{bn}.json", sc)
+                outputs.append(
+                    {
+                        "styleId": sid,
+                        "basename": bn,
+                        "mp4File": f"{item_id}/{bn}.mp4",
+                        "txtFile": f"{item_id}/{bn}.txt",
+                        "jsonFile": f"{item_id}/{bn}.json",
+                        "durationSec": 6.0,
+                        "ttsBackend": "f5_tts_indo_v2",
+                    }
+                )
+            (state_dir / "scripts" / f"{item_id}_scripts_enhanced.json").write_text(
+                json.dumps(
+                    {
+                        "itemId": item_id,
+                        "category": category,
+                        "folderName": folder,
+                        "title": prod_title,
+                        "productUrl": f"https://shopee.co.id/Produk-i.{shop_id}.{item_id}",
+                        "affiliateUrl": affil,
+                        "generatedBy": "antigravity_bespoke_v3",
+                        "styles": script_styles,
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            (bundle_root / "batch_report.json").write_text(
+                json.dumps(
+                    {
+                        "mode": "github_actions_parallel",
+                        "products": [
+                            {
+                                "itemId": item_id,
+                                "category": category,
+                                "folderName": folder,
+                                "scriptSource": "antigravity_bespoke_v3",
+                                "outputs": outputs,
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+        cfg_test = {
+            "sourceDownloadsDir": str(dl_dir),
+            "outputDir": str(out_dir),
+            "stateDir": str(state_dir),
+        }
+
+        # Batch 1 -> CatA (3 videos)
+        bundle1 = tmp_dir / "bundle1"
+        make_bundle(bundle1, "111000111", "555111", "CatA", "111000111_Botol_A", "Botol Minum Asli CatA", "https://s.shopee.co.id/a1")
+        assert _ingest_output_dir(cfg_test, bundle1) == 0
+
+        dest1 = out_dir / "CatA" / "111000111_Botol_A"
+        assert (dest1 / "UPLOAD_MANUAL.txt").is_file()
+        assert len(list(dest1.glob("*.json"))) == 3
+        master_csv = out_dir / MANIFEST_FILENAME
+        assert master_csv.is_file()
+        assert master_csv.read_bytes().startswith(b"\xef\xbb\xbf"), "Master CSV must be utf-8-sig with BOM"
+
+        with master_csv.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            assert list(reader.fieldnames or []) == MANIFEST_COLUMNS
+            rows1 = list(reader)
+        assert len(rows1) == 3
+        assert all(Path(r["video_path"]).is_absolute() for r in rows1)
+        assert all(r["upload_mode"] == "draft" and r["tag_strategy"] == "impor_tautan" and r["scheduled_at"] == "" for r in rows1)
+        assert all(r["product_title"] == "Botol Minum Asli CatA" for r in rows1)
+
+        # Preserve custom upload_mode and add legacy MP4+TXT without .json in CatA
+        rows1[0]["upload_mode"] = "schedule"
+        with master_csv.open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=MANIFEST_COLUMNS)
+            w.writeheader()
+            w.writerows(rows1)
+
+        legacy_dir = out_dir / "CatA" / "999000999_Legacy_Prod"
+        legacy_dir.mkdir(parents=True, exist_ok=True)
+        legacy_bn = "999000999_Legacy_Prod__Gaya1_POV_Storytelling"
+        shutil.copy2(base_mp4, legacy_dir / f"{legacy_bn}.mp4")
+        (legacy_dir / f"{legacy_bn}.txt").write_text(
+            "============================================================\n"
+            f"FILE VIDEO   : {legacy_bn}.mp4\n"
+            "PRODUK       : Produk Legacy Asli\n"
+            "ITEM ID      : 999000999\n"
+            "LINK PRODUK  : https://shopee.co.id/Produk-Legacy-i.777888.999000999?extraParams=old\n"
+            "LINK AFFIL   : -\n"
+            "============================================================\n\n"
+            "[CAPTION TERPISAH]\nCaption legacy mantap\n\n"
+            "[CTA]\nCek keranjang sekarang\n\n"
+            "[HASHTAGS]\n#ShopeeVideo #LegacyTag\n",
+            encoding="utf-8",
+        )
+
+        # Batch 2 -> CatB (3 videos)
+        bundle2 = tmp_dir / "bundle2"
+        make_bundle(bundle2, "222000222", "666222", "CatB", "222000222_Serum_B", "Lip Serum Asli CatB", "")
+        assert _ingest_output_dir(cfg_test, bundle2) == 0
+
+        with master_csv.open("r", encoding="utf-8-sig", newline="") as f:
+            rows_all = list(csv.DictReader(f))
+        assert len(rows_all) == 7, f"Expected 7 cumulative rows, got {len(rows_all)}"
+        assert len({r["video_path"] for r in rows_all}) == 7
+        assert rows_all[0]["upload_mode"] == "schedule", "Existing upload_mode must be preserved on cumulative update"
+        legacy_row = [r for r in rows_all if r["item_id"] == "999000999"][0]
+        assert legacy_row["shop_id"] == "777888"
+        assert legacy_row["product_url"] == "https://shopee.co.id/product/777888/999000999"
+        assert legacy_row["affiliate_url"] == ""
+        assert legacy_row["product_title"] == "Produk Legacy Asli"
+
+        # Per-category CSV manifests
+        with (out_dir / "CatA" / MANIFEST_FILENAME).open("r", encoding="utf-8-sig", newline="") as f:
+            cat_a_rows = list(csv.DictReader(f))
+        with (out_dir / "CatB" / MANIFEST_FILENAME).open("r", encoding="utf-8-sig", newline="") as f:
+            cat_b_rows = list(csv.DictReader(f))
+        assert len(cat_a_rows) == 4
+        assert len(cat_b_rows) == 3
+
+        # Re-ingesting Batch 2 must deduplicate by video_path (still 7 rows)
+        assert _ingest_output_dir(cfg_test, bundle2) == 0
+        with master_csv.open("r", encoding="utf-8-sig", newline="") as f:
+            rows_dedup = list(csv.DictReader(f))
+        assert len(rows_dedup) == 7
+
+    print("PASS: test_shopee_sidecar_and_cumulative_manifests")
+
+
+def test_media_resolution_filter_and_soft_fallback() -> None:
+    import subprocess
+    from PIL import Image
+    from kaggle.ffmpeg_prep import select_quality_photos, select_quality_review_videos
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "review_videos").mkdir(parents=True)
+        (root / "produk").mkdir(parents=True)
+
+        def make_vid(rel: str, w: int, h: int, dur: float = 6.0) -> dict:
+            p = root / rel
+            subprocess.run(
+                [
+                    "ffmpeg", "-y",
+                    "-f", "lavfi", "-i", f"testsrc=size={w}x{h}:rate=24:duration={dur}",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-b:v", "450k",
+                    str(p),
+                ],
+                capture_output=True,
+                check=True,
+            )
+            return {
+                "relPath": rel,
+                "filename": p.name,
+                "width": w,
+                "height": h,
+                "durationSec": dur,
+                "sizeBytes": p.stat().st_size,
+            }
+
+        good_portraits = [make_vid(f"review_videos/good_{i}.mp4", 640, 1138) for i in range(7)]
+        blurry_clips = [make_vid(f"review_videos/blur_{i}.mp4", 360, 640) for i in range(2)]
+        landscape_clips = [make_vid(f"review_videos/land_{i}.mp4", 1280, 720) for i in range(2)]
+
+        selected = select_quality_review_videos(
+            good_portraits + blurry_clips + landscape_clips,
+            root,
+            max_selected=None,
+        )
+        selected_names = {x["filename"] for x in selected}
+        assert len(selected) == 7, f"Expected all 7 good portrait clips (no cap of 5), got {len(selected)}"
+        assert all(f"good_{i}.mp4" in selected_names for i in range(7))
+        assert not any(x["filename"].startswith("blur_") for x in selected)
+        assert not any(x["filename"].startswith("land_") for x in selected)
+
+        # Soft fallback when ONLY blurry < 540px videos exist
+        fallback_only = select_quality_review_videos(blurry_clips, root, max_selected=None)
+        assert len(fallback_only) == 2, f"Expected soft fallback to return 2 clips, got {len(fallback_only)}"
+
+        # Photos: >= 600px pass, < 600px dropped
+        photos = []
+        for i in range(4):
+            p = root / "produk" / f"hd_{i}.jpg"
+            Image.new("RGB", (800, 800), (220, 140, 120)).save(p)
+            photos.append({"relPath": f"produk/hd_{i}.jpg", "filename": p.name})
+        for i in range(2):
+            p = root / "produk" / f"sm_{i}.jpg"
+            Image.new("RGB", (400, 400), (220, 140, 120)).save(p)
+            photos.append({"relPath": f"produk/sm_{i}.jpg", "filename": p.name})
+
+        good_photos = select_quality_photos(photos, root)
+        assert len(good_photos) == 4
+        assert all(p["filename"].startswith("hd_") for p in good_photos)
+
+    print("PASS: test_media_resolution_filter_and_soft_fallback")
+
+
+def test_multi_window_slicing_and_disjoint_style_partition() -> None:
+    from kaggle.ffmpeg_prep import _compute_clip_windows
+    from kaggle.pipeline_runner import _build_style_media_pools
+
+    w_long = _compute_clip_windows(32.0)
+    assert len(w_long) == 3 and w_long[0] < w_long[1] < w_long[2]
+    w_med = _compute_clip_windows(20.0)
+    assert len(w_med) == 2 and w_med[0] < w_med[1]
+
+    prepared = {
+        "reviewVideos": [
+            {"relPath": f"rv_{i:02d}.mp4", "mediaType": "video", "width": 640, "height": 1138}
+            for i in range(1, 10)
+        ],
+        "productVideos": [
+            {"relPath": f"pv_{i:02d}.mp4", "mediaType": "video", "width": 720, "height": 1280}
+            for i in range(1, 4)
+        ],
+        "photos": [
+            {"relPath": f"ph_{i:02d}.jpg", "mediaType": "image", "width": 1000, "height": 1000}
+            for i in range(1, 7)
+        ],
+    }
+
+    p0 = {c["relPath"] for c in _build_style_media_pools(prepared, 0)["review_primary"]}
+    p1 = {c["relPath"] for c in _build_style_media_pools(prepared, 1)["review_primary"]}
+    p2 = {c["relPath"] for c in _build_style_media_pools(prepared, 2)["review_primary"]}
+    assert len(p0) == 3 and len(p1) == 3 and len(p2) == 3
+    assert p0.isdisjoint(p1) and p1.isdisjoint(p2) and p0.isdisjoint(p2)
+    print("PASS: test_multi_window_slicing_and_disjoint_style_partition")
+
+
+def test_photo_max_3s_subcut_timeline() -> None:
+    from kaggle.pipeline_runner import _build_segment_media_timeline, _build_style_media_pools
+
+    prepared_mixed = {
+        "reviewVideos": [
+            {"relPath": f"rv_{i:02d}.mp4", "mediaType": "video", "width": 640, "height": 1138}
+            for i in range(1, 7)
+        ],
+        "productVideos": [],
+        "photos": [
+            {"relPath": f"ph_{i:02d}.jpg", "mediaType": "image", "width": 1000, "height": 1000}
+            for i in range(1, 7)
+        ],
+    }
+    pools_mixed = _build_style_media_pools(prepared_mixed, 0)
+    used: set[str] = set()
+    tl = _build_segment_media_timeline(
+        pools_mixed, preferred="photo", seg_dur_frames=195, fps=30, item_id="test", used_rel_paths=used
+    )
+    assert len(tl) == 2
+    assert tl[0]["mediaType"] == "image" and tl[0]["durationFrames"] <= 90
+    assert tl[1]["mediaType"] == "video"
+    assert sum(s["durationFrames"] for s in tl) == 195
+
+    # Photo-only product: split into <= 90 frame chunks using distinct photos
+    prepared_photos_only = {
+        "reviewVideos": [],
+        "productVideos": [],
+        "photos": [
+            {"relPath": f"ph_{i:02d}.jpg", "mediaType": "image", "width": 1000, "height": 1000}
+            for i in range(1, 7)
+        ],
+    }
+    pools_ph = _build_style_media_pools(prepared_photos_only, 0)
+    tl_ph = _build_segment_media_timeline(
+        pools_ph, preferred="photo", seg_dur_frames=225, fps=30, item_id="test", used_rel_paths=set()
+    )
+    assert len(tl_ph) == 3
+    assert all(s["mediaType"] == "image" and s["durationFrames"] <= 90 for s in tl_ph)
+    assert sum(s["durationFrames"] for s in tl_ph) == 225
+    assert tl_ph[0]["mediaSrc"] != tl_ph[1]["mediaSrc"]
+    print("PASS: test_photo_max_3s_subcut_timeline")
+
+
+def test_voice_pack_wave_export_and_skip_existing() -> None:
+    import shutil
+    import subprocess
+    import zipfile
+    from types import SimpleNamespace
+    from scripts.voice_pack_manager import cmd_export
+
+    cfg = load_config()
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        dl_dir = tmp_dir / "downloads"
+        state_dir = tmp_dir / "state"
+        staging_dir = tmp_dir / "staging"
+        out_dir = tmp_dir / "output"
+        (state_dir / "scripts").mkdir(parents=True, exist_ok=True)
+
+        # Pick 2 real scripts from repo state/scripts to build a controlled 2-product environment
+        real_scripts = sorted((PROJECT_ROOT / "state" / "scripts").glob("*_scripts_enhanced.json"))[:2]
+        assert len(real_scripts) == 2
+        ids = []
+        for idx, sp in enumerate(real_scripts):
+            sdata = json.loads(sp.read_text(encoding="utf-8"))
+            iid = str(sdata["itemId"])
+            ids.append(iid)
+            pdir = dl_dir / "Cat" / f"{iid}_Prod_{idx}"
+            (pdir / "produk").mkdir(parents=True, exist_ok=True)
+            (pdir / "produk" / "p1.jpg").write_bytes(b"jpg")
+            (pdir / "product_info.json").write_text(
+                json.dumps({"itemId": iid, "title": sdata["title"], "shopId": "12345", "productUrl": sdata.get("productUrl", "")}),
+                encoding="utf-8",
+            )
+            shutil.copy2(sp, state_dir / "scripts" / sp.name)
+
+        # Give product 0 a valid existing voice pack -> export should auto-skip it
+        vdir0 = state_dir / "voices" / ids[0]
+        vdir0.mkdir(parents=True, exist_ok=True)
+        timings0 = {"version": 2, "itemId": ids[0], "fps": 30, "styles": {}}
+        s0 = json.loads(real_scripts[0].read_text(encoding="utf-8"))
+        for st in s0["styles"]:
+            sid = st["styleId"]
+            mp3 = vdir0 / f"vo_{sid}.mp3"
+            subprocess.run(
+                ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "11.0", "-c:a", "libmp3lame", str(mp3)],
+                capture_output=True,
+                check=True,
+            )
+            timings0["styles"][sid] = {
+                "voFilename": mp3.name,
+                "durationSec": 11.0,
+                "durationInFrames": 330,
+                "segments": [{"id": f"{sid}_1", "role": "hook", "startFrame": 0, "durationFrames": 330, "onScreenTitle": "A", "bulletPoints": [], "preferredMedia": "photo"}],
+                "words": [{"text": "tes", "startFrame": 0, "endFrame": 10}],
+            }
+        (vdir0 / "voice_timings.json").write_text(json.dumps(timings0), encoding="utf-8")
+
+        cfg_wave = dict(cfg)
+        cfg_wave["sourceDownloadsDir"] = str(dl_dir)
+        cfg_wave["stateDir"] = str(state_dir)
+        cfg_wave["stagingDir"] = str(staging_dir)
+        cfg_wave["outputDir"] = str(out_dir)
+
+        rc = cmd_export(
+            cfg_wave,
+            SimpleNamespace(all_pending=True, limit=1, force_voices=False, product=None, voice=None),
+        )
+        assert rc == 0
+        wave_zip = staging_dir / "colab_upload" / "voice_job_batch_1products.zip"
+        assert wave_zip.is_file()
+        with zipfile.ZipFile(wave_zip, "r") as zf:
+            names = set(zf.namelist())
+            assert f"scripts/{ids[1]}_scripts_enhanced.json" in names
+            assert f"scripts/{ids[0]}_scripts_enhanced.json" not in names
+
+    print("PASS: test_voice_pack_wave_export_and_skip_existing")
+
+
 def main() -> int:
     test_scanner_and_skip_no_media()
     test_product_1_enhanced_scripts_and_descriptions()
     test_anti_duplicate_registry_and_physical_files()
     test_voice_pack_and_gh_merge()
     test_tts_normalizer_and_layout_assignment()
+    test_shopee_sidecar_and_cumulative_manifests()
+    test_media_resolution_filter_and_soft_fallback()
+    test_multi_window_slicing_and_disjoint_style_partition()
+    test_photo_max_3s_subcut_timeline()
+    test_voice_pack_wave_export_and_skip_existing()
     print("\nALL AUTOMATED TESTS PASSED!")
     return 0
 

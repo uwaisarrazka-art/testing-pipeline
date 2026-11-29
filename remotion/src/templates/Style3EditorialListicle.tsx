@@ -7,8 +7,8 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
-import { loadFont } from '@remotion/google-fonts/Archivo';
-import { ArrowDownLeft } from 'lucide-react';
+import { loadFont } from '@remotion/google-fonts/SpaceGrotesk';
+import { ArrowDownLeft, CheckCircle2 } from 'lucide-react';
 import { LayoutMode, VideoJobProps, VideoSegmentProp } from '../types';
 import {
   AnimatedBackdrop,
@@ -19,28 +19,16 @@ import { HeroMediaStage } from '../components/HeroMediaStage';
 import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
-import {
-  NEO_COLORS,
-  NeoIconGlyph,
-  NeoIconName,
-  StackedLabelChip,
-} from '../components/NeoY2kAccents';
+import { StackedLabelChip } from '../components/NeoY2kAccents';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
+import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
 
-const { fontFamily: archivoFont } = loadFont('normal', {
-  weights: ['700', '800', '900'],
+const { fontFamily: spaceFont } = loadFont('normal', {
+  weights: ['500', '700'],
   subsets: ['latin'],
 });
-const FONT_FAMILY = `${archivoFont}, "Arial Black", "Segoe UI", sans-serif`;
-
-const EDITORIAL_GLYPHS: NeoIconName[] = [
-  'doubleChevron',
-  'arrow',
-  'infinity',
-  'hourglass',
-  'flower',
-];
+const FONT_FAMILY = `${spaceFont}, "Segoe UI", sans-serif`;
 
 function extractStepNumber(title: string, idx: number, total: number): string {
   const match = title.match(/\b(0?[1-3])\s*\/\s*0?3\b/);
@@ -56,6 +44,7 @@ const EditorialSegment: React.FC<{
   totalSegments: number;
   layoutMode: LayoutMode;
   palette: BackdropPalette;
+  themePalette: StyleThemePalette;
   hookBadge: string;
   priceLabel: string;
   socialProofLabel: string;
@@ -66,6 +55,7 @@ const EditorialSegment: React.FC<{
   totalSegments,
   layoutMode,
   palette,
+  themePalette,
   hookBadge,
   priceLabel,
   socialProofLabel,
@@ -77,9 +67,9 @@ const EditorialSegment: React.FC<{
   const cardSpring = spring({
     frame,
     fps,
-    config: { damping: 16, stiffness: 155 },
+    config: { damping: 17, stiffness: 150 },
   });
-  const slideDown = interpolate(cardSpring, [0, 1], [-22, 0]);
+  const slideDown = interpolate(cardSpring, [0, 1], [-20, 0]);
   const headerOp = interpolate(frame, [0, 5], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -97,34 +87,34 @@ const EditorialSegment: React.FC<{
 
   const directions = ['zoom', 'right', 'left', 'up'] as const;
   const cleanTitle = seg.role === 'hook' ? hookBadge : seg.onScreenTitle;
-  const glyph = EDITORIAL_GLYPHS[(idx + palette.id) % EDITORIAL_GLYPHS.length];
-  const isFullscreen = layoutMode === 'fullscreen';
 
   return (
     <AbsoluteFill>
-      {/* Hero Media Stage — LARGE portrait frame (<=4.5% crop) OR Fullscreen (0% crop) */}
       <HeroMediaStage
         layoutMode={layoutMode}
         mediaType={seg.mediaType}
         mediaSrc={seg.mediaSrc}
         mediaWidth={seg.mediaWidth}
         mediaHeight={seg.mediaHeight}
+        mediaTimeline={seg.mediaTimeline}
         durationFrames={seg.durationFrames}
         palette={palette}
+        themePalette={themePalette}
+        visualStyle="editorial_mag"
         segmentIndex={idx}
         enterDirection={directions[idx % directions.length]}
         kenBurnsMode={idx % 2 === 0 ? 'zoomIn' : 'panLeft'}
         tagLabel={layoutMode === 'framed' ? mediaTag : undefined}
         fontFamily={FONT_FAMILY}
-        heroTop={322}
-        heroHeight={1180}
+        heroTop={326}
+        heroHeight={1175}
       />
 
-      {/* Top Neo-Y2K Magazine Listicle Header */}
+      {/* Modern Editorial Magazine Masthead Header */}
       <div
         style={{
           position: 'absolute',
-          top: 90,
+          top: 88,
           left: 42,
           right: 42,
           opacity: headerOp,
@@ -136,7 +126,7 @@ const EditorialSegment: React.FC<{
           pointerEvents: 'none',
         }}
       >
-        {/* 3-Step High-Contrast Editorial Progress Bar */}
+        {/* Architectural 3-Step Emerald/Navy Progress Rail */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ display: 'flex', gap: 8, flex: 1 }}>
             {[1, 2, 3].map((step) => {
@@ -147,11 +137,12 @@ const EditorialSegment: React.FC<{
                   key={step}
                   style={{
                     flex: 1,
-                    height: 12,
-                    border: `2.5px solid ${NEO_COLORS.ink}`,
+                    height: 10,
+                    borderRadius: 4,
+                    border: `2px solid ${themePalette.ink}`,
                     backgroundColor: filled
-                      ? NEO_COLORS.magenta
-                      : NEO_COLORS.cream,
+                      ? themePalette.secondary
+                      : themePalette.surfaceBg,
                   }}
                 />
               );
@@ -159,13 +150,14 @@ const EditorialSegment: React.FC<{
           </div>
           <div
             style={{
-              backgroundColor: NEO_COLORS.ink,
-              color: NEO_COLORS.lime,
+              backgroundColor: themePalette.ink,
+              color: themePalette.primaryText,
               fontFamily: FONT_FAMILY,
-              fontSize: 22,
-              fontWeight: 900,
-              padding: '5px 16px',
-              letterSpacing: '0.1em',
+              fontSize: 20,
+              fontWeight: 700,
+              padding: '5px 15px',
+              borderRadius: 6,
+              letterSpacing: '0.12em',
               whiteSpace: 'nowrap',
             }}
           >
@@ -173,18 +165,14 @@ const EditorialSegment: React.FC<{
           </div>
         </div>
 
-        {/* Crisp Cream Editorial Title Strip (like 'MAGIC --- LET'S MAKE ->') */}
+        {/* Crisp Architectural White Magazine Card */}
         <div
           style={{
-            backgroundColor: isFullscreen ? NEO_COLORS.cream : 'rgba(246, 243, 217, 0.72)',
-            border: isFullscreen
-              ? `3.5px solid ${NEO_COLORS.ink}`
-              : `2.5px solid ${NEO_COLORS.ink}`,
-            borderRadius: 16,
-            padding: '14px 22px',
-            boxShadow: isFullscreen
-              ? `7px 7px 0 ${NEO_COLORS.cyan}`
-              : `5px 5px 0 rgba(14, 9, 7, 0.22)`,
+            backgroundColor: themePalette.surfaceBg,
+            border: `2.5px solid ${themePalette.ink}`,
+            borderRadius: 14,
+            padding: '15px 22px',
+            boxShadow: `7px 7px 0 ${themePalette.secondary}`,
           }}
         >
           <div
@@ -193,16 +181,18 @@ const EditorialSegment: React.FC<{
               justifyContent: 'space-between',
               alignItems: 'center',
               gap: 12,
-              marginBottom: 6,
+              paddingBottom: 8,
+              marginBottom: 8,
+              borderBottom: `1.5px solid ${themePalette.surfaceAlt}`,
             }}
           >
             <div
               style={{
                 fontFamily: FONT_FAMILY,
-                fontSize: 20,
-                fontWeight: 800,
-                color: NEO_COLORS.ink,
-                letterSpacing: '0.16em',
+                fontSize: 19,
+                fontWeight: 700,
+                color: themePalette.inkMuted,
+                letterSpacing: '0.14em',
                 textTransform: 'uppercase',
               }}
             >
@@ -210,13 +200,13 @@ const EditorialSegment: React.FC<{
             </div>
             <div
               style={{
-                backgroundColor: NEO_COLORS.limeLight,
-                color: NEO_COLORS.ink,
-                border: `2px solid ${NEO_COLORS.ink}`,
+                backgroundColor: themePalette.secondary,
+                color: themePalette.secondaryText,
                 fontFamily: FONT_FAMILY,
-                fontSize: 22,
-                fontWeight: 900,
-                padding: '3px 14px',
+                fontSize: 21,
+                fontWeight: 700,
+                padding: '4px 14px',
+                borderRadius: 6,
                 whiteSpace: 'nowrap',
               }}
             >
@@ -224,27 +214,15 @@ const EditorialSegment: React.FC<{
             </div>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 14,
-            }}
-          >
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <ScrambleHeadline
-                text={cleanTitle}
-                fontFamily={FONT_FAMILY}
-                fontSize={seg.role === 'hook' ? 46 : 42}
-                color={NEO_COLORS.ink}
-                uppercase
-                lineHeight={0.98}
-                letterSpacing="-0.015em"
-              />
-            </div>
-            <NeoIconGlyph name={glyph} size={58} color={NEO_COLORS.ink} />
-          </div>
+          <ScrambleHeadline
+            text={cleanTitle}
+            fontFamily={FONT_FAMILY}
+            fontSize={seg.role === 'hook' ? 45 : 41}
+            color={themePalette.ink}
+            uppercase={false}
+            lineHeight={1.06}
+            letterSpacing="-0.025em"
+          />
 
           {seg.bulletPoints.length > 0 && seg.role !== 'hook' && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 10 }}>
@@ -255,22 +233,22 @@ const EditorialSegment: React.FC<{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 6,
-                    backgroundColor:
-                      bIdx === 0 ? NEO_COLORS.cream : NEO_COLORS.limeLight,
-                    border: `2px solid ${NEO_COLORS.ink}`,
+                    backgroundColor: themePalette.surfaceAlt,
+                    border: `1.5px solid ${themePalette.ink}`,
+                    borderRadius: 8,
                     padding: '4px 12px',
                   }}
                 >
+                  <CheckCircle2 size={18} color={themePalette.secondary} strokeWidth={2.5} />
                   <span
                     style={{
                       fontFamily: FONT_FAMILY,
-                      fontSize: 21,
-                      fontWeight: 800,
-                      color: NEO_COLORS.ink,
-                      textTransform: 'uppercase',
+                      fontSize: 20,
+                      fontWeight: 700,
+                      color: themePalette.ink,
                     }}
                   >
-                    → {bp}
+                    {bp}
                   </span>
                 </div>
               ))}
@@ -279,7 +257,7 @@ const EditorialSegment: React.FC<{
         </div>
       </div>
 
-      {/* Bottom Stacked Editorial CTA on Final Segment */}
+      {/* Bottom Navy + Emerald Editorial CTA */}
       {seg.role === 'cta' && (
         <div
           style={{
@@ -294,13 +272,13 @@ const EditorialSegment: React.FC<{
             tabText={`PILIHAN TERBAIK • ${priceLabel}`}
             chipText={ctaButtonLabel}
             fontFamily={FONT_FAMILY}
-            chipBg={NEO_COLORS.cyan}
-            chipColor={NEO_COLORS.ink}
-            tabBg={NEO_COLORS.ink}
-            tabColor={NEO_COLORS.white}
-            chipFontSize={33}
-            tabFontSize={21}
-            icon={<ArrowDownLeft size={32} strokeWidth={3} color={NEO_COLORS.ink} />}
+            chipBg={themePalette.secondary}
+            chipColor={themePalette.secondaryText}
+            tabBg={themePalette.ink}
+            tabColor={themePalette.primaryText}
+            chipFontSize={32}
+            tabFontSize={20}
+            icon={<ArrowDownLeft size={32} strokeWidth={2.8} color={themePalette.secondaryText} />}
           />
         </div>
       )}
@@ -322,11 +300,12 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
     backdropVariant,
   } = props;
 
-  const palette = resolveBackdropPalette(backdropVariant, 'editorial');
+  const themePalette = resolveStyleTheme('editorial_mag', backdropVariant);
+  const palette = resolveBackdropPalette(backdropVariant, 'editorial_mag');
 
   return (
-    <AbsoluteFill style={{ backgroundColor: NEO_COLORS.cream }}>
-      <AnimatedBackdrop theme="editorial" variant={backdropVariant} />
+    <AbsoluteFill style={{ backgroundColor: themePalette.canvasBg }}>
+      <AnimatedBackdrop theme="editorial_mag" variant={backdropVariant} />
       <AudioLayer
         audio={audio}
         segments={segments}
@@ -350,6 +329,7 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
                   totalSegments={segments.length}
                   layoutMode={layoutMode}
                   palette={palette}
+                  themePalette={themePalette}
                   hookBadge={hookBadge}
                   priceLabel={priceLabel}
                   socialProofLabel={socialProofLabel}
@@ -358,7 +338,10 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
               </TransitionSeries.Sequence>
               {!isLast && (
                 <TransitionSeries.Transition
-                  presentation={slotPushUp({ gapPct: 1.5 })}
+                  presentation={slotPushUp({
+                    gapPct: 1.5,
+                    backgroundColor: themePalette.canvasBg,
+                  })}
                   timing={linearTiming({ durationInFrames: SLOT_PUSH_FRAMES })}
                 />
               )}
@@ -371,17 +354,18 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
         words={words}
         theme="editorial"
         fontFamily={FONT_FAMILY}
-        accentOverride={palette.accent}
-        topPx={1235}
+        accentOverride={themePalette.secondary}
+        topPx={1165}
       />
 
       <KaraokeCaptions
         words={words}
         variant="editorial"
         fontFamily={FONT_FAMILY}
-        accentColor={palette.accent}
+        accentColor={themePalette.secondary}
         bottomPx={305}
       />
     </AbsoluteFill>
   );
 };
+

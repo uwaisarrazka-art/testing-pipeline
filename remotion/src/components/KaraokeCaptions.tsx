@@ -74,27 +74,26 @@ export const KaraokeCaptions: React.FC<{
   };
 
   if (variant === 'ugc') {
-    const activeBg = accentColor || NEO_COLORS.magenta;
+    const activeBg = accentColor || '#FF5C77';
     const activeIsLight =
-      activeBg.toUpperCase() === NEO_COLORS.lime ||
-      activeBg.toUpperCase() === NEO_COLORS.limeLight ||
-      activeBg.toUpperCase() === NEO_COLORS.yellowCard ||
-      activeBg.toUpperCase() === NEO_COLORS.ribbonYellow;
+      activeBg.toUpperCase() === '#FFE600' ||
+      activeBg.toUpperCase() === '#B8FF2C' ||
+      activeBg.toUpperCase() === '#F4A261';
 
     return (
       <div style={containerBase}>
         <div
           style={{
-            backgroundColor: NEO_COLORS.cream,
-            border: `3.5px solid ${NEO_COLORS.ink}`,
-            borderRadius: 20,
-            padding: '14px 26px',
+            backgroundColor: 'rgba(255, 249, 242, 0.96)',
+            border: '2px solid rgba(255, 92, 119, 0.30)',
+            borderRadius: 28,
+            padding: '14px 28px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
             alignItems: 'center',
             gap: '6px 12px',
-            boxShadow: `7px 7px 0 ${NEO_COLORS.ink}`,
+            boxShadow: '0 14px 32px rgba(42, 30, 27, 0.16)',
           }}
         >
           {activeChunk.words.map((w, idx) => {
@@ -104,19 +103,19 @@ export const KaraokeCaptions: React.FC<{
                 key={`${w.startFrame}-${idx}`}
                 style={{
                   fontFamily,
-                  fontSize: 52,
-                  fontWeight: 900,
-                  lineHeight: 1.12,
+                  fontSize: 50,
+                  fontWeight: 800,
+                  lineHeight: 1.14,
                   letterSpacing: '-0.015em',
                   color: isActive
                     ? activeIsLight
-                      ? NEO_COLORS.ink
-                      : NEO_COLORS.white
-                    : NEO_COLORS.ink,
+                      ? '#2A1E1B'
+                      : '#FFFFFF'
+                    : '#2A1E1B',
                   backgroundColor: isActive ? activeBg : 'transparent',
-                  padding: isActive ? '2px 14px' : '2px 3px',
-                  borderRadius: 10,
-                  transform: isActive ? 'scale(1.06)' : 'scale(1)',
+                  padding: isActive ? '2px 15px' : '2px 3px',
+                  borderRadius: 999,
+                  transform: isActive ? 'scale(1.05)' : 'scale(1)',
                   display: 'inline-block',
                 }}
               >
@@ -130,6 +129,10 @@ export const KaraokeCaptions: React.FC<{
   }
 
   if (variant === 'promo') {
+    const highlightBg = accentColor || '#FFE600';
+    const isBright =
+      highlightBg.toUpperCase() === '#FFE600' ||
+      highlightBg.toUpperCase() === '#B8FF2C';
     return (
       <div style={containerBase}>
         <div
@@ -140,10 +143,10 @@ export const KaraokeCaptions: React.FC<{
             alignItems: 'center',
             gap: '6px 12px',
             padding: '14px 26px',
-            borderRadius: 16,
-            backgroundColor: NEO_COLORS.ink,
-            border: `3.5px solid ${NEO_COLORS.cream}`,
-            boxShadow: `8px 8px 0 ${NEO_COLORS.magenta}`,
+            borderRadius: 8,
+            backgroundColor: '#0E0E12',
+            border: `4px solid ${highlightBg}`,
+            boxShadow: '8px 8px 0 #FF3B30',
           }}
         >
           {activeChunk.words.map((w, idx) => {
@@ -157,11 +160,11 @@ export const KaraokeCaptions: React.FC<{
                   fontWeight: 900,
                   textTransform: 'uppercase',
                   letterSpacing: '-0.01em',
-                  lineHeight: 1.1,
-                  color: isActive ? NEO_COLORS.ink : NEO_COLORS.white,
-                  backgroundColor: isActive ? NEO_COLORS.lime : 'transparent',
+                  lineHeight: 1.08,
+                  color: isActive ? (isBright ? '#0E0E12' : '#FFFFFF') : '#FFFFFF',
+                  backgroundColor: isActive ? highlightBg : 'transparent',
                   padding: isActive ? '3px 14px' : '3px 4px',
-                  borderRadius: 8,
+                  borderRadius: 4,
                   transform: isActive ? 'scale(1.06)' : 'scale(1)',
                   display: 'inline-block',
                 }}
@@ -175,22 +178,22 @@ export const KaraokeCaptions: React.FC<{
     );
   }
 
-  // editorial variant — crisp cream poster bar with acid-lime / cyan highlight
-  const edHighlight = accentColor || NEO_COLORS.cyan;
+  // editorial variant — crisp architectural magazine card with navy border & emerald/teal highlight
+  const edHighlight = accentColor || '#00A878';
   return (
     <div style={containerBase}>
       <div
         style={{
-          backgroundColor: NEO_COLORS.cream,
-          border: `3.5px solid ${NEO_COLORS.ink}`,
-          borderRadius: 16,
+          backgroundColor: '#FFFFFF',
+          border: '2.5px solid #0F1D3A',
+          borderRadius: 12,
           padding: '14px 26px',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'center',
           gap: '6px 12px',
-          boxShadow: `7px 7px 0 ${edHighlight}`,
+          boxShadow: `6px 6px 0 ${edHighlight}`,
         }}
       >
         {activeChunk.words.map((w, idx) => {
@@ -200,16 +203,13 @@ export const KaraokeCaptions: React.FC<{
               key={`${w.startFrame}-${idx}`}
               style={{
                 fontFamily,
-                fontSize: 50,
-                fontWeight: 900,
+                fontSize: 48,
+                fontWeight: 700,
                 lineHeight: 1.14,
-                letterSpacing: '-0.015em',
-                color: NEO_COLORS.ink,
-                backgroundColor: isActive ? NEO_COLORS.limeLight : 'transparent',
-                borderBottom: isActive
-                  ? `5px solid ${NEO_COLORS.magenta}`
-                  : '5px solid transparent',
-                padding: isActive ? '2px 12px' : '2px 3px',
+                letterSpacing: '-0.02em',
+                color: isActive ? '#FFFFFF' : '#0F1D3A',
+                backgroundColor: isActive ? edHighlight : 'transparent',
+                padding: isActive ? '2px 13px' : '2px 3px',
                 borderRadius: 8,
                 display: 'inline-block',
               }}
