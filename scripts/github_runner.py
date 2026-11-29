@@ -39,6 +39,30 @@ def cmd_stage(cfg: dict[str, Any], args: argparse.Namespace) -> int:
         target_product_id=args.product,
     )
     effective_limit = 999 if getattr(args, "all", False) else args.limit
+    if getattr(args, "voiced_only", False) or getattr(args, "require_video", False):
+        voices_dir = Path(cfg["stateDir"]) / "voices"
+        skipped_unvoiced = 0
+        skipped_photo_only = 0
+        for p in scan_res.get("products", []):
+            if not p.get("eligible"):
+                continue
+            iid = str(p["itemId"])
+            if getattr(args, "voiced_only", False):
+                if not (voices_dir / iid / "voice_timings.json").is_file():
+                    p["eligible"] = False
+                    skipped_unvoiced += 1
+                    continue
+            if getattr(args, "require_video", False):
+                media_block = p.get("media", {})
+                vid_cnt = len(media_block.get("reviewVideos", [])) + len(media_block.get("productVideos", []))
+                if vid_cnt == 0:
+                    p["eligible"] = False
+                    skipped_photo_only += 1
+        if skipped_unvoiced:
+            print(f"[stage] --voiced-only: skipped {skipped_unvoiced} product(s) without voice_timings.json.")
+        if skipped_photo_only:
+            print(f"[stage] --require-video: skipped {skipped_photo_only} photo-only product(s).")
+
     manifest = build_batch_manifest(scan_res, limit=effective_limit)
     if manifest["selectedCount"] == 0:
         print("[stage] No eligible pending products matched. Use --force <itemId> to re-render an existing product.")
@@ -158,6 +182,8 @@ def main() -> int:
     p_stage.add_argument("--force", action="append", default=[], help="Force re-render for already rendered itemId")
     p_stage.add_argument("--limit", type=int, default=1, help="Number of products (default 1)")
     p_stage.add_argument("--all", action="store_true", help="Stage all eligible pending products")
+    p_stage.add_argument("--voiced-only", action="store_true", help="Only include eligible products that already have a voice pack in state/voices/")
+    p_stage.add_argument("--require-video", action="store_true", help="Skip photo-only products (require at least 1 review or product video)")
     p_stage.add_argument("--gh-job-dir", type=Path, default=None, help="Override gh_job directory")
 
     p_ing = sub.add_parser("ingest", help="Verify and import downloaded affiliate-videos-bundle or per-style render-*.zip files")
