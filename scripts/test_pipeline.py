@@ -816,6 +816,7 @@ def test_voice_pack_wave_export_and_skip_existing() -> None:
         cfg_wave["stateDir"] = str(state_dir)
         cfg_wave["stagingDir"] = str(staging_dir)
         cfg_wave["outputDir"] = str(out_dir)
+        cfg_wave["accountsDir"] = str(tmp_dir / "output_accounts")
 
         rc = cmd_export(
             cfg_wave,
@@ -1053,6 +1054,7 @@ def test_github_runner_exclude_filter() -> None:
         cfg_s["sourceDownloadsDir"] = str(dl_dir)
         cfg_s["stateDir"] = str(state_dir)
         cfg_s["outputDir"] = str(tmp_dir / "out")
+        cfg_s["accountsDir"] = str(tmp_dir / "output_accounts")
         cfg_s["stagingDir"] = str(tmp_dir / "staging")
 
         rc = cmd_stage(
@@ -1075,6 +1077,137 @@ def test_github_runner_exclude_filter() -> None:
     print("PASS: test_github_runner_exclude_filter")
 
 
+def test_distribute_accounts_balanced_move_and_manifests() -> None:
+    import csv
+    from scripts.distribute_accounts import distribute_output_to_accounts
+
+    cfg = load_config()
+    accounts = ["Gallery Aika", "Byme22", "Farid"]
+
+    def _create_rendered_product(out_root: Path, cat: str, iid: str) -> None:
+        pdir = out_root / cat / f"{iid}_Produk_{iid}"
+        pdir.mkdir(parents=True, exist_ok=True)
+        for spec in STYLE_SPECS:
+            bn = build_output_basename(iid, f"Produk {iid}", spec["fileSuffix"])
+            (pdir / f"{bn}.mp4").write_bytes(b"0" * (140 * 1024))
+            (pdir / f"{bn}.txt").write_text("Link: https://shopee.co.id/product/100/" + iid, encoding="utf-8")
+            (pdir / f"{bn}.json").write_text(
+                json.dumps(
+                    {
+                        "item_id": iid,
+                        "shop_id": "100",
+                        "product_title": f"Produk {iid}",
+                        "product_url": f"https://shopee.co.id/product/100/{iid}",
+                        "affiliate_url": "",
+                        "caption": f"Review jujur produk {iid}",
+                        "hashtags": "#ShopeeVideo",
+                        "style_id": spec["styleId"],
+                        "category": cat,
+                        "video_file": f"{bn}.mp4",
+                    }
+                ),
+                encoding="utf-8",
+            )
+        (pdir / "UPLOAD_MANUAL.txt").write_text("manual", encoding="utf-8")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        out_dir = tmp_dir / "output"
+        acc_dir = tmp_dir / "output_accounts"
+        state_dir = tmp_dir / "state"
+        dl_dir = tmp_dir / "downloads"
+        dl_dir.mkdir(parents=True)
+
+        # 6 initial products (18 videos)
+        for i in range(1, 7):
+            _create_rendered_product(out_dir, "CatA" if i <= 3 else "CatB", f"7000{i}")
+
+        cfg_d = dict(cfg)
+        cfg_d["sourceDownloadsDir"] = str(dl_dir)
+        cfg_d["outputDir"] = str(out_dir)
+        cfg_d["accountsDir"] = str(acc_dir)
+        cfg_d["accounts"] = accounts
+        cfg_d["stateDir"] = str(state_dir)
+
+        res1 = distribute_output_to_accounts(cfg_d, mode="move", seed=42)
+        assert res1["newlyDistributedCount"] == 6
+        assert list(out_dir.rglob("*.mp4")) == [], "Expected all MP4s moved out of output/"
+
+        for acc in accounts:
+            st = res1["styleBalance"][acc]
+            assert sum(st.values()) == 6
+            assert all(v == 2 for v in st.values()), f"Unbalanced styles for {acc}: {st}"
+            csv_path = acc_dir / acc / "shopee_batch_manifest.csv"
+            assert csv_path.is_file()
+            with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            assert len(rows) == 6
+            assert len({r["item_id"] for r in rows}) == 6, "Duplicate item_id in same account!"
+            assert all(Path(r["video_path"]).is_file() for r in rows), "Broken CSV video_path!"
+            assert (acc_dir / acc / "UPLOAD_MANUAL.txt").is_file()
+
+        # Idempotency + incremental batch: add 3 more products -> existing 6 stay put, final 9/account (3/style)
+        prior_reg = json.loads((state_dir / "distribution_registry.json").read_text(encoding="utf-8"))
+        for i in range(7, 10):
+            _create_rendered_product(out_dir, "CatA", f"7000{i}")
+        res2 = distribute_output_to_accounts(cfg_d, mode="move", seed=99)
+        assert res2["newlyDistributedCount"] == 3
+        after_reg = json.loads((state_dir / "distribution_registry.json").read_text(encoding="utf-8"))
+        for i in range(1, 7):
+            assert after_reg["products"][f"7000{i}"]["assignments"] == prior_reg["products"][f"7000{i}"]["assignments"]
+        for acc in accounts:
+            st = res2["styleBalance"][acc]
+            assert sum(st.values()) == 9 and all(v == 3 for v in st.values()), f"Expected 3/style, got {st}"
+
+    print("PASS: test_distribute_accounts_balanced_move_and_manifests")
+
+
+def test_anti_duplicate_physical_in_accounts_dir() -> None:
+    from scripts.distribute_accounts import distribute_output_to_accounts
+
+    cfg = load_config()
+    accounts = ["Gallery Aika", "Byme22", "Farid"]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        dl_dir = tmp_dir / "downloads"
+        out_dir = tmp_dir / "output"
+        acc_dir = tmp_dir / "output_accounts"
+        state_dir = tmp_dir / "state"
+
+        iid = "88881111"
+        pdir = dl_dir / "CatTest" / f"{iid}_Item"
+        (pdir / "produk").mkdir(parents=True)
+        (pdir / "produk" / "p1.jpg").write_bytes(b"jpg")
+        (pdir / "product_info.json").write_text(
+            json.dumps({"itemId": iid, "shopId": "99", "title": "Mainan Tes Anti Duplikat"}),
+            encoding="utf-8",
+        )
+
+        # Put 3 rendered MP4s in output/, move them to output_accounts/, then scan with FRESH empty registry
+        prod_out = out_dir / "CatTest" / f"{iid}_Item"
+        prod_out.mkdir(parents=True)
+        for spec in STYLE_SPECS:
+            bn = build_output_basename(iid, "Mainan Tes Anti Duplikat", spec["fileSuffix"])
+            (prod_out / f"{bn}.mp4").write_bytes(b"0" * (140 * 1024))
+
+        cfg_a = dict(cfg)
+        cfg_a["sourceDownloadsDir"] = str(dl_dir)
+        cfg_a["outputDir"] = str(out_dir)
+        cfg_a["accountsDir"] = str(acc_dir)
+        cfg_a["accounts"] = accounts
+        cfg_a["stateDir"] = str(state_dir)
+
+        distribute_output_to_accounts(cfg_a, mode="move", seed=7)
+        assert list(out_dir.rglob("*.mp4")) == []
+
+        fresh_reg = tmp_dir / "fresh_processed_registry.json"
+        res = scan_downloads(cfg_a, registry_path=fresh_reg, probe_videos=False, persist_registry=True)
+        prod = [p for p in res["products"] if p["itemId"] == iid][0]
+        assert prod["status"] == "rendered" and not prod["eligible"], f"Expected rendered via accountsDir check, got {prod}"
+
+    print("PASS: test_anti_duplicate_physical_in_accounts_dir")
+
+
 def main() -> int:
     test_scanner_and_skip_no_media()
     test_product_1_enhanced_scripts_and_descriptions()
@@ -1090,6 +1223,8 @@ def main() -> int:
     test_script_brief_builder_and_diversity_gate()
     test_voice_pack_asr_similarity_gate()
     test_github_runner_exclude_filter()
+    test_distribute_accounts_balanced_move_and_manifests()
+    test_anti_duplicate_physical_in_accounts_dir()
     print("\nALL AUTOMATED TESTS PASSED!")
     return 0
 

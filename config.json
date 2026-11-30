@@ -1,6 +1,8 @@
 {
   "sourceDownloadsDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads",
   "outputDir": "e:\\Affiliate Video Automation\\output",
+  "accountsDir": "e:\\Affiliate Video Automation\\output_accounts",
+  "accounts": ["Gallery Aika", "Byme22", "Farid"],
   "stateDir": "e:\\Affiliate Video Automation\\state",
   "stagingDir": "e:\\Affiliate Video Automation\\staging",
   "assetsDir": "e:\\Affiliate Video Automation\\assets",

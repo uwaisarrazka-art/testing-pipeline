@@ -53,12 +53,13 @@ description: >-
    ```
 3. Confirm `gh_job/batch_manifest.json` is included in the commit so `.github/workflows/render-videos.yml` triggers.
 
-## Stage 7 — Ingest Bundle, Verify Outputs & Clean Repo
+## Stage 7 — Ingest Bundle, Auto-Distribute to 3 Accounts & Clean Repo
 1. Once the user downloads `affiliate-videos-bundle.zip` from GitHub Actions:
    `python scripts/github_runner.py ingest "<path-to-affiliate-videos-bundle.zip>"`
-2. Verify all `3N` MP4s (`1080x1920`, `30fps`, `audio=True`) and `UPLOAD_MANUAL.txt` exist inside `output/<category>/<folderName>/` using Python `pathlib` (avoid PowerShell wildcard issues with `[...]` folder names).
-3. Run `python scripts/scan_and_prepare.py --no-probe --all-status` to confirm `pending=0`.
-4. Commit cleaned `gh_job/` removal + updated `state/processed_registry.json` with `[skip ci]`:
+   *(Automatically verifies MP4s, updates `state/processed_registry.json`, cleans `gh_job/`, and moves each product's 3 styles randomly & evenly into `output_accounts/Gallery Aika/`, `output_accounts/Byme22/`, and `output_accounts/Farid/` with per-account `shopee_batch_manifest.csv` & `UPLOAD_MANUAL.txt`; pass `--no-distribute` to hold files in `output/`.)*
+2. Verify distribution balance and per-account files via `python scripts/distribute_accounts.py status` (confirm each of the 3 accounts received 1 unique style per product with balanced `gaya1_pov` / `gaya2_racun` / `gaya3_listicle` counts, `1080x1920`, `30fps`, `audio=True`).
+3. Run `python scripts/scan_and_prepare.py --no-probe --all-status` to confirm rendered products stay marked `rendered` via two-layer anti-duplicate tracking (`processed_registry.json` + `output_accounts/`).
+4. Commit cleaned `gh_job/` removal + updated `state/processed_registry.json` & `state/distribution_registry.json` with `[skip ci]`:
    ```powershell
    git add -A
    git commit -m "Ingest <N> products (<3N> videos), update registry & clean gh_job [skip ci]"

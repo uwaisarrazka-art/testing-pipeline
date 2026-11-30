@@ -142,6 +142,20 @@ def inventory_product_media(product_dir: Path, probe_videos: bool = True) -> dic
     }
 
 
+def _index_account_mp4s(accounts_root: Path | None) -> set[str]:
+    """Return all valid MP4 filenames currently residing in distributed per-account folders."""
+    names: set[str] = set()
+    if accounts_root is None or not accounts_root.is_dir():
+        return names
+    for mp4_path in accounts_root.rglob("*.mp4"):
+        try:
+            if mp4_path.is_file() and mp4_path.stat().st_size >= MIN_VALID_MP4_BYTES:
+                names.add(mp4_path.name)
+        except OSError:
+            continue
+    return names
+
+
 def scan_downloads(
     config: dict[str, Any],
     registry_path: Path | None = None,
@@ -153,6 +167,7 @@ def scan_downloads(
     """Scan sourceDownloadsDir, detect physical outputs & registry status, and return structured results."""
     source_root = Path(config["sourceDownloadsDir"])
     output_root = Path(config["outputDir"])
+    accounts_root = Path(config["accountsDir"]) if config.get("accountsDir") else None
     state_root = Path(config["stateDir"])
     reg_path = registry_path or (state_root / "processed_registry.json")
     registry = load_registry(reg_path)
@@ -162,6 +177,7 @@ def scan_downloads(
     if not source_root.is_dir():
         raise FileNotFoundError(f"Source downloads dir not found: {source_root}")
 
+    account_mp4_names = _index_account_mp4s(accounts_root)
     info_files = sorted(source_root.rglob("product_info.json"), key=lambda p: str(p).lower())
     discovered: list[dict[str, Any]] = []
     registry_dirty = False
@@ -182,7 +198,10 @@ def scan_downloads(
         ]
         product_output_dir = output_root / category / folder_name
         physical_mp4s = [product_output_dir / f"{bn}.mp4" for bn in expected_basenames]
-        physical_complete = all(p.is_file() and p.stat().st_size >= MIN_VALID_MP4_BYTES for p in physical_mp4s)
+        physical_complete = all(
+            (p.is_file() and p.stat().st_size >= MIN_VALID_MP4_BYTES) or (p.name in account_mp4_names)
+            for p in physical_mp4s
+        )
 
         media = inventory_product_media(product_dir, probe_videos=probe_videos)
         all_rels = (

@@ -289,7 +289,7 @@ def cmd_status(cfg: dict[str, Any], args: argparse.Namespace) -> int:
     return res.returncode
 
 
-def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path) -> int:
+def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path, *, auto_distribute: bool = False) -> int:
     # Locate batch_report.json either directly or under output/
     report_candidates = list(extracted_root.rglob("batch_report.json"))
     if not report_candidates:
@@ -402,6 +402,14 @@ def _ingest_output_dir(cfg: dict[str, Any], extracted_root: Path) -> int:
     )
     if all_verified:
         print(f"\n[pull] Synced and verified {len(report.get('products', []))} product(s) -> {output_root}")
+        if auto_distribute and cfg.get("accounts"):
+            from scripts.distribute_accounts import distribute_output_to_accounts
+
+            dist_res = distribute_output_to_accounts(cfg, mode="move")
+            print(
+                f"[distribute] Moved {dist_res['newlyDistributedCount']} product(s) into "
+                f"{dist_res['accountsDir']} ({', '.join(cfg.get('accounts', []))})"
+            )
     return 0 if all_verified else 1
 
 
@@ -419,7 +427,7 @@ def cmd_pull(cfg: dict[str, Any], args: argparse.Namespace) -> int:
     if res.returncode != 0:
         raise RuntimeError(f"kaggle kernels output failed:\n{res.stdout}\n{res.stderr}")
 
-    return _ingest_output_dir(cfg, staging_out)
+    return _ingest_output_dir(cfg, staging_out, auto_distribute=not getattr(args, "no_distribute", False))
 
 
 def cmd_import_zip(cfg: dict[str, Any], args: argparse.Namespace) -> int:
@@ -432,7 +440,7 @@ def cmd_import_zip(cfg: dict[str, Any], args: argparse.Namespace) -> int:
     staging_out.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(zip_path, "r") as zf:
         zf.extractall(staging_out)
-    return _ingest_output_dir(cfg, staging_out)
+    return _ingest_output_dir(cfg, staging_out, auto_distribute=not getattr(args, "no_distribute", False))
 
 
 def main() -> int:
@@ -456,10 +464,12 @@ def main() -> int:
     p_push = sub.add_parser("push", help="Upload dataset and push/run Kaggle kernel")
     p_push.add_argument("--kernel-only", action="store_true", help="Push kernel only without re-uploading dataset")
     sub.add_parser("status", help="Check Kaggle kernel status")
-    sub.add_parser("pull", help="Download outputs from Kaggle, verify MP4s, update anti-duplicate registry")
+    p_pull = sub.add_parser("pull", help="Download outputs from Kaggle, verify MP4s, update anti-duplicate registry")
+    p_pull.add_argument("--no-distribute", action="store_true", help="Keep outputs in output/ instead of moving to output_accounts/")
 
     p_imp = sub.add_parser("import-zip", help="Import manually downloaded Kaggle output zip")
     p_imp.add_argument("zip_path", type=str, help="Path to downloaded Kaggle zip")
+    p_imp.add_argument("--no-distribute", action="store_true", help="Keep outputs in output/ instead of moving to output_accounts/")
 
     args = parser.parse_args()
     cfg = load_config(args.config)

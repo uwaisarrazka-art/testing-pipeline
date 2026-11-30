@@ -35,4 +35,9 @@ Strict invariants for all work inside this repository.
   `git -c http.postBuffer=524288000 -c http.version=HTTP/1.1 push`
 - Confirm `gh_job/batch_manifest.json` is included in the commit so `.github/workflows/render-videos.yml` triggers.
 - Always include `[skip ci]` in post-ingest cleanup commits that delete `gh_job/` and update `state/processed_registry.json`.
-- Never commit `.env`, `state/voices/`, or `assets/voices/`.
+- Never commit `.env`, `state/voices/`, `assets/voices/`, `output/`, or `output_accounts/`.
+
+## 6. Multi-Account / Multi-Phone Distribution (`Gallery Aika`, `Byme22`, `Farid`)
+- Every rendered product produces 3 styles (`gaya1_pov`, `gaya2_racun`, `gaya3_listicle`) distributed via `scripts/distribute_accounts.py` (mode `move`) into `output_accounts/<Account>/<category>/` (`Gallery Aika`, `Byme22`, `Farid`), assigning **exactly 1 unique style per product per account** via balanced random permutation so all 3 styles remain evenly split on every phone.
+- Auto-runs at the end of `github_runner.py ingest` (unless `--no-distribute` is passed), building per-account `shopee_batch_manifest.csv` and `UPLOAD_MANUAL.txt` and persisting assignments in `state/distribution_registry.json`.
+- Two-layer anti-duplicate tracking in `scripts/scan_and_prepare.py` checks **both** `state/processed_registry.json` and physical MP4s in `output/` + `output_accounts/` so moved videos are never re-rendered.

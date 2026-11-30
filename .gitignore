@@ -4,6 +4,7 @@ remotion/public/jobs/
 remotion/public/assets/
 staging/
 output/
+output_accounts/
 state/voices/
 assets/voices/
 __pycache__/

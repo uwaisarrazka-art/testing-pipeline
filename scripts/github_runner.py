@@ -175,7 +175,7 @@ def cmd_ingest(cfg: dict[str, Any], args: argparse.Namespace) -> int:
         else:
             root = tmp_dir
 
-        rc = _ingest_output_dir(cfg, root)
+        rc = _ingest_output_dir(cfg, root, auto_distribute=not getattr(args, "no_distribute", False))
         if rc == 0 and not args.keep_gh_job:
             gh_job_dir = Path(args.gh_job_dir) if args.gh_job_dir else (PROJECT_ROOT / "gh_job")
             if gh_job_dir.exists():
@@ -206,6 +206,7 @@ def main() -> int:
     p_ing = sub.add_parser("ingest", help="Verify and import downloaded affiliate-videos-bundle or per-style render-*.zip files")
     p_ing.add_argument("source", nargs="+", type=str, help="One or more zip/folder paths to ingest")
     p_ing.add_argument("--keep-gh-job", action="store_true", help="Do not delete gh_job/ after ingest")
+    p_ing.add_argument("--no-distribute", action="store_true", help="Keep outputs in output/ instead of moving to output_accounts/")
     p_ing.add_argument("--gh-job-dir", type=Path, default=None, help="Override gh_job directory")
 
     args = parser.parse_args()

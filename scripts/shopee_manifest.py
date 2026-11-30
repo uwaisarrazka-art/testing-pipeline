@@ -477,13 +477,15 @@ def sync_shopee_manifests(
     state_dir: Path | None = None,
     source_downloads_dir: Path | None = None,
     backfill_sidecars: bool = False,
+    prune_missing: bool = False,
 ) -> dict[str, Any]:
     """Cumulatively build/update master and per-category shopee_batch_manifest.csv files."""
     output_root = output_root.resolve()
     output_root.mkdir(parents=True, exist_ok=True)
 
     master_csv = output_root / MANIFEST_FILENAME
-    rows_by_key = _read_existing_manifest_rows(master_csv)
+    prior_master = _read_existing_manifest_rows(master_csv)
+    rows_by_key = {} if prune_missing else dict(prior_master)
 
     product_infos = index_product_infos(source_downloads_dir)
     mp4_files = sorted(
@@ -510,7 +512,7 @@ def sync_shopee_manifests(
 
         abs_video_path = str(mp4_path.resolve())
         key = _norm_video_key(abs_video_path)
-        prev = rows_by_key.get(key, {})
+        prev = prior_master.get(key, {})
 
         row = {
             "video_path": abs_video_path,
@@ -531,8 +533,10 @@ def sync_shopee_manifests(
         if len(rel.parts) >= 2:
             cat_folder = rel.parts[0]
             if cat_folder not in category_rows_by_key:
-                category_rows_by_key[cat_folder] = _read_existing_manifest_rows(
-                    output_root / cat_folder / MANIFEST_FILENAME
+                category_rows_by_key[cat_folder] = (
+                    {}
+                    if prune_missing
+                    else _read_existing_manifest_rows(output_root / cat_folder / MANIFEST_FILENAME)
                 )
             category_rows_by_key[cat_folder][key] = row
 
