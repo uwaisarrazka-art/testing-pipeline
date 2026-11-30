@@ -20,13 +20,14 @@ description: >-
 2. Run `python scripts/voice_pack_manager.py status` to see which pending products need scripts vs TTS.
 3. Inspect `product_info.json` descriptions and run `select_quality_review_videos` (from `kaggle/ffmpeg_prep.py`) to verify all passing portrait review clips (`>= 540px`, soft fallback if needed).
 
-## Stage 2 — Author Bespoke TTS-Safe Scripts (`v3+`)
-1. Write `state/scripts/<itemId>_scripts_enhanced.json` for each pending product (`generatedBy: "antigravity_bespoke_v3"`).
-2. Assign balanced `layoutMode` (`50% fullscreen`, `50% framed`) and `backdropVariant` (`0..9`, mapped across each style's 4 sub-palettes in `StyleThemes.ts`).
-3. Keep `MAX_PHOTO_SEC = 3.0` (`<= 90 frames` per photo slice via automatic sub-cut), zero/minimal media crop (`0%` on fullscreen 9:16 & wider photos, `<= 4.5%` / max `<= 9%` on framed 9:16 clips), and all-good-video modulo-3 disjoint partitioning across styles.
-4. Spell out all numbers, decimals, prices, units (`ml` → `mililiter`, `gr` → `gram`), and listicle markers (`Pertama/Kedua/Ketiga`) in `spokenText`.
-5. Validate every script with `validate_enhanced_scripts(data, strict_tts=True)` and run `python scripts/test_pipeline.py`.
-6. If any Remotion component changed, verify `cd remotion && npx tsc --noEmit` and render `--local-preview` stills on 1–2 representative products, then visually inspect the PNGs via `read_file`.
+## Stage 2 — Author Bespoke Anti-Template TTS-Safe Scripts (`v4`)
+1. Run `python scripts/script_brief_builder.py --limit 15` to extract clean product names, unique specs, and rotated 8-angle personas from `product_info.json`.
+2. Write `state/scripts/<itemId>_scripts_enhanced.json` for each pending product (`generatedBy: "antigravity_bespoke_v4"`), following the assigned angles and avoiding non-acronym ALL-CAPS words, glued store names, and repeated clauses.
+3. Assign balanced `layoutMode` (`50% fullscreen`, `50% framed`) and `backdropVariant` (`0..9`, mapped across each style's 4 sub-palettes in `StyleThemes.ts`).
+4. Keep `MAX_PHOTO_SEC = 3.0` (`<= 90 frames` per photo slice via automatic sub-cut), zero/minimal media crop (`0%` on fullscreen 9:16 & wider photos, `<= 4.5%` / max `<= 9%` on framed 9:16 clips), and all-good-video modulo-3 disjoint partitioning across styles.
+5. Spell out all numbers, decimals, prices, units (`ml` → `mililiter`, `gr` → `gram`), and listicle markers (`Pertama/Kedua/Ketiga`) in `spokenText`.
+6. Validate every script with `validate_enhanced_scripts(data, strict_tts=True)`, check `python scripts/script_diversity.py --v4-only`, and run `python scripts/test_pipeline.py`.
+7. If any Remotion component changed, verify `cd remotion && npx tsc --noEmit` and render `--local-preview` stills on 1–2 representative products, then visually inspect the PNGs via `read_file`.
 
 ## Stage 3 — Export Wave Voice Batch Job
 1. Verify `assets/voices/Sample Suara.mp3` (default affiliate voice) and matching `assets/voices/Sample Suara.txt` are intact.
@@ -39,11 +40,11 @@ description: >-
 
 ## Stage 5 — Import & Mandatory Audio QA Gate
 1. Import zip: `python scripts/voice_pack_manager.py import "<path-to-voice_pack_batch.zip>"`.
-2. Audit all imported `voice_timings.json` files: confirm `1.9 <= words/sec <= 3.5` and zero anomalies.
+2. Audit all imported `voice_timings.json` files: confirm `1.9 <= words/sec <= 3.5`, `asrSimilarity >= 0.72` (when present), and zero anomalies.
 3. Directly listen to 2–3 generated MP3 files across products/styles via `read_file` to confirm clear pronunciation, natural pace, and zero reference-text leakage. Do NOT proceed if any issue is heard.
 
 ## Stage 6 — Stage & Trigger GitHub Actions Parallel Render
-1. Stage `gh_job/`: `python scripts/github_runner.py stage --limit 10` (or `--all` for full wave; stages all passing `>=540px` review/product videos + `>=600px` photos + scripts + verified voice packs).
+1. Stage `gh_job/`: `python scripts/github_runner.py stage --limit 10` (or `--all --voiced-only --require-video` for full wave; pass `--exclude <itemId>` to skip any problematic product without altering registry).
 2. Commit and push with large-push flags:
    ```powershell
    git add -A

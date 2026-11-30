@@ -832,6 +832,249 @@ def test_voice_pack_wave_export_and_skip_existing() -> None:
     print("PASS: test_voice_pack_wave_export_and_skip_existing")
 
 
+def test_tts_normalizer_all_caps_and_strict_v4_audit() -> None:
+    from scripts.script_schema import validate_enhanced_scripts
+    from scripts.tts_normalizer import audit_spoken_text, normalize_indonesian_tts_text
+
+    # 1. ALL-CAPS sanitizer preserves phonetic acronyms (BPOM, BPA, DIY) & lowercases shouting words
+    raw = "Mainan FLASHCARD KOSONG bahan BPA free dengan DIY kit resmi BPOM dari LAKOEOFFICIALMALL."
+    norm = normalize_indonesian_tts_text(raw)
+    assert "flashcard kosong" in norm
+    assert "be pe a" in norm
+    assert "de i ye" in norm
+    assert "be pom" in norm
+    assert "OFFICIALMALL" not in norm.upper()
+
+    # 2. strict_v4 audit rejects non-acronym ALL-CAPS, glued tokens >16 chars, & repeated 5-grams
+    assert any("ALL-CAPS" in e for e in audit_spoken_text("Lihat FLASHCARD anak ini bagus.", strict_v4=True))
+    assert any("glued token" in e for e in audit_spoken_text("Produk dari lakoeofficialmallindonesia ini bagus.", strict_v4=True))
+    assert any(
+        "self-repeated" in e
+        for e in audit_spoken_text(
+            "Membantu melatih motorik halus anak setiap hari sehingga efektif membantu melatih motorik halus anak.",
+            strict_v4=True,
+        )
+    )
+    # Valid v4 sentence with whitelisted acronyms passes
+    assert audit_spoken_text("Mainan edukasi DIY bebas BPA ini praktis banget buat balita.", strict_v4=True) == []
+
+    # 3. Backward compatibility: v3 schema ignores strict_v4 ALL-CAPS / repeated-clause errors
+    base = json.loads((PROJECT_ROOT / "state" / "scripts" / "18266314619_scripts_enhanced.json").read_text(encoding="utf-8"))
+    base_v3 = json.loads(json.dumps(base))
+    base_v3["generatedBy"] = "antigravity_bespoke_v3"
+    base_v3["styles"][0]["narrationSegments"][1]["spokenText"] = "Cek FLASHCARD KOSONG anak ini sekarang."
+    ok_v3, errs_v3 = validate_enhanced_scripts(base_v3)
+    assert ok_v3, f"v3 backward compat failed: {errs_v3}"
+
+    base_v4 = json.loads(json.dumps(base_v3))
+    base_v4["generatedBy"] = "antigravity_bespoke_v4"
+    ok_v4, errs_v4 = validate_enhanced_scripts(base_v4)
+    assert not ok_v4 and any("ALL-CAPS" in e for e in errs_v4)
+    print("PASS: test_tts_normalizer_all_caps_and_strict_v4_audit")
+
+
+def test_script_brief_builder_and_diversity_gate() -> None:
+    from scripts.script_brief_builder import build_wave_briefs, clean_product_name_for_speech
+    from scripts.script_diversity import audit_batch_diversity
+
+    assert clean_product_name_for_speech("[PROMO] FLASHCARD KOSONG LAKOEOFFICIALMALL 100 PCS") == "Flashcard Kosong 100 Pcs"
+
+    cfg = load_config()
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        dl_dir = tmp_dir / "downloads"
+        for idx, iid in enumerate(["9001", "9002", "9003"]):
+            pdir = dl_dir / "Mainan_Test" / f"{iid}_Prod"
+            (pdir / "produk").mkdir(parents=True)
+            (pdir / "produk" / "p1.jpg").write_bytes(b"jpg")
+            (pdir / "product_info.json").write_text(
+                json.dumps(
+                    {
+                        "itemId": iid,
+                        "shopId": "111",
+                        "title": f"MAINAN EDUKASI KARTU PINTAR SERI {idx+1}",
+                        "priceDisplay": "Rp25.000",
+                        "rating": 4.9,
+                        "soldCount": 500,
+                        "reviewCount": 120,
+                        "description": "Selamat datang di toko kami.\nIsi 100 kartu tebal bahan food grade anti air.\nUkuran pas di tangan anak untuk latihan bicara.",
+                    }
+                ),
+                encoding="utf-8",
+            )
+        cfg_b = dict(cfg)
+        cfg_b["sourceDownloadsDir"] = str(dl_dir)
+        cfg_b["outputDir"] = str(tmp_dir / "out")
+        cfg_b["stateDir"] = str(tmp_dir / "state")
+        briefs = build_wave_briefs(cfg_b, limit=5)
+        assert briefs["productCount"] == 3
+        a_ids = [p["assignedAngles"]["gaya1_pov"]["id"] for p in briefs["products"]]
+        assert len(set(a_ids)) == 3, f"Expected rotated angles, got {a_ids}"
+        assert briefs["products"][0]["facts"]["pieceCounts"]
+
+    # Diversity gate: duplicate hook/cliche fails; distinct scripts pass
+    def _mk_payload(iid: str, hook: str, body: str, cta: str) -> dict:
+        return {
+            "itemId": iid,
+            "category": "CatA",
+            "generatedBy": "antigravity_bespoke_v4",
+            "styles": [
+                {
+                    "styleId": "gaya1_pov",
+                    "narrationSegments": [
+                        {"id": "s1", "role": "hook", "spokenText": hook},
+                        {"id": "s2", "role": "feature", "spokenText": body},
+                        {"id": "s3", "role": "cta", "spokenText": cta},
+                    ],
+                }
+            ],
+        }
+
+    bad_batch = [
+        _mk_payload("1", "Hook sama persis banget ini.", "Fitur kayu halus seratus buah.", "Cek keranjang kiri sekarang ya."),
+        _mk_payload("2", "Hook sama persis banget ini.", "Fitur kartu tebal dua bahasa.", "Yuk mampir ke keranjang kiri."),
+    ]
+    res_bad = audit_batch_diversity(bad_batch)
+    assert not res_bad["passed"] and any("Duplicate hook" in e for e in res_bad["errors"])
+
+    good_batch = [
+        _mk_payload(
+            "1",
+            "Bunda sering kewalahan beresin balok magnet berserakan tiap sore?",
+            "Set seratus keping dengan magnet tanam kuat gampang dirapikan dalam kotak khusus.",
+            "Langsung intip pilihan warnanya lewat keranjang kiri sekarang.",
+        ),
+        _mk_payload(
+            "2",
+            "Kartu belajar dwibahasa ini langsung bunyi jernih begitu kartu diselipkan.",
+            "Bahannya tebal tahan gigitan bayi tanpa ujung tajam dan baterai bisa diisi ulang.",
+            "Ambil harga spesial hari ini lewat tautan keranjang kiri bawah.",
+        ),
+    ]
+    res_good = audit_batch_diversity(good_batch)
+    assert res_good["passed"], f"Expected diverse batch to pass: {res_good}"
+    print("PASS: test_script_brief_builder_and_diversity_gate")
+
+
+def test_voice_pack_asr_similarity_gate() -> None:
+    import subprocess
+    from scripts.voice_pack_manager import validate_voice_pack_dir
+
+    with tempfile.TemporaryDirectory() as tmp:
+        vdir = Path(tmp) / "vp_test"
+        vdir.mkdir()
+        styles = {}
+        for spec in STYLE_SPECS:
+            sid = spec["styleId"]
+            mp3 = vdir / f"vo_{sid}.mp3"
+            subprocess.run(
+                ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "11.0", "-c:a", "libmp3lame", str(mp3)],
+                capture_output=True,
+                check=True,
+            )
+            styles[sid] = {
+                "voFilename": mp3.name,
+                "durationSec": 11.0,
+                "durationInFrames": 330,
+                "asrSimilarity": 0.85,
+                "segments": [{"id": "s1", "role": "hook", "startFrame": 0, "durationFrames": 330}],
+                "words": [{"text": "tes", "startFrame": 0, "endFrame": 10}],
+            }
+        tpath = vdir / "voice_timings.json"
+        payload = {"version": 3, "itemId": "55555", "fps": 30, "styles": styles}
+        tpath.write_text(json.dumps(payload), encoding="utf-8")
+        assert validate_voice_pack_dir(vdir, expected_item_id="55555")["itemId"] == "55555"
+
+        # Below 0.72 must raise
+        payload["styles"]["gaya2_racun"]["asrSimilarity"] = 0.58
+        tpath.write_text(json.dumps(payload), encoding="utf-8")
+        raised = False
+        try:
+            validate_voice_pack_dir(vdir, expected_item_id="55555")
+        except ValueError:
+            raised = True
+        assert raised, "Expected validate_voice_pack_dir to reject asrSimilarity < 0.72"
+
+        # Omitted asrSimilarity (legacy pack) remains valid
+        for st in payload["styles"].values():
+            st.pop("asrSimilarity", None)
+        tpath.write_text(json.dumps(payload), encoding="utf-8")
+        validate_voice_pack_dir(vdir, expected_item_id="55555")
+    print("PASS: test_voice_pack_asr_similarity_gate")
+
+
+def test_github_runner_exclude_filter() -> None:
+    import subprocess
+    from types import SimpleNamespace
+    from scripts.github_runner import cmd_stage
+
+    cfg = load_config()
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        dl_dir = tmp_dir / "downloads"
+        state_dir = tmp_dir / "state"
+        gh_dir = tmp_dir / "gh_job"
+        (state_dir / "scripts").mkdir(parents=True, exist_ok=True)
+        real_scripts = sorted((PROJECT_ROOT / "state" / "scripts").glob("*_scripts_enhanced.json"))[:2]
+        ids = []
+        for idx, sp in enumerate(real_scripts):
+            sdata = json.loads(sp.read_text(encoding="utf-8"))
+            iid = str(sdata["itemId"])
+            ids.append(iid)
+            pdir = dl_dir / "Cat" / f"{iid}_Prod_{idx}"
+            (pdir / "produk").mkdir(parents=True)
+            (pdir / "produk" / "p1.jpg").write_bytes(b"jpg")
+            (pdir / "product_info.json").write_text(
+                json.dumps({"itemId": iid, "title": sdata["title"], "shopId": "123", "productUrl": sdata.get("productUrl", "")}),
+                encoding="utf-8",
+            )
+            (state_dir / "scripts" / sp.name).write_text(sp.read_text(encoding="utf-8"), encoding="utf-8")
+            vdir = state_dir / "voices" / iid
+            vdir.mkdir(parents=True, exist_ok=True)
+            timings = {"version": 2, "itemId": iid, "fps": 30, "styles": {}}
+            for st in sdata["styles"]:
+                sid = st["styleId"]
+                mp3 = vdir / f"vo_{sid}.mp3"
+                subprocess.run(
+                    ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "11.0", "-c:a", "libmp3lame", str(mp3)],
+                    capture_output=True,
+                    check=True,
+                )
+                timings["styles"][sid] = {
+                    "voFilename": mp3.name,
+                    "durationSec": 11.0,
+                    "durationInFrames": 330,
+                    "segments": [{"id": "s1", "role": "hook", "startFrame": 0, "durationFrames": 330}],
+                    "words": [{"text": "tes", "startFrame": 0, "endFrame": 10}],
+                }
+            (vdir / "voice_timings.json").write_text(json.dumps(timings), encoding="utf-8")
+
+        cfg_s = dict(cfg)
+        cfg_s["sourceDownloadsDir"] = str(dl_dir)
+        cfg_s["stateDir"] = str(state_dir)
+        cfg_s["outputDir"] = str(tmp_dir / "out")
+        cfg_s["stagingDir"] = str(tmp_dir / "staging")
+
+        rc = cmd_stage(
+            cfg_s,
+            SimpleNamespace(
+                force=[],
+                product=None,
+                all=True,
+                limit=999,
+                voiced_only=True,
+                require_video=False,
+                exclude=[ids[0]],
+                gh_job_dir=gh_dir,
+            ),
+        )
+        assert rc == 0
+        manifest = json.loads((gh_dir / "batch_manifest.json").read_text(encoding="utf-8"))
+        staged_ids = [str(p["itemId"]) for p in manifest["products"]]
+        assert staged_ids == [ids[1]], f"Expected only [{ids[1]}], got {staged_ids}"
+    print("PASS: test_github_runner_exclude_filter")
+
+
 def main() -> int:
     test_scanner_and_skip_no_media()
     test_product_1_enhanced_scripts_and_descriptions()
@@ -843,6 +1086,10 @@ def main() -> int:
     test_multi_window_slicing_and_disjoint_style_partition()
     test_photo_max_3s_subcut_timeline()
     test_voice_pack_wave_export_and_skip_existing()
+    test_tts_normalizer_all_caps_and_strict_v4_audit()
+    test_script_brief_builder_and_diversity_gate()
+    test_voice_pack_asr_similarity_gate()
+    test_github_runner_exclude_filter()
     print("\nALL AUTOMATED TESTS PASSED!")
     return 0
 

@@ -79,10 +79,39 @@ def _number_token_to_words(raw: str) -> str:
     return s
 
 
+# Whitelisted uppercase acronyms that F5-TTS-Indo should pronounce phonetically via _ACRONYM_RULES
+TTS_ALLOWED_ACRONYMS: set[str] = {
+    "BPOM",
+    "BPA",
+    "SPF",
+    "UV",
+    "DNA",
+    "PDRN",
+    "PP",
+    "COD",
+    "DIY",
+    "SNI",
+    "LED",
+    "USB",
+    "ABS",
+    "PVC",
+    "POV",
+    "UGC",
+    "MPASI",
+    "SPOK",
+    "HD",
+}
+
+_STORE_SUFFIX_RE = re.compile(
+    r"(?:\b[A-Za-z0-9]*(?:OFFICIALMALL|OFFICIALSTORE|OFFICIALSHOP)\b|\b(?:OFFICIAL\s+MALL|OFFICIAL\s+STORE|OFFICIAL\s+SHOP)\b)",
+    re.IGNORECASE,
+)
+
 # Ordered acronym / pronunciation replacements for F5-TTS-Indo
 _ACRONYM_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b3\s*[-]?\s*in\s*[-]?\s*1\b", re.IGNORECASE), "tiga in satu"),
     (re.compile(r"\b2\s*[-]?\s*in\s*[-]?\s*1\b", re.IGNORECASE), "dua in satu"),
+    (re.compile(r"\b6\s*[-]?\s*in\s*[-]?\s*1\b", re.IGNORECASE), "enam in satu"),
     (re.compile(r"\bomega\s*3\s*[,]?\s*6\s*[,]?\s*9\b", re.IGNORECASE), "omega tiga enam sembilan"),
     (re.compile(r"\b7\s*[Dd]\b"), "tujuh hari"),
     (re.compile(r"\bvit\.?\s*c\b", re.IGNORECASE), "vitamin ce"),
@@ -99,8 +128,46 @@ _ACRONYM_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bPOV\b"), "pe o ve"),
     (re.compile(r"\bUGC\b"), "yu ji si"),
     (re.compile(r"\bPP\b"), "pe pe"),
-    (re.compile(r"\bCOD\b"), "ce o de"),
+    (re.compile(r"\bCOD\b", re.IGNORECASE), "ce o de"),
+    (re.compile(r"\bDIY\b", re.IGNORECASE), "de i ye"),
+    (re.compile(r"\bSNI\b", re.IGNORECASE), "es en i"),
+    (re.compile(r"\bLED\b", re.IGNORECASE), "el e de"),
+    (re.compile(r"\bUSB\b", re.IGNORECASE), "yu es be"),
+    (re.compile(r"\bABS\b"), "a be es"),
+    (re.compile(r"\bPVC\b", re.IGNORECASE), "pe ve ce"),
+    (re.compile(r"\bMPASI\b", re.IGNORECASE), "em pe asi"),
+    (re.compile(r"\bSPOK\b", re.IGNORECASE), "es pe o ka"),
+    (re.compile(r"\bHD\b"), "ha de"),
 ]
+
+
+def sanitize_all_caps_for_tts(text: str) -> str:
+    """Lowercase non-acronym ALL-CAPS tokens (>= 3 letters) and strip glued store suffixes."""
+    s = _STORE_SUFFIX_RE.sub("", str(text or ""))
+
+    def _repl_caps(m: re.Match[str]) -> str:
+        tok = m.group(0)
+        if tok in TTS_ALLOWED_ACRONYMS:
+            return tok
+        return tok.lower()
+
+    s = re.sub(r"\b[A-Z]{3,}\b", _repl_caps, s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def find_repeated_ngrams(text: str, n: int = 5) -> list[str]:
+    """Return any n-word phrase that repeats within the same text segment."""
+    words = re.findall(r"[a-z0-9]+", str(text or "").lower())
+    if len(words) < n * 2:
+        return []
+    seen: set[str] = set()
+    dups: list[str] = []
+    for idx in range(len(words) - n + 1):
+        gram = " ".join(words[idx : idx + n])
+        if gram in seen and gram not in dups:
+            dups.append(gram)
+        seen.add(gram)
+    return dups
 
 _UNIT_MAP = {
     "ml": "mililiter",
@@ -132,6 +199,9 @@ def normalize_indonesian_tts_text(text: str) -> str:
     # 2. Acronym & compound skincare/commerce rules first (so "3-in-1" at start isn't mistaken for list item "3-")
     for pat, repl in _ACRONYM_RULES:
         s = pat.sub(repl, s)
+
+    # 2b. Naturalize remaining non-acronym ALL-CAPS tokens & strip glued store-name junk
+    s = sanitize_all_caps_for_tts(s)
 
     # 3. Leading listicle numbering at sentence start: "01. ..." / "02) ..." / "03 - ..." -> "Pertama, ..."
     s = re.sub(r"^\s*0?1(?:\s*[.):]\s*|\s+-\s+)", "Pertama, ", s)
@@ -219,7 +289,7 @@ def normalize_indonesian_tts_text(text: str) -> str:
     return s
 
 
-def audit_spoken_text(text: str) -> list[str]:
+def audit_spoken_text(text: str, *, strict_v4: bool = False) -> list[str]:
     """Return a list of TTS pronunciation hazards found in a spokenText string."""
     issues: list[str] = []
     s = str(text or "")
@@ -231,4 +301,15 @@ def audit_spoken_text(text: str) -> list[str]:
         issues.append(f"Contains abbreviated units: {units}")
     if re.search(r"Rp\.?\s|\bRp\b|[%&/+★]", s):
         issues.append("Contains unspelled symbol (Rp, %, &, /, +, or ★)")
+
+    if strict_v4:
+        bad_caps = [tok for tok in re.findall(r"\b[A-Z]{3,}\b", s) if tok not in TTS_ALLOWED_ACRONYMS]
+        if bad_caps:
+            issues.append(f"Contains non-acronym ALL-CAPS tokens: {bad_caps}")
+        glued = [tok for tok in re.findall(r"\b[A-Za-z]{17,}\b", s)]
+        if glued:
+            issues.append(f"Contains suspicious glued token (>16 chars): {glued}")
+        rep_grams = find_repeated_ngrams(s, n=5)
+        if rep_grams:
+            issues.append(f"Contains self-repeated clause(s): {rep_grams}")
     return issues

@@ -15,21 +15,21 @@ STYLE_SPECS: list[dict[str, Any]] = [
         "compositionId": "Style1PovUgc",
         "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
         "fileSuffix": "Gaya1_POV_Storytelling",
-        "ttsSpeed": 1.06,
+        "ttsSpeed": 1.02,
     },
     {
         "styleId": "gaya2_racun",
         "compositionId": "Style2FlashPromo",
         "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
         "fileSuffix": "Gaya2_Racun_Shopee",
-        "ttsSpeed": 1.15,
+        "ttsSpeed": 1.08,
     },
     {
         "styleId": "gaya3_listicle",
         "compositionId": "Style3EditorialListicle",
         "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
         "fileSuffix": "Gaya3_Listicle_3_Alasan",
-        "ttsSpeed": 1.09,
+        "ttsSpeed": 1.04,
     },
 ]
 
@@ -88,7 +88,8 @@ def validate_enhanced_scripts(data: dict[str, Any], strict_tts: bool | None = No
         return False, ["Root payload must be a JSON object."]
 
     gen_by = str(data.get("generatedBy", "")).lower()
-    enforce_tts_spelling = strict_tts if strict_tts is not None else ("v3" in gen_by or "v4" in gen_by)
+    is_v4 = "v4" in gen_by
+    enforce_tts_spelling = strict_tts if strict_tts is not None else ("v3" in gen_by or is_v4)
 
     if _contains_undefined(data):
         errors.append("Payload contains literal 'undefined' string.")
@@ -162,7 +163,7 @@ def validate_enhanced_scripts(data: dict[str, Any], strict_tts: bool | None = No
                 if len(str(seg.get("spokenText", "")).strip()) < 8:
                     errors.append(f"{sp}.spokenText too short.")
                 elif enforce_tts_spelling:
-                    for tts_err in audit_spoken_text(str(seg.get("spokenText", ""))):
+                    for tts_err in audit_spoken_text(str(seg.get("spokenText", "")), strict_v4=is_v4):
                         errors.append(f"{sp}.spokenText TTS hazard: {tts_err}")
                 if not str(seg.get("onScreenTitle", "")).strip():
                     errors.append(f"{sp}.onScreenTitle missing.")

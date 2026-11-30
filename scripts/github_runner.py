@@ -39,6 +39,22 @@ def cmd_stage(cfg: dict[str, Any], args: argparse.Namespace) -> int:
         target_product_id=args.product,
     )
     effective_limit = 999 if getattr(args, "all", False) else args.limit
+    raw_excludes = getattr(args, "exclude", None) or []
+    exclude_set = {
+        part.strip()
+        for raw in raw_excludes
+        for part in str(raw).split(",")
+        if part.strip()
+    }
+    if exclude_set:
+        skipped_excluded: list[str] = []
+        for p in scan_res.get("products", []):
+            if p.get("eligible") and str(p["itemId"]) in exclude_set:
+                p["eligible"] = False
+                skipped_excluded.append(str(p["itemId"]))
+        if skipped_excluded:
+            print(f"[stage] --exclude: skipped {len(skipped_excluded)} excluded product(s): {', '.join(skipped_excluded)}")
+
     if getattr(args, "voiced_only", False) or getattr(args, "require_video", False):
         voices_dir = Path(cfg["stateDir"]) / "voices"
         skipped_unvoiced = 0
@@ -184,6 +200,7 @@ def main() -> int:
     p_stage.add_argument("--all", action="store_true", help="Stage all eligible pending products")
     p_stage.add_argument("--voiced-only", action="store_true", help="Only include eligible products that already have a voice pack in state/voices/")
     p_stage.add_argument("--require-video", action="store_true", help="Skip photo-only products (require at least 1 review or product video)")
+    p_stage.add_argument("--exclude", action="append", default=[], help="Exclude specific itemId(s) without modifying registry (repeatable or comma-separated)")
     p_stage.add_argument("--gh-job-dir", type=Path, default=None, help="Override gh_job directory")
 
     p_ing = sub.add_parser("ingest", help="Verify and import downloaded affiliate-videos-bundle or per-style render-*.zip files")

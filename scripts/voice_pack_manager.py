@@ -16,9 +16,11 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.scan_and_prepare import load_config, scan_downloads
+from scripts.script_diversity import audit_batch_diversity
 from scripts.script_schema import STYLE_SPECS, load_and_validate_script_file
 
 AUDIO_EXTS = {".mp3", ".wav", ".m4a", ".ogg", ".flac"}
+MIN_ASR_SIMILARITY = 0.72
 
 
 def _probe_audio_duration(audio_path: Path) -> float:
@@ -121,6 +123,12 @@ def validate_voice_pack_dir(pack_dir: Path, expected_item_id: str | None = None)
                 f"Voiceover {vo_name} speaks abnormally fast ({wps:.2f} words/sec, {len(st['words'])} words in {dur:.2f}s) — "
                 f"likely ref_audio vs ref_text mismatch! Re-run TTS notebook."
             )
+        asr_sim = st.get("asrSimilarity")
+        if asr_sim is not None and float(asr_sim) < MIN_ASR_SIMILARITY:
+            raise ValueError(
+                f"Voiceover {vo_name} failed ASR pronunciation similarity check ({float(asr_sim):.3f} < {MIN_ASR_SIMILARITY}) "
+                f"for {item_id}/{sid} — likely mangled/mispronounced words! Re-run TTS."
+            )
     return data
 
 
@@ -174,12 +182,23 @@ def cmd_export(cfg: dict[str, Any], args: argparse.Namespace) -> int:
             return 0
 
         validated_scripts: list[tuple[str, Path]] = []
+        v4_payloads: list[dict[str, Any]] = []
         for iid in pending_ids:
             sp = scripts_dir / f"{iid}_scripts_enhanced.json"
-            _, errs = load_and_validate_script_file(sp)
+            payload, errs = load_and_validate_script_file(sp)
             if errs:
                 raise ValueError(f"Script validation errors for {iid}: {errs}")
             validated_scripts.append((iid, sp))
+            if "v4" in str(payload.get("generatedBy", "")).lower():
+                v4_payloads.append(payload)
+
+        if v4_payloads and not getattr(args, "allow_diversity_warnings", False):
+            div_res = audit_batch_diversity(v4_payloads)
+            if not div_res["passed"]:
+                preview = "\n".join(f"  - {e}" for e in div_res["errors"][:15])
+                raise ValueError(
+                    f"Batch diversity gate blocked v4 export ({len(div_res['errors'])} violation(s)):\n{preview}"
+                )
 
         zip_path = out_dir / f"voice_job_batch_{len(validated_scripts)}products.zip"
         with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -256,7 +275,8 @@ def cmd_import(cfg: dict[str, Any], args: argparse.Namespace) -> int:
             imported_count += 1
             print(f"[import] Validated & saved voice pack for {item_id} -> {dest_dir}")
             for sid, info in data["styles"].items():
-                print(f"  - {sid}: {info['voFilename']} ({info['durationSec']}s, {len(info['words'])} words)")
+                sim_part = f", asr={info['asrSimilarity']:.3f}" if info.get("asrSimilarity") is not None else ""
+                print(f"  - {sid}: {info['voFilename']} ({info['durationSec']}s, {len(info['words'])} words{sim_part})")
 
         print(f"[import] Total imported voice packs: {imported_count}")
         return 0
@@ -308,6 +328,7 @@ def main() -> int:
     p_exp.add_argument("--all-pending", action="store_true", help="Bundle eligible pending products into one batch zip")
     p_exp.add_argument("--limit", type=int, default=None, help="Optional max products per wave (e.g. 10 or 15)")
     p_exp.add_argument("--force-voices", action="store_true", help="Include products that already have validated voice packs")
+    p_exp.add_argument("--allow-diversity-warnings", action="store_true", help="Bypass v4 batch diversity gate (debug only)")
     p_exp.add_argument("--voice", type=Path, default=None, help="Explicit path to reference voice audio")
 
     p_imp = sub.add_parser("import", help="Import finished voice_pack zip (single or batch) from Google Colab")
