@@ -298,17 +298,17 @@ def test_tts_normalizer_and_layout_assignment() -> None:
     assert audit_spoken_text("Pertama, ukuran empat mililiter ini ringan banget.") == []
     assert len(audit_spoken_text("02. Ukuran 4ml rating 4.9")) >= 2
 
-    # Ensure 3 styles of same product get 3 distinct backdrops in 0..9 and both layouts
+    # Ensure 3 styles of same product get 3 distinct backdrops in 0..5 and default to framed
     bgs = set()
     layouts = set()
     for idx, sid in enumerate(["gaya1_pov", "gaya2_racun", "gaya3_listicle"]):
         lm, bg = _resolve_layout_and_backdrop("12302321666", sid, idx, {})
-        assert lm in ("fullscreen", "framed")
-        assert 0 <= bg <= 9
+        assert lm == "framed", f"Expected framed default layout, got {lm}"
+        assert 0 <= bg <= 5
         bgs.add(bg)
         layouts.add(lm)
     assert len(bgs) == 3, f"Expected 3 distinct backdrops per product, got {bgs}"
-    assert len(layouts) == 2, f"Expected both fullscreen and framed per product, got {layouts}"
+    assert layouts == {"framed"}, f"Expected framed layout set, got {layouts}"
     print("PASS: test_tts_normalizer_and_layout_assignment")
 
 

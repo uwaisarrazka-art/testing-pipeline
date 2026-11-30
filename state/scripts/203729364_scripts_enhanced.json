@@ -1,0 +1,249 @@
+{
+  "itemId": "203729364",
+  "shopId": "10836993",
+  "category": "gelas_minum_bayi_anti_tumpah_sedotan_pem",
+  "folderName": "203729364_DoDO_360_Cup_Cangkir_Minum_Simungil_Baby_Anti_Tumpah_Mo",
+  "title": "DoDO 360 Cup Cangkir Minum Simungil Baby Anti Tumpah Mommy",
+  "priceDisplay": "Rp65.819",
+  "rating": 4.9,
+  "soldCount": 1000,
+  "productUrl": "https://shopee.co.id/DoDO-360-Cup-Cangkir-Minum-Simungil-Baby-Anti-Tumpah-Mommy-i.10836993.203729364?extraParams=%7B%22display_model_id%22%3A47294760910%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-8224r-mjz9tczmvy0wc2",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "203729364_DoDO_360_Cup_Cangkir_Minum_Simungil_Baby__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 4,
+      "hookBadge": "Rating Empat Koma Sembilan Asli",
+      "priceLabel": "Rp65.819",
+      "socialProofLabel": "1.000+ Terjual • ★ 4.9 (524 Ulasan)",
+      "ctaButtonLabel": "Cek Stok Di Keranjang",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Lihat ulasan pembeli Dodo cangkir minum ini hampir semuanya kasih nilai sempurna empat koma sembilan.",
+          "onScreenTitle": "★ 4.9 Asli!",
+          "bulletPoints": [
+            "524 Ulasan Puas",
+            "Merk Dodo"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Banyak ibu cerita katupnya langsung menutup otomatis pas dilepas, jadi karpet rumah tetap kering.",
+          "onScreenTitle": "Katup Otomatis",
+          "bulletPoints": [
+            "240ml Pas",
+            "BPA Free"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Gagangnya juga bisa dilepas pasang mengikuti umur si kecil dari dua belas bulan ke atas.",
+          "onScreenTitle": "2 Mode Pakai",
+          "bulletPoints": [
+            "Gagang Lepas Pasang",
+            "Biru & Pink"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Sudah tembus seribu transaksi dengan lima ratus dua puluh empat review positif tentang keawetannya.",
+          "onScreenTitle": "1.000+ Terjual",
+          "bulletPoints": [
+            "Awet Dipakai",
+            "Review Jujur"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Penasaran sebagus apa di tangan anakmu, cek detail warna biru atau pink di keranjang kiri.",
+          "onScreenTitle": "Rp65.819",
+          "bulletPoints": [
+            "Original Dodo",
+            "Cek Kiri Bawah"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Review Jujur Dodo 360 Cup (Rating 4.9★)",
+        "caption": "Cangkir minum bayi Dodo 240ml dengan gagang lepas pasang dan katup anti tumpah bebas BPA.",
+        "ctaLine": "Penasaran sebagus apa di tangan anakmu, cek detail warna biru atau pink di keranjang kiri.",
+        "hashtags": "#DodoBaby #TrainingCup #ReviewJujur #PerlengkapanBayi #ShopeeVideo",
+        "fullText": "Review Jujur Dodo 360 Cup (Rating 4.9★)\n\nDoDO 360 Cup Cangkir Minum Simungil Baby Anti Tumpah Mommy\nHarga: Rp65.819 | 1.000+ Terjual • ★ 4.9 (524 Ulasan)\n\nCangkir minum bayi Dodo 240ml dengan gagang lepas pasang dan katup anti tumpah bebas BPA.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/DoDO-360-Cup-Cangkir-Minum-Simungil-Baby-Anti-Tumpah-Mommy-i.10836993.203729364?extraParams=%7B%22display_model_id%22%3A47294760910%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-8224r-mjz9tczmvy0wc2\n\n#DodoBaby #TrainingCup #ReviewJujur #PerlengkapanBayi #ShopeeVideo"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "203729364_DoDO_360_Cup_Cangkir_Minum_Simungil_Baby__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 5,
+      "hookBadge": "Karpet Aman Dari Tumpahan Susu",
+      "priceLabel": "Rp65.819",
+      "socialProofLabel": "1.000+ Terjual • ★ 4.9 (524 Ulasan)",
+      "ctaButtonLabel": "Bungkus Lewat Keranjang Kiri",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Capek ngepel lantai gara-gara anak suka ngebalik cangkir susunya sambil lari di ruang tamu.",
+          "onScreenTitle": "Anti Berceceran!",
+          "bulletPoints": [
+            "Katup Bibir 360°",
+            "Usia 12 Bulan+"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Cangkir dua ratus empat puluh mililiter dari Dodo ini diaktifkan sentuhan bibir tanpa sedotan ribet.",
+          "onScreenTitle": "Aktif Sentuh Bibir",
+          "bulletPoints": [
+            "Tanpa Sedotan",
+            "Plastik Aman"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "problem",
+          "spokenText": "Waktu bayi baru belajar bisa pasang gagangnya, nanti pas sudah mahir tinggal lepas jadi gelas biasa.",
+          "onScreenTitle": "Tumbuh Bersama",
+          "bulletPoints": [
+            "Handle Fleksibel",
+            "Mudah Dicuci"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Skor kepuasan empat koma sembilan dari lima ratus lebih pembeli membuktikan kualitasnya bukan kaleng-kaleng.",
+          "onScreenTitle": "Teruji Pembeli",
+          "bulletPoints": [
+            "524+ Testimoni",
+            "Seribu Terjual"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Harganya enam puluh lima ribuan, langsung amankan di keranjang kiri bawah biar rumah lebih tenang.",
+          "onScreenTitle": "Rp65.819",
+          "bulletPoints": [
+            "Siap Kirim",
+            "Amankan Sekarang"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Rumah Bebas Becek Pakai Dodo 360 Cup!",
+        "caption": "Katup aktif bibir menutup otomatis saat tidak diminum, pas untuk si kecil usia 12 bulan ke atas.",
+        "ctaLine": "Harganya enam puluh lima ribuan, langsung amankan di keranjang kiri bawah biar rumah lebih tenang.",
+        "hashtags": "#CurhatIbu #GelasAntiTumpah #Dodo360Cup #ParentingHacks #RacunShopee",
+        "fullText": "Rumah Bebas Becek Pakai Dodo 360 Cup!\n\nDoDO 360 Cup Cangkir Minum Simungil Baby Anti Tumpah Mommy\nHarga: Rp65.819 | 1.000+ Terjual • ★ 4.9 (524 Ulasan)\n\nKatup aktif bibir menutup otomatis saat tidak diminum, pas untuk si kecil usia 12 bulan ke atas.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/DoDO-360-Cup-Cangkir-Minum-Simungil-Baby-Anti-Tumpah-Mommy-i.10836993.203729364?extraParams=%7B%22display_model_id%22%3A47294760910%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-8224r-mjz9tczmvy0wc2\n\n#CurhatIbu #GelasAntiTumpah #Dodo360Cup #ParentingHacks #RacunShopee"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "203729364_DoDO_360_Cup_Cangkir_Minum_Simungil_Baby__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 1,
+      "hookBadge": "Pelengkap Kado Bayi Dua Belas Bulan",
+      "priceLabel": "Rp65.819",
+      "socialProofLabel": "1.000+ Terjual • ★ 4.9 (524 Ulasan)",
+      "ctaButtonLabel": "Klik Keranjang Pojok Kiri",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Bingung nyari perlengkapan makan buat kado ulang tahun pertama keponakan biar kepake terus tiap hari.",
+          "onScreenTitle": "Ide Kado 1 Tahun",
+          "bulletPoints": [
+            "Kemasan Rapi",
+            "Fungsional"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Pilih saja cangkir latih dua ratus empat puluh mililiter yang bebas bahan kimia berbahaya ini.",
+          "onScreenTitle": "Material Aman",
+          "bulletPoints": [
+            "BPA Free",
+            "240ml Ideal"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "problem",
+          "spokenText": "Desainnya simpel tapi multifungsi karena gagangnya gampang dicopot kalau anak sudah lebih besar.",
+          "onScreenTitle": "Fleksibel Dipakai",
+          "bulletPoints": [
+            "Biru & Merah Muda",
+            "Gagang Copot"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Sudah ribuan unit terkirim dan ratusan ulasan menyebut cangkir ini tahan banting serta awet lama.",
+          "onScreenTitle": "Kualitas Terjamin",
+          "bulletPoints": [
+            "★ 4.9 Rating",
+            "1.000+ Terjual"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Harganya enam puluh lima ribuan saja, yuk cek stok warna terbarunya melalui keranjang pojok kiri.",
+          "onScreenTitle": "Rp65.819",
+          "bulletPoints": [
+            "Ready Stock",
+            "Cek Warna"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Rekomendasi Kado Anak 1 Tahun yang Terpakai Harian",
+        "caption": "Dodo 360 Cup 240ml tersedia warna biru & pink, gagang lepas pasang untuk transisi minum mandiri.",
+        "ctaLine": "Harganya enam puluh lima ribuan saja, yuk cek stok warna terbarunya melalui keranjang pojok kiri.",
+        "hashtags": "#KadoUlangTahunAnak #DodoBabyShop #GelasBayi #ShopeeFinds #Affiliate",
+        "fullText": "Rekomendasi Kado Anak 1 Tahun yang Terpakai Harian\n\nDoDO 360 Cup Cangkir Minum Simungil Baby Anti Tumpah Mommy\nHarga: Rp65.819 | 1.000+ Terjual • ★ 4.9 (524 Ulasan)\n\nDodo 360 Cup 240ml tersedia warna biru & pink, gagang lepas pasang untuk transisi minum mandiri.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/DoDO-360-Cup-Cangkir-Minum-Simungil-Baby-Anti-Tumpah-Mommy-i.10836993.203729364?extraParams=%7B%22display_model_id%22%3A47294760910%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-8224r-mjz9tczmvy0wc2\n\n#KadoUlangTahunAnak #DodoBabyShop #GelasBayi #ShopeeFinds #Affiliate"
+      }
+    }
+  ]
+}

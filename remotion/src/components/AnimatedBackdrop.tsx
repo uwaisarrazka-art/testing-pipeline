@@ -101,8 +101,26 @@ export const AnimatedBackdrop: React.FC<{
 
   // === THEME 1: WARM AESTHETIC / SOFT UGC ===
   if (styleId === 'ugc_warm') {
+    const patternMode = (palette.variantId ?? 0) % 3;
     return (
       <AbsoluteFill style={{ background: palette.baseGradient, overflow: 'hidden' }}>
+        {patternMode === 1 && (
+          <AbsoluteFill
+            style={{
+              backgroundImage: `radial-gradient(${palette.primary} 1.5px, transparent 1.5px)`,
+              backgroundSize: '42px 42px',
+              opacity: 0.08,
+            }}
+          />
+        )}
+        {patternMode === 2 && (
+          <AbsoluteFill
+            style={{
+              backgroundImage: `repeating-linear-gradient(135deg, ${palette.secondary} 0px, ${palette.secondary} 1px, transparent 1px, transparent 54px)`,
+              opacity: 0.07,
+            }}
+          />
+        )}
         <div
           style={{
             position: 'absolute',
@@ -140,7 +158,7 @@ export const AnimatedBackdrop: React.FC<{
           }}
         />
         {/* Soft organic rings */}
-        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: 0.22 }}>
+        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: 0.24 }}>
           <circle
             cx={120 + orb1X * 0.4}
             cy={310 + orb1Y * 0.4}
@@ -151,14 +169,14 @@ export const AnimatedBackdrop: React.FC<{
           />
           <circle
             cx={940 + orb2X * 0.4}
-            cy={1480 + orb2Y * 0.4}
+            cy={1380 + orb2Y * 0.4}
             r={235}
             fill="none"
             stroke={palette.secondary}
             strokeWidth={2}
           />
           <path
-            d={`M -60 ${1520 + orb3Y * 0.5} Q 340 ${1420 - orb1Y * 0.5}, 720 ${1540 + orb2Y * 0.4} T 1160 ${1460}`}
+            d={`M -60 ${1410 + orb3Y * 0.5} Q 340 ${1320 - orb1Y * 0.5}, 720 ${1430 + orb2Y * 0.4} T 1160 ${1360}`}
             fill="none"
             stroke={palette.ink}
             strokeWidth={1.6}
@@ -172,13 +190,15 @@ export const AnimatedBackdrop: React.FC<{
   // === THEME 2: BOLD STREET FLASH-PROMO (DARK + ELECTRIC YELLOW/RED/LIME) ===
   if (styleId === 'street_promo') {
     const stripeShift = (frame * 1.6) % 96;
+    const streetPattern = (palette.variantId ?? 0) % 3;
+    const stripeAngle = streetPattern === 1 ? '32deg' : streetPattern === 2 ? '0deg' : '-32deg';
     return (
       <AbsoluteFill style={{ background: palette.baseGradient, overflow: 'hidden' }}>
-        {/* High-energy diagonal speed stripes */}
+        {/* High-energy diagonal/horizontal speed stripes */}
         <AbsoluteFill
           style={{
             backgroundImage:
-              'repeating-linear-gradient(-32deg, rgba(255, 255, 255, 0.045) 0px, rgba(255, 255, 255, 0.045) 3px, transparent 3px, transparent 48px)',
+              `repeating-linear-gradient(${stripeAngle}, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 3px, transparent 3px, transparent 48px)`,
             transform: `translateY(${stripeShift}px)`,
           }}
         />
@@ -237,16 +257,22 @@ export const AnimatedBackdrop: React.FC<{
   }
 
   // === THEME 3: MODERN EDITORIAL MAGAZINE (CRISP WHITE + NAVY + EMERALD/TEAL) ===
+  const edMode = (palette.variantId ?? 0) % 3;
   return (
     <AbsoluteFill style={{ background: palette.baseGradient, overflow: 'hidden' }}>
-      {/* Subtle architectural hairline grid */}
+      {/* Subtle architectural hairline grid / dot-matrix */}
       <AbsoluteFill
         style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(15, 29, 58, 0.045) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(15, 29, 58, 0.045) 1px, transparent 1px)
-          `,
-          backgroundSize: '90px 90px',
+          backgroundImage:
+            edMode === 1
+              ? `radial-gradient(rgba(15, 29, 58, 0.085) 1.5px, transparent 1.5px)`
+              : edMode === 2
+              ? `linear-gradient(to right, rgba(15, 29, 58, 0.045) 1px, transparent 1px)`
+              : `
+                linear-gradient(to right, rgba(15, 29, 58, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 29, 58, 0.045) 1px, transparent 1px)
+              `,
+          backgroundSize: edMode === 1 ? '36px 36px' : edMode === 2 ? '72px 72px' : '90px 90px',
         }}
       />
       <div
@@ -273,14 +299,14 @@ export const AnimatedBackdrop: React.FC<{
           filter: 'blur(56px)',
         }}
       />
-      {/* Clean editorial margin framing lines */}
+      {/* Clean editorial margin framing lines inside 20:9 safe zone */}
       <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, opacity: 0.28 }}>
-        <line x1="42" y1="68" x2="1038" y2="68" stroke={palette.ink} strokeWidth="1.5" />
-        <line x1="42" y1="1568" x2="1038" y2="1568" stroke={palette.ink} strokeWidth="1.5" />
+        <line x1="110" y1="166" x2="970" y2="166" stroke={palette.ink} strokeWidth="1.5" />
+        <line x1="110" y1="1434" x2="970" y2="1434" stroke={palette.ink} strokeWidth="1.5" />
         <circle
-          cx={930}
-          cy={350 + orb1Y * 0.3}
-          r={140}
+          cx={880}
+          cy={390 + orb1Y * 0.3}
+          r={128}
           fill="none"
           stroke={palette.secondary}
           strokeWidth="1.8"

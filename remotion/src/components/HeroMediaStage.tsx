@@ -9,6 +9,7 @@ import {
 } from 'remotion';
 import { LayoutMode, SegmentMediaKind, SegmentMediaSlice } from '../types';
 import { BackdropPalette } from './AnimatedBackdrop';
+import { SAFE_ZONE } from './SafeZone';
 import { SmartMedia } from './SmartMedia';
 import { StyleThemePalette, VisualStyleId, resolveStyleTheme } from './StyleThemes';
 
@@ -30,6 +31,17 @@ interface HeroMediaStageProps {
   fontFamily?: string;
   heroTop?: number;
   heroHeight?: number;
+}
+
+function hexToRgba(hex: string, alpha: number): string {
+  const clean = hex.trim().replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
+    return `rgba(42, 30, 27, ${alpha})`;
+  }
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 /**
@@ -254,10 +266,10 @@ const SingleSliceStage: React.FC<{
                 bottom: 0,
                 left: 0,
                 right: 0,
-                height: 360,
+                height: 520,
                 background: isStreet
-                  ? 'linear-gradient(0deg, rgba(14, 14, 18, 0.56) 0%, transparent 100%)'
-                  : 'linear-gradient(0deg, rgba(15, 23, 42, 0.34) 0%, transparent 100%)',
+                  ? 'linear-gradient(0deg, rgba(14, 14, 18, 0.62) 0%, transparent 100%)'
+                  : 'linear-gradient(0deg, rgba(15, 23, 42, 0.38) 0%, transparent 100%)',
                 pointerEvents: 'none',
               }}
             />
@@ -266,9 +278,9 @@ const SingleSliceStage: React.FC<{
       );
     }
 
-    // Wider photo/video (3:4, 1:1, 16:9) in fullscreen mode: 0% crop rounded-rect hero
-    const maxW = 1000;
-    const maxH = Math.min(1220, heroHeight);
+    // Wider photo/video (3:4, 1:1, 16:9) in fullscreen mode: 0% crop rounded-rect hero inside 20:9 safe zone
+    const maxW: number = SAFE_ZONE.SAFE_WIDTH;
+    const maxH = Math.min(1180, heroHeight);
     let w = maxW;
     let h = Math.round(w / natAR);
     if (h > maxH) {
@@ -338,7 +350,7 @@ const SingleSliceStage: React.FC<{
     );
   }
 
-  // === MODE 2: FRAMED HERO CARD (<= 4.5% or 0% crop!) ===
+  // === MODE 2: FRAMED HERO CARD (<= 4.5% or 0% crop, rich theme-matched frame & drop shadow!) ===
   const enter = spring({
     frame,
     fps,
@@ -363,8 +375,11 @@ const SingleSliceStage: React.FC<{
     extrapolateRight: 'clamp',
   });
 
-  const maxInnerW = 928;
-  const maxInnerH = Math.max(600, heroHeight - 16);
+  const bezelPad = isStreet ? 9 : 10;
+  const borderW = isStreet ? 4 : 2.5;
+  const frameOverhead = (bezelPad + borderW) * 2;
+  const maxInnerW = SAFE_ZONE.SAFE_WIDTH - frameOverhead;
+  const maxInnerH = Math.max(580, heroHeight - 16 - frameOverhead);
   const { innerW, innerH, fitMode } = computeAdaptiveFrameBox(
     slice.mediaType,
     slice.mediaWidth,
@@ -372,6 +387,27 @@ const SingleSliceStage: React.FC<{
     maxInnerW,
     maxInnerH
   );
+
+  const outerW = innerW + frameOverhead;
+  const outerH = innerH + frameOverhead;
+  const innerRadius = Math.max(10, frameRadius - bezelPad);
+  const frameMode = (activeTheme.variantId + segmentIndex) % 3;
+  const glossX = interpolate(frame % 120, [0, 56, 120], [-220, outerW + 220, outerW + 220]);
+
+  const ugcFrameBg =
+    frameMode === 1
+      ? `linear-gradient(145deg, #FFFFFF 0%, ${activeTheme.surfaceAlt} 100%)`
+      : frameMode === 2
+      ? `linear-gradient(155deg, #FFFDF9 0%, ${hexToRgba(activeTheme.secondary, 0.22)} 100%)`
+      : `linear-gradient(145deg, #FFFFFF 0%, ${hexToRgba(activeTheme.primary, 0.14)} 100%)`;
+
+  const themedBoxShadow = isStreet
+    ? `${frameMode === 1 ? '-10px 10px' : '10px 10px'} 0 ${activeTheme.secondary}, 0 22px 52px ${hexToRgba(activeTheme.primary, 0.44)}, 0 0 26px ${hexToRgba(activeTheme.secondary, 0.30)}`
+    : isUgc
+    ? `0 24px 54px -10px ${hexToRgba(activeTheme.primary, 0.36)}, 0 14px 28px -8px ${hexToRgba(activeTheme.secondary, 0.28)}, 0 8px 20px ${activeTheme.shadowColor}`
+    : `${frameMode === 2 ? '-8px 8px' : '8px 8px'} 0 ${activeTheme.secondary}, 0 22px 48px ${hexToRgba(activeTheme.primary, 0.22)}`;
+
+  const showSoftBackdropPlate = isUgc && frameMode !== 0;
 
   return (
     <SliceTransitionWrapper isSubCut={isSubCut}>
@@ -391,41 +427,155 @@ const SingleSliceStage: React.FC<{
         <div
           style={{
             position: 'relative',
-            width: innerW,
-            height: innerH,
+            width: outerW,
+            height: outerH,
             opacity,
             transform: `translate(${enterTx}px, ${enterTy + floatY}px) scale(${enterScale})`,
             transformOrigin: 'center center',
           }}
         >
+          {/* Optional layered backing card for UGC depth variation */}
+          {showSoftBackdropPlate && (
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                borderRadius: frameRadius + 2,
+                backgroundColor:
+                  frameMode === 1
+                    ? hexToRgba(activeTheme.primary, 0.16)
+                    : hexToRgba(activeTheme.secondary, 0.24),
+                border: `2px solid ${hexToRgba(activeTheme.primary, 0.28)}`,
+                transform:
+                  frameMode === 1
+                    ? 'translate(10px, 10px) rotate(1.1deg)'
+                    : 'translate(-10px, 10px) rotate(-1.0deg)',
+                zIndex: 5,
+              }}
+            />
+          )}
+
+          {/* Outer Styled Frame Bezel + Themed Drop Shadow */}
           <div
             style={{
               position: 'relative',
               width: '100%',
               height: '100%',
+              boxSizing: 'border-box',
+              padding: bezelPad,
               borderRadius: frameRadius,
-              overflow: 'hidden',
-              backgroundColor: activeTheme.surfaceBg,
-              border: isStreet
-                ? `4px solid ${activeTheme.primary}`
+              background: isStreet
+                ? activeTheme.surfaceBg
                 : isUgc
-                ? `2px solid ${activeTheme.borderColor}`
-                : `2.5px solid ${activeTheme.ink}`,
-              boxShadow: isStreet
-                ? `10px 10px 0 ${activeTheme.secondary}`
-                : `0 22px 54px ${activeTheme.shadowColor}`,
+                ? ugcFrameBg
+                : '#FFFFFF',
+              border: isStreet
+                ? `${borderW}px solid ${activeTheme.primary}`
+                : isUgc
+                ? `${borderW}px solid ${hexToRgba(activeTheme.primary, 0.42)}`
+                : `${borderW}px solid ${activeTheme.ink}`,
+              boxShadow: themedBoxShadow,
               zIndex: 10,
             }}
           >
-            <SmartMedia
-              mediaType={slice.mediaType}
-              mediaSrc={slice.mediaSrc}
-              durationFrames={slice.durationFrames}
-              fitMode={fitMode}
-              kenBurnsMode={slice.mediaType === 'video' ? 'none' : kenBurnsMode}
-              borderRadius={frameRadius}
-            />
-            {renderBadge(segmentIndex % 2 === 0)}
+            {/* Inner Media Viewport (strictly 0% extra crop!) */}
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                height: '100%',
+                borderRadius: innerRadius,
+                overflow: 'hidden',
+                border: isUgc
+                  ? '1.5px solid rgba(255,255,255,0.85)'
+                  : isStreet
+                  ? `1.5px solid ${hexToRgba(activeTheme.secondary, 0.55)}`
+                  : `1.5px solid ${hexToRgba(activeTheme.secondary, 0.55)}`,
+              }}
+            >
+              <SmartMedia
+                mediaType={slice.mediaType}
+                mediaSrc={slice.mediaSrc}
+                durationFrames={slice.durationFrames}
+                fitMode={fitMode}
+                kenBurnsMode={slice.mediaType === 'video' ? 'none' : kenBurnsMode}
+                borderRadius={innerRadius}
+              />
+
+              {/* Subtle glossy sweep across media card */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: -80,
+                  left: glossX,
+                  width: 120,
+                  height: '140%',
+                  transform: 'rotate(22deg)',
+                  background:
+                    'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.14) 50%, transparent 100%)',
+                  pointerEvents: 'none',
+                }}
+              />
+
+              {renderBadge(segmentIndex % 2 === 0)}
+            </div>
+
+            {/* Theme-specific corner framing accents on outer bezel */}
+            {isStreet && (
+              <>
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: -4,
+                    right: -4,
+                    width: 24,
+                    height: 24,
+                    borderTop: `5px solid ${activeTheme.secondary}`,
+                    borderRight: `5px solid ${activeTheme.secondary}`,
+                    borderTopRightRadius: frameRadius,
+                  }}
+                />
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: -4,
+                    left: -4,
+                    width: 24,
+                    height: 24,
+                    borderBottom: `5px solid ${activeTheme.secondary}`,
+                    borderLeft: `5px solid ${activeTheme.secondary}`,
+                    borderBottomLeftRadius: frameRadius,
+                  }}
+                />
+              </>
+            )}
+
+            {!isStreet && !isUgc && (
+              <>
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 6,
+                    right: 6,
+                    width: 14,
+                    height: 14,
+                    borderTop: `2.5px solid ${activeTheme.secondary}`,
+                    borderRight: `2.5px solid ${activeTheme.secondary}`,
+                  }}
+                />
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 6,
+                    left: 6,
+                    width: 14,
+                    height: 14,
+                    borderBottom: `2.5px solid ${activeTheme.secondary}`,
+                    borderLeft: `2.5px solid ${activeTheme.secondary}`,
+                  }}
+                />
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -449,8 +599,8 @@ export const HeroMediaStage: React.FC<HeroMediaStageProps> = ({
   kenBurnsMode = 'zoomIn',
   tagLabel,
   fontFamily = '"Plus Jakarta Sans", "Archivo", sans-serif',
-  heroTop = 318,
-  heroHeight = 1150,
+  heroTop = SAFE_ZONE.HERO_TOP,
+  heroHeight = SAFE_ZONE.HERO_HEIGHT,
 }) => {
   const activeTheme = themePalette || resolveStyleTheme(visualStyle, palette?.id ?? 0);
 

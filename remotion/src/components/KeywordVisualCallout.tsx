@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { WordTimingProp } from '../types';
 import { CalloutEvent, extractKeywordCallouts } from './keywordMatcher';
+import { SAFE_ZONE } from './SafeZone';
 import { NEO_COLORS } from './NeoY2kAccents';
 
 export type CalloutTheme = 'beauty' | 'promo' | 'editorial';
@@ -80,11 +81,22 @@ export const KeywordVisualCallout: React.FC<{
   fontFamily: string;
   accentOverride?: string;
   topPx?: number;
-}> = ({ words, theme, fontFamily, accentOverride, topPx = 1230 }) => {
+  suppressAfterFrame?: number;
+}> = ({
+  words,
+  theme,
+  fontFamily,
+  accentOverride,
+  topPx = SAFE_ZONE.CALLOUT_TOP,
+  suppressAfterFrame,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   const events = useMemo(() => extractKeywordCallouts(words), [words]);
+  if (typeof suppressAfterFrame === 'number' && frame >= suppressAfterFrame) {
+    return null;
+  }
   const active = events.find((e) => frame >= e.startFrame && frame <= e.endFrame);
   if (!active) return null;
 
@@ -150,7 +162,7 @@ export const KeywordVisualCallout: React.FC<{
       style={{
         position: 'absolute',
         top: topPx,
-        left: 42,
+        left: SAFE_ZONE.LEFT,
         zIndex: 42,
         opacity,
         transform: `translate(${slideX}px, ${floatY}px) scale(${scale})`,

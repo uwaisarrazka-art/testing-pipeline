@@ -35,6 +35,12 @@ description: >-
 3. Output zip is written to `staging/colab_upload/voice_job_batch_<N>products.zip`.
 
 ## Stage 4 — Generate HQ F5-TTS-Indo Voiceovers (with Checkpoints)
+- **Official Google Drive TTS Handoff Root (`Affiliate_TTS_Handoff_73Produk_2026-11-29`):**
+  - Root Folder: `https://drive.google.com/drive/folders/1dE1jms-FeB1a_uT7J0J6N2su3ulH8YgU` (`1dE1jms-FeB1a_uT7J0J6N2su3ulH8YgU`)
+  - `01_Voice_Job_Waves/`: `184NXR1_v1wTo0DT--nM63CoJn5dAuoC_`
+  - `02_Notebooks/`: `1WvsU6MKEX24ReQn66FZctBJ4srwFlR9C`
+  - `03_Output_Voice_Packs/`: `1Bs7mT66ICFNUwOzoA_tO3rAeA8x3Heds`
+  - Tracker Sheet: `1Kke-0VUDpukl6O-v12kzcrxbLwvxK09efmeVm38mIag`
 - **Option A (Google Colab GPU / Colab Pro):** User runs `colab/generate_voice_f5tts.ipynb` (set `USE_GOOGLE_DRIVE = True` for automatic per-product checkpoint/resume) and downloads `voice_pack_batch_<N>products.zip`.
 - **Option B (Kaggle GPU CLI, free 30h/week):** Run `python scripts/kaggle_voice_runner.py` (uses `kaggle/generate_voice_f5tts_kaggle.ipynb` + existing `~/.kaggle/access_token`).
 

@@ -20,6 +20,7 @@ import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
 import { StackedLabelChip } from '../components/NeoY2kAccents';
+import { SAFE_ZONE } from '../components/SafeZone';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
 import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
@@ -106,28 +107,28 @@ const EditorialSegment: React.FC<{
         kenBurnsMode={idx % 2 === 0 ? 'zoomIn' : 'panLeft'}
         tagLabel={layoutMode === 'framed' ? mediaTag : undefined}
         fontFamily={FONT_FAMILY}
-        heroTop={326}
-        heroHeight={1175}
+        heroTop={SAFE_ZONE.HERO_TOP}
+        heroHeight={SAFE_ZONE.HERO_HEIGHT}
       />
 
       {/* Modern Editorial Magazine Masthead Header */}
       <div
         style={{
           position: 'absolute',
-          top: 88,
-          left: 42,
-          right: 42,
+          top: SAFE_ZONE.TOP,
+          left: SAFE_ZONE.LEFT,
+          right: SAFE_ZONE.RIGHT,
           opacity: headerOp,
           transform: `translateY(${slideDown}px)`,
           display: 'flex',
           flexDirection: 'column',
-          gap: 10,
+          gap: 8,
           zIndex: 30,
           pointerEvents: 'none',
         }}
       >
         {/* Architectural 3-Step Emerald/Navy Progress Rail */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ display: 'flex', gap: 8, flex: 1 }}>
             {[1, 2, 3].map((step) => {
               const filled =
@@ -137,7 +138,7 @@ const EditorialSegment: React.FC<{
                   key={step}
                   style={{
                     flex: 1,
-                    height: 10,
+                    height: 9,
                     borderRadius: 4,
                     border: `2px solid ${themePalette.ink}`,
                     backgroundColor: filled
@@ -153,11 +154,11 @@ const EditorialSegment: React.FC<{
               backgroundColor: themePalette.ink,
               color: themePalette.primaryText,
               fontFamily: FONT_FAMILY,
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: 700,
-              padding: '5px 15px',
+              padding: '4px 13px',
               borderRadius: 6,
-              letterSpacing: '0.12em',
+              letterSpacing: '0.1em',
               whiteSpace: 'nowrap',
             }}
           >
@@ -168,10 +169,12 @@ const EditorialSegment: React.FC<{
         {/* Crisp Architectural White Magazine Card */}
         <div
           style={{
+            width: '100%',
+            boxSizing: 'border-box',
             backgroundColor: themePalette.surfaceBg,
             border: `2.5px solid ${themePalette.ink}`,
             borderRadius: 14,
-            padding: '15px 22px',
+            padding: '12px 20px',
             boxShadow: `7px 7px 0 ${themePalette.secondary}`,
           }}
         >
@@ -180,19 +183,19 @@ const EditorialSegment: React.FC<{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              gap: 12,
-              paddingBottom: 8,
-              marginBottom: 8,
+              gap: 10,
+              paddingBottom: 7,
+              marginBottom: 7,
               borderBottom: `1.5px solid ${themePalette.surfaceAlt}`,
             }}
           >
             <div
               style={{
                 fontFamily: FONT_FAMILY,
-                fontSize: 19,
+                fontSize: 17,
                 fontWeight: 700,
                 color: themePalette.inkMuted,
-                letterSpacing: '0.14em',
+                letterSpacing: '0.11em',
                 textTransform: 'uppercase',
               }}
             >
@@ -203,9 +206,9 @@ const EditorialSegment: React.FC<{
                 backgroundColor: themePalette.secondary,
                 color: themePalette.secondaryText,
                 fontFamily: FONT_FAMILY,
-                fontSize: 21,
+                fontSize: 19,
                 fontWeight: 700,
-                padding: '4px 14px',
+                padding: '4px 12px',
                 borderRadius: 6,
                 whiteSpace: 'nowrap',
               }}
@@ -217,7 +220,7 @@ const EditorialSegment: React.FC<{
           <ScrambleHeadline
             text={cleanTitle}
             fontFamily={FONT_FAMILY}
-            fontSize={seg.role === 'hook' ? 45 : 41}
+            fontSize={seg.role === 'hook' ? 39 : 36}
             color={themePalette.ink}
             uppercase={false}
             lineHeight={1.06}
@@ -225,7 +228,7 @@ const EditorialSegment: React.FC<{
           />
 
           {seg.bulletPoints.length > 0 && seg.role !== 'hook' && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 10 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 9 }}>
               {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
                 <div
                   key={bIdx}
@@ -236,14 +239,14 @@ const EditorialSegment: React.FC<{
                     backgroundColor: themePalette.surfaceAlt,
                     border: `1.5px solid ${themePalette.ink}`,
                     borderRadius: 8,
-                    padding: '4px 12px',
+                    padding: '3px 11px',
                   }}
                 >
-                  <CheckCircle2 size={18} color={themePalette.secondary} strokeWidth={2.5} />
+                  <CheckCircle2 size={16} color={themePalette.secondary} strokeWidth={2.5} />
                   <span
                     style={{
                       fontFamily: FONT_FAMILY,
-                      fontSize: 20,
+                      fontSize: 18,
                       fontWeight: 700,
                       color: themePalette.ink,
                     }}
@@ -262,10 +265,10 @@ const EditorialSegment: React.FC<{
         <div
           style={{
             position: 'absolute',
-            left: 42,
-            bottom: 458,
+            left: SAFE_ZONE.LEFT,
+            bottom: SAFE_ZONE.CTA_BOTTOM,
             zIndex: 35,
-            maxWidth: 840,
+            maxWidth: SAFE_ZONE.LOWER_MAX_WIDTH,
           }}
         >
           <StackedLabelChip
@@ -276,9 +279,9 @@ const EditorialSegment: React.FC<{
             chipColor={themePalette.secondaryText}
             tabBg={themePalette.ink}
             tabColor={themePalette.primaryText}
-            chipFontSize={32}
-            tabFontSize={20}
-            icon={<ArrowDownLeft size={32} strokeWidth={2.8} color={themePalette.secondaryText} />}
+            chipFontSize={29}
+            tabFontSize={19}
+            icon={<ArrowDownLeft size={28} strokeWidth={2.8} color={themePalette.secondaryText} />}
           />
         </div>
       )}
@@ -302,6 +305,8 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
 
   const themePalette = resolveStyleTheme('editorial_mag', backdropVariant);
   const palette = resolveBackdropPalette(backdropVariant, 'editorial_mag');
+  const ctaSeg = segments.find((s) => s.role === 'cta');
+  const ctaStartFrame = ctaSeg ? ctaSeg.startFrame : undefined;
 
   return (
     <AbsoluteFill style={{ backgroundColor: themePalette.canvasBg }}>
@@ -355,7 +360,8 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
         theme="editorial"
         fontFamily={FONT_FAMILY}
         accentOverride={themePalette.secondary}
-        topPx={1165}
+        topPx={SAFE_ZONE.CALLOUT_TOP}
+        suppressAfterFrame={ctaStartFrame}
       />
 
       <KaraokeCaptions
@@ -363,7 +369,7 @@ export const Style3EditorialListicle: React.FC<VideoJobProps> = (props) => {
         variant="editorial"
         fontFamily={FONT_FAMILY}
         accentColor={themePalette.secondary}
-        bottomPx={305}
+        bottomPx={SAFE_ZONE.CAPTION_BOTTOM}
       />
     </AbsoluteFill>
   );

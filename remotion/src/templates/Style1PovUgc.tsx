@@ -19,6 +19,7 @@ import { HeroMediaStage } from '../components/HeroMediaStage';
 import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
+import { SAFE_ZONE } from '../components/SafeZone';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
 import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
@@ -102,17 +103,17 @@ const BeautySegmentVisual: React.FC<{
         kenBurnsMode={kenBurnsModes[idx % kenBurnsModes.length]}
         tagLabel={layoutMode === 'framed' ? mediaTag : undefined}
         fontFamily={FONT_FAMILY}
-        heroTop={314}
-        heroHeight={1185}
+        heroTop={SAFE_ZONE.HERO_TOP}
+        heroHeight={SAFE_ZONE.HERO_HEIGHT}
       />
 
       {/* Top Warm Aesthetic Soft-UGC Pill Header */}
       <div
         style={{
           position: 'absolute',
-          top: 90,
-          left: 42,
-          right: 42,
+          top: SAFE_ZONE.TOP,
+          left: SAFE_ZONE.LEFT,
+          right: SAFE_ZONE.RIGHT,
           opacity: headerOp,
           transform: `translateY(${headerY}px)`,
           zIndex: 30,
@@ -122,10 +123,11 @@ const BeautySegmentVisual: React.FC<{
         <div
           style={{
             width: '100%',
-            backgroundColor: 'rgba(255, 249, 242, 0.94)',
+            boxSizing: 'border-box',
+            backgroundColor: 'rgba(255, 249, 242, 0.95)',
             border: `2px solid ${themePalette.borderColor}`,
-            borderRadius: 28,
-            padding: '18px 26px',
+            borderRadius: 26,
+            padding: '14px 22px',
             boxShadow: `0 16px 38px ${themePalette.shadowColor}`,
           }}
         >
@@ -135,36 +137,36 @@ const BeautySegmentVisual: React.FC<{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              gap: 12,
-              marginBottom: 10,
+              gap: 10,
+              marginBottom: 8,
             }}
           >
             <div
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 8,
+                gap: 7,
                 fontFamily: FONT_FAMILY,
-                fontSize: 20,
+                fontSize: 18,
                 fontWeight: 700,
                 color: themePalette.inkMuted,
                 backgroundColor: themePalette.surfaceAlt,
-                padding: '5px 14px',
+                padding: '4px 12px',
                 borderRadius: 999,
-                letterSpacing: '0.04em',
+                letterSpacing: '0.03em',
               }}
             >
-              <Sparkles size={18} color={themePalette.primary} strokeWidth={2.5} />
+              <Sparkles size={16} color={themePalette.primary} strokeWidth={2.5} />
               <span>{subInfo}</span>
             </div>
             <div
               style={{
                 fontFamily: FONT_FAMILY,
-                fontSize: 22,
+                fontSize: 20,
                 fontWeight: 800,
                 color: themePalette.primaryText,
                 backgroundColor: themePalette.primary,
-                padding: '6px 18px',
+                padding: '5px 15px',
                 borderRadius: 999,
                 whiteSpace: 'nowrap',
                 boxShadow: `0 6px 16px ${themePalette.borderColor}`,
@@ -177,7 +179,7 @@ const BeautySegmentVisual: React.FC<{
           <ScrambleHeadline
             text={displayTitle}
             fontFamily={FONT_FAMILY}
-            fontSize={seg.role === 'hook' ? 46 : 42}
+            fontSize={seg.role === 'hook' ? 40 : 37}
             color={themePalette.ink}
             uppercase={false}
             lineHeight={1.08}
@@ -186,19 +188,19 @@ const BeautySegmentVisual: React.FC<{
 
           {/* Soft Rounded Bullet Pills */}
           {seg.bulletPoints.length > 0 && seg.role !== 'hook' && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
               {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
                 <span
                   key={bIdx}
                   style={{
                     fontFamily: FONT_FAMILY,
-                    fontSize: 21,
+                    fontSize: 19,
                     fontWeight: 700,
                     color: themePalette.ink,
                     backgroundColor: bIdx === 0 ? themePalette.surfaceAlt : themePalette.surfaceBg,
                     border: `1.5px solid ${themePalette.borderColor}`,
                     borderRadius: 999,
-                    padding: '5px 16px',
+                    padding: '4px 14px',
                   }}
                 >
                   • {bp}
@@ -214,25 +216,25 @@ const BeautySegmentVisual: React.FC<{
         <div
           style={{
             position: 'absolute',
-            left: 42,
-            bottom: 458,
+            left: SAFE_ZONE.LEFT,
+            bottom: SAFE_ZONE.CTA_BOTTOM,
             transform: `scale(${ctaPulse})`,
             transformOrigin: 'left bottom',
             zIndex: 35,
-            maxWidth: 840,
+            maxWidth: SAFE_ZONE.LOWER_MAX_WIDTH,
           }}
         >
-          <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
+          <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 7 }}>
             <div
               style={{
                 backgroundColor: themePalette.ink,
                 color: '#FFF9F2',
                 fontFamily: FONT_FAMILY,
-                fontSize: 19,
+                fontSize: 18,
                 fontWeight: 700,
-                padding: '5px 16px',
+                padding: '4px 14px',
                 borderRadius: 999,
-                letterSpacing: '0.04em',
+                letterSpacing: '0.03em',
               }}
             >
               Cek Sekarang • {priceLabel}
@@ -242,17 +244,17 @@ const BeautySegmentVisual: React.FC<{
                 backgroundColor: themePalette.primary,
                 color: themePalette.primaryText,
                 fontFamily: FONT_FAMILY,
-                fontSize: 33,
+                fontSize: 30,
                 fontWeight: 800,
-                padding: '14px 28px',
+                padding: '12px 24px',
                 borderRadius: 999,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 12,
+                gap: 10,
                 boxShadow: `0 14px 30px ${themePalette.shadowColor}`,
               }}
             >
-              <ArrowDownLeft size={32} strokeWidth={2.8} color={themePalette.primaryText} />
+              <ArrowDownLeft size={28} strokeWidth={2.8} color={themePalette.primaryText} />
               <span>{ctaButtonLabel}</span>
             </div>
           </div>
@@ -272,12 +274,14 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
     priceLabel,
     socialProofLabel,
     ctaButtonLabel,
-    layoutMode = 'fullscreen',
+    layoutMode = 'framed',
     backdropVariant,
   } = props;
 
   const themePalette = resolveStyleTheme('ugc_warm', backdropVariant);
   const palette = resolveBackdropPalette(backdropVariant, 'ugc_warm');
+  const ctaSeg = segments.find((s) => s.role === 'cta');
+  const ctaStartFrame = ctaSeg ? ctaSeg.startFrame : undefined;
 
   return (
     <AbsoluteFill style={{ backgroundColor: themePalette.canvasBg }}>
@@ -330,7 +334,8 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
         theme="beauty"
         fontFamily={FONT_FAMILY}
         accentOverride={themePalette.primary}
-        topPx={1165}
+        topPx={SAFE_ZONE.CALLOUT_TOP}
+        suppressAfterFrame={ctaStartFrame}
       />
 
       <KaraokeCaptions
@@ -338,7 +343,7 @@ export const Style1PovUgc: React.FC<VideoJobProps> = (props) => {
         variant="ugc"
         fontFamily={FONT_FAMILY}
         accentColor={themePalette.primary}
-        bottomPx={305}
+        bottomPx={SAFE_ZONE.CAPTION_BOTTOM}
       />
     </AbsoluteFill>
   );

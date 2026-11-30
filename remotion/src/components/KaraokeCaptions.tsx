@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
 import { WordTimingProp } from '../types';
+import { SAFE_ZONE } from './SafeZone';
 import { NEO_COLORS } from './NeoY2kAccents';
 
 export type CaptionVariant = 'ugc' | 'promo' | 'editorial';
@@ -49,7 +50,7 @@ export const KaraokeCaptions: React.FC<{
   fontFamily: string;
   accentColor?: string;
   bottomPx?: number;
-}> = ({ words, variant, fontFamily, accentColor, bottomPx = 310 }) => {
+}> = ({ words, variant, fontFamily, accentColor, bottomPx = SAFE_ZONE.CAPTION_BOTTOM }) => {
   const frame = useCurrentFrame();
   const chunks = useMemo(() => buildWordChunks(words, 3, 21), [words]);
 
@@ -63,8 +64,8 @@ export const KaraokeCaptions: React.FC<{
 
   const containerBase: React.CSSProperties = {
     position: 'absolute',
-    left: 38,
-    right: 118,
+    left: SAFE_ZONE.LEFT,
+    right: SAFE_ZONE.RIGHT_LOWER,
     bottom: bottomPx,
     display: 'flex',
     justifyContent: 'center',
@@ -86,14 +87,14 @@ export const KaraokeCaptions: React.FC<{
           style={{
             backgroundColor: 'rgba(255, 249, 242, 0.96)',
             border: '2px solid rgba(255, 92, 119, 0.30)',
-            borderRadius: 28,
-            padding: '14px 28px',
+            borderRadius: 24,
+            padding: '11px 22px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: '6px 12px',
-            boxShadow: '0 14px 32px rgba(42, 30, 27, 0.16)',
+            gap: '5px 10px',
+            boxShadow: '0 14px 32px rgba(42, 30, 27, 0.18)',
           }}
         >
           {activeChunk.words.map((w, idx) => {
@@ -103,9 +104,9 @@ export const KaraokeCaptions: React.FC<{
                 key={`${w.startFrame}-${idx}`}
                 style={{
                   fontFamily,
-                  fontSize: 50,
+                  fontSize: 44,
                   fontWeight: 800,
-                  lineHeight: 1.14,
+                  lineHeight: 1.12,
                   letterSpacing: '-0.015em',
                   color: isActive
                     ? activeIsLight
@@ -113,7 +114,7 @@ export const KaraokeCaptions: React.FC<{
                       : '#FFFFFF'
                     : '#2A1E1B',
                   backgroundColor: isActive ? activeBg : 'transparent',
-                  padding: isActive ? '2px 15px' : '2px 3px',
+                  padding: isActive ? '2px 13px' : '2px 3px',
                   borderRadius: 999,
                   transform: isActive ? 'scale(1.05)' : 'scale(1)',
                   display: 'inline-block',
@@ -141,12 +142,12 @@ export const KaraokeCaptions: React.FC<{
             flexWrap: 'wrap',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: '6px 12px',
-            padding: '14px 26px',
+            gap: '5px 10px',
+            padding: '11px 22px',
             borderRadius: 8,
             backgroundColor: '#0E0E12',
             border: `4px solid ${highlightBg}`,
-            boxShadow: '8px 8px 0 #FF3B30',
+            boxShadow: '7px 7px 0 #FF3B30',
           }}
         >
           {activeChunk.words.map((w, idx) => {
@@ -156,16 +157,16 @@ export const KaraokeCaptions: React.FC<{
                 key={`${w.startFrame}-${idx}`}
                 style={{
                   fontFamily,
-                  fontSize: 54,
+                  fontSize: 46,
                   fontWeight: 900,
                   textTransform: 'uppercase',
                   letterSpacing: '-0.01em',
                   lineHeight: 1.08,
                   color: isActive ? (isBright ? '#0E0E12' : '#FFFFFF') : '#FFFFFF',
                   backgroundColor: isActive ? highlightBg : 'transparent',
-                  padding: isActive ? '3px 14px' : '3px 4px',
+                  padding: isActive ? '2px 12px' : '2px 3px',
                   borderRadius: 4,
-                  transform: isActive ? 'scale(1.06)' : 'scale(1)',
+                  transform: isActive ? 'scale(1.05)' : 'scale(1)',
                   display: 'inline-block',
                 }}
               >
@@ -187,12 +188,12 @@ export const KaraokeCaptions: React.FC<{
           backgroundColor: '#FFFFFF',
           border: '2.5px solid #0F1D3A',
           borderRadius: 12,
-          padding: '14px 26px',
+          padding: '11px 22px',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'center',
-          gap: '6px 12px',
+          gap: '5px 10px',
           boxShadow: `6px 6px 0 ${edHighlight}`,
         }}
       >
@@ -203,13 +204,13 @@ export const KaraokeCaptions: React.FC<{
               key={`${w.startFrame}-${idx}`}
               style={{
                 fontFamily,
-                fontSize: 48,
+                fontSize: 43,
                 fontWeight: 700,
-                lineHeight: 1.14,
+                lineHeight: 1.12,
                 letterSpacing: '-0.02em',
                 color: isActive ? '#FFFFFF' : '#0F1D3A',
                 backgroundColor: isActive ? edHighlight : 'transparent',
-                padding: isActive ? '2px 13px' : '2px 3px',
+                padding: isActive ? '2px 12px' : '2px 3px',
                 borderRadius: 8,
                 display: 'inline-block',
               }}

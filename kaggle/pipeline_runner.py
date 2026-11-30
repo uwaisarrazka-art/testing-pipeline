@@ -37,7 +37,7 @@ SFX_BY_STYLE_AND_ROLE = {
 }
 
 
-NUM_BACKDROP_VARIANTS = 10
+NUM_BACKDROP_VARIANTS = 6
 MAX_PHOTO_SEC = 3.0
 
 
@@ -235,23 +235,22 @@ def _resolve_layout_and_backdrop(
     style_idx: int,
     style_obj: dict[str, Any],
 ) -> tuple[str, int]:
-    """Resolve visual layout ('fullscreen' | 'framed') and randomized backdrop variant (0..9)."""
+    """Resolve visual layout ('framed' default for Shopee 20:9 safe zone) and randomized backdrop variant (0..5)."""
     explicit_layout = str(style_obj.get("layoutMode", "")).strip().lower()
     if explicit_layout in ("fullscreen", "framed"):
         layout_mode = explicit_layout
     else:
-        # Deterministic 50/50 mix across products so every product gets both fullscreen & framed
-        seed_int = int(hashlib.sha256(f"layout:{item_id}".encode("utf-8")).hexdigest()[:8], 16)
-        layout_mode = "fullscreen" if ((seed_int + style_idx) % 2 == 0) else "framed"
+        # Default 100% framed so hero media sits inside Shopee 20:9 + Keranjang Kuning safe zone
+        layout_mode = "framed"
 
     explicit_bg = style_obj.get("backdropVariant")
     if isinstance(explicit_bg, int) and 0 <= explicit_bg < NUM_BACKDROP_VARIANTS:
         backdrop_variant = explicit_bg
     else:
-        # Shuffled per-product base + coprime stride (3) guarantees 3 distinct backgrounds per product across all 10 variants
+        # Shuffled per-product base + coprime stride (1 or 5) guarantees 3 distinct backgrounds per product across 6 variants
         bg_seed = int(hashlib.sha256(f"backdrop:{item_id}:{style_id}".encode("utf-8")).hexdigest()[:8], 16)
         base_seed = int(hashlib.sha256(f"backdrop_base:{item_id}".encode("utf-8")).hexdigest()[:8], 16) % NUM_BACKDROP_VARIANTS
-        stride = 3 if (bg_seed % 2 == 0) else 7
+        stride = 1 if (bg_seed % 2 == 0) else 5
         backdrop_variant = (base_seed + style_idx * stride) % NUM_BACKDROP_VARIANTS
 
     return layout_mode, backdrop_variant

@@ -1,0 +1,249 @@
+{
+  "itemId": "23819886900",
+  "shopId": "625994067",
+  "category": "sendok_makan_bayi_sensor_suhu_ujung_lemb",
+  "folderName": "23819886900_Popsykids_Silicone_Spoon_-_Sendok_Silikon_Bayi_BPA_Free",
+  "title": "Popsykids Silicone Spoon - Sendok Silikon Bayi BPA Free",
+  "priceDisplay": "Rp19.351 - Rp19.903",
+  "rating": 4.9,
+  "soldCount": 6000,
+  "productUrl": "https://shopee.co.id/Popsykids-Silicone-Spoon-Sendok-Silikon-Bayi-BPA-Free-i.625994067.23819886900?extraParams=%7B%22display_model_id%22%3A230797248532%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134201-23010-417wl0k6zomv8b",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "23819886900_Popsykids_Silicone_Spoon_Sendok_Silikon__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 2,
+      "hookBadge": "Full Silikon Aman Digigit Bayi",
+      "priceLabel": "Rp19.351 - Rp19.903",
+      "socialProofLabel": "6.000+ Terjual • ★ 4.9 (1.902 Ulasan)",
+      "ctaButtonLabel": "Pilih Warna Keranjang Kiri",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Gak perlu waswas lagi tiap bayi refleks menggigit sendok pas lagi tumbuh gigi di jam makan siang.",
+          "onScreenTitle": "Aman Digigit Bayi!",
+          "bulletPoints": [
+            "Full Silicone",
+            "Rp19.351 - Rp19.903"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Seluruh bagian sendok Popsykids terbuat dari silikon standar pangan bebas BPA sehingga lentur dan tidak mudah patah.",
+          "onScreenTitle": "Lentur Anti Patah",
+          "bulletPoints": [
+            "Usia 0-4 Tahun",
+            "Penutup Debu"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Pegangan anti selipnya dilengkapi penutup debu individu biar gampang dibawa jalan tanpa nyari wadah tambahan.",
+          "onScreenTitle": "Ada Tutup Debu!",
+          "bulletPoints": [
+            "Dust Cover",
+            "4 Warna Lucu"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Enam ribu keluarga udah memakai dan hampir dua ribu ulasan ngasih rating tinggi empat koma sembilan.",
+          "onScreenTitle": "★ 4.9 • 1.902 Ulasan",
+          "bulletPoints": [
+            "6.000+ Terjual",
+            "Anti Selip"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Sembilan belas ribuan aja udah dapet sendok full silikon plus penutup debu, pilih warnanya di keranjang kiri.",
+          "onScreenTitle": "Rp19.351 - Rp19.903",
+          "bulletPoints": [
+            "Pink, Biru, Oranye, Hijau",
+            "Klik Keranjang"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Full Silicone Anti Patah! Popsykids Spoon + Penutup Debu",
+        "caption": "Seluruh bagian terbuat dari food grade silicone bebas BPA (0-4 tahun), lengkap dust cover praktis.",
+        "ctaLine": "Sembilan belas ribuan aja udah dapet sendok full silikon plus penutup debu, pilih warnanya di keranjang kiri.",
+        "hashtags": "#Popsykids #FullSiliconeSpoon #SendokTumbuhGigi #MPASI #ShopeeVideo",
+        "fullText": "Full Silicone Anti Patah! Popsykids Spoon + Penutup Debu\n\nPopsykids Silicone Spoon - Sendok Silikon Bayi BPA Free\nHarga: Rp19.351 - Rp19.903 | 6.000+ Terjual • ★ 4.9 (1.902 Ulasan)\n\nSeluruh bagian terbuat dari food grade silicone bebas BPA (0-4 tahun), lengkap dust cover praktis.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Popsykids-Silicone-Spoon-Sendok-Silikon-Bayi-BPA-Free-i.625994067.23819886900?extraParams=%7B%22display_model_id%22%3A230797248532%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134201-23010-417wl0k6zomv8b\n\n#Popsykids #FullSiliconeSpoon #SendokTumbuhGigi #MPASI #ShopeeVideo"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "23819886900_Popsykids_Silicone_Spoon_Sendok_Silikon__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 3,
+      "hookBadge": "Ujung Halus Plus Penutup Debu",
+      "priceLabel": "Rp19.351 - Rp19.903",
+      "socialProofLabel": "6.000+ Terjual • ★ 4.9 (1.902 Ulasan)",
+      "ctaButtonLabel": "Checkout Warna Di Kiri",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Kesan pertama nyentuh Popsykids ini permukaannya lembut seperti karet empuk tanpa bagian keras sama sekali.",
+          "onScreenTitle": "Empuk Tanpa Bagian Keras",
+          "bulletPoints": [
+            "Full Silicone",
+            "Ergonomis"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Ujung sendoknya halus banget menyesuaikan bentuk mulut mungil, aman dipakai dari usia nol hingga empat tahun.",
+          "onScreenTitle": "Pakai 0-4 Tahun",
+          "bulletPoints": [
+            "Gak Melukai Gusi",
+            "Anti Slip"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "problem",
+          "spokenText": "Ada penutup debu bawaan yang melindungi ujung sendok dari bakteri saat diletakkan di meja makan.",
+          "onScreenTitle": "Bebas Debu & Kuman",
+          "bulletPoints": [
+            "Dust Cover",
+            "4 Pilihan Warna"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Sudah terjual enam ribu batang dengan seribu sembilan ratus ulasan memuji kelembutannya di angka empat koma sembilan.",
+          "onScreenTitle": "1.902 Review Puas",
+          "bulletPoints": [
+            "6.000+ Laku",
+            "Rating 4.9"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Sembilan belas ribuan doang, pilih warna pink, biru, oranye, atau hijau lewat keranjang pojok kiri.",
+          "onScreenTitle": "Mulai Rp19.351",
+          "bulletPoints": [
+            "Pojok Kiri",
+            "4 Warna"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Lembut Banget! Popsykids Sendok Full Silicone Pakai 0-4 Tahun",
+        "caption": "Tidak melukai mulut/gusi bayi, lengkap penutup debu higienis untuk dibawa ke mana saja.",
+        "ctaLine": "Sembilan belas ribuan doang, pilih warna pink, biru, oranye, atau hijau lewat keranjang pojok kiri.",
+        "hashtags": "#SendokFullSilikon #PopsykidsSpoon #AmanUntukGusi #RacunShopee #ShopeeFinds",
+        "fullText": "Lembut Banget! Popsykids Sendok Full Silicone Pakai 0-4 Tahun\n\nPopsykids Silicone Spoon - Sendok Silikon Bayi BPA Free\nHarga: Rp19.351 - Rp19.903 | 6.000+ Terjual • ★ 4.9 (1.902 Ulasan)\n\nTidak melukai mulut/gusi bayi, lengkap penutup debu higienis untuk dibawa ke mana saja.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Popsykids-Silicone-Spoon-Sendok-Silikon-Bayi-BPA-Free-i.625994067.23819886900?extraParams=%7B%22display_model_id%22%3A230797248532%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134201-23010-417wl0k6zomv8b\n\n#SendokFullSilikon #PopsykidsSpoon #AmanUntukGusi #RacunShopee #ShopeeFinds"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "23819886900_Popsykids_Silicone_Spoon_Sendok_Silikon__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 5,
+      "hookBadge": "Beda Full Silikon Lawan Plastik",
+      "priceLabel": "Rp19.351 - Rp19.903",
+      "socialProofLabel": "6.000+ Terjual • ★ 4.9 (1.902 Ulasan)",
+      "ctaButtonLabel": "Cek Stok Keranjang Kiri",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Sendok plastik keras berisiko membentur gusi bayi yang lagi bengkak mau tumbuh gigi, beda sama full silikon.",
+          "onScreenTitle": "Solusi Gusi Sensitif!",
+          "bulletPoints": [
+            "Full Silicone",
+            "Tidak Keras"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Karena seluruh badannya silikon lentur, anak bebas mengunyah ujung sendok sambil belajar koordinasi makan.",
+          "onScreenTitle": "Bebas Digigit",
+          "bulletPoints": [
+            "Anti Patah",
+            "BPA Free"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "problem",
+          "spokenText": "Desain pegangannya dibuat anti selip sehingga tetap nyaman digenggam meski tangan si kecil belepotan bubur.",
+          "onScreenTitle": "Tetap Kesat Dipegang",
+          "bulletPoints": [
+            "Pegangan Ergonomis",
+            "Ada Cover"
+          ],
+          "preferredMedia": "photo"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Enam ribu pembeli udah beralih ke Popsykids dan memberi nilai hampir sempurna empat koma sembilan.",
+          "onScreenTitle": "6.000+ Orang Beralih",
+          "bulletPoints": [
+            "★ 4.9 Rating",
+            "1.902 Ulasan"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Ganti sendok keras lama dengan yang lebih lembut buat si kecil, klik tautannya di sebelah kiri.",
+          "onScreenTitle": "Rp19.351 - Rp19.903",
+          "bulletPoints": [
+            "Klik Kiri Layar",
+            "Gusi Aman"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Kenapa Bayi Tumbuh Gigi Lebih Nyaman Pakai Sendok Full Silicone?",
+        "caption": "Popsykids Silicone Spoon lembut di gusi, tidak mudah patah, dan pegangan anti-slip.",
+        "ctaLine": "Ganti sendok keras lama dengan yang lebih lembut buat si kecil, klik tautannya di sebelah kiri.",
+        "hashtags": "#BayiTumbuhGigi #PopsykidsIndonesia #SendokSilikon #ShopeeAffiliate #ParentingTips",
+        "fullText": "Kenapa Bayi Tumbuh Gigi Lebih Nyaman Pakai Sendok Full Silicone?\n\nPopsykids Silicone Spoon - Sendok Silikon Bayi BPA Free\nHarga: Rp19.351 - Rp19.903 | 6.000+ Terjual • ★ 4.9 (1.902 Ulasan)\n\nPopsykids Silicone Spoon lembut di gusi, tidak mudah patah, dan pegangan anti-slip.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Popsykids-Silicone-Spoon-Sendok-Silikon-Bayi-BPA-Free-i.625994067.23819886900?extraParams=%7B%22display_model_id%22%3A230797248532%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134201-23010-417wl0k6zomv8b\n\n#BayiTumbuhGigi #PopsykidsIndonesia #SendokSilikon #ShopeeAffiliate #ParentingTips"
+      }
+    }
+  ]
+}

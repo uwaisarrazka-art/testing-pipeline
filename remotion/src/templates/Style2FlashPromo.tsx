@@ -20,6 +20,7 @@ import { KeywordVisualCallout } from '../components/KeywordVisualCallout';
 import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
 import { StackedLabelChip } from '../components/NeoY2kAccents';
+import { SAFE_ZONE } from '../components/SafeZone';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
 import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
@@ -89,17 +90,17 @@ const PromoSegment: React.FC<{
             : undefined
         }
         fontFamily={FONT_FAMILY}
-        heroTop={320}
-        heroHeight={1180}
+        heroTop={SAFE_ZONE.HERO_TOP}
+        heroHeight={SAFE_ZONE.HERO_HEIGHT}
       />
 
       {/* Bold High-Energy Street Flash-Promo Header */}
       <div
         style={{
           position: 'absolute',
-          top: 90,
-          left: 42,
-          right: 42,
+          top: SAFE_ZONE.TOP,
+          left: SAFE_ZONE.LEFT,
+          right: SAFE_ZONE.RIGHT,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
@@ -114,7 +115,7 @@ const PromoSegment: React.FC<{
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'stretch',
-            gap: 8,
+            gap: 7,
             marginBottom: 4,
           }}
         >
@@ -124,17 +125,17 @@ const PromoSegment: React.FC<{
               color: themePalette.secondaryText,
               border: `3px solid ${themePalette.ink}`,
               fontFamily: FONT_FAMILY,
-              fontSize: 21,
+              fontSize: 18,
               fontWeight: 900,
-              letterSpacing: '0.12em',
+              letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              padding: '6px 18px',
+              padding: '5px 14px',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
             }}
           >
-            <Zap size={18} strokeWidth={3} />
+            <Zap size={16} strokeWidth={3} />
             <span>RACUN SHOPEE</span>
           </div>
           <div
@@ -143,9 +144,9 @@ const PromoSegment: React.FC<{
               color: themePalette.primaryText,
               border: `3px solid ${themePalette.ink}`,
               fontFamily: FONT_FAMILY,
-              fontSize: 22,
+              fontSize: 19,
               fontWeight: 900,
-              padding: '6px 16px',
+              padding: '5px 14px',
             }}
           >
             {priceLabel}
@@ -156,9 +157,9 @@ const PromoSegment: React.FC<{
               color: '#FFFFFF',
               border: `3px solid ${themePalette.borderColor}`,
               fontFamily: FONT_FAMILY,
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: 800,
-              padding: '6px 14px',
+              padding: '5px 12px',
             }}
           >
             {socialProofLabel.split('(')[0].trim()}
@@ -169,34 +170,35 @@ const PromoSegment: React.FC<{
         <div
           style={{
             width: '100%',
+            boxSizing: 'border-box',
             backgroundColor: isHook ? themePalette.primary : themePalette.surfaceBg,
             border: `4px solid ${isHook ? themePalette.ink : themePalette.primary}`,
             borderRadius: 8,
-            padding: '15px 24px',
-            boxShadow: `9px 9px 0 ${themePalette.secondary}`,
+            padding: '12px 20px',
+            boxShadow: `8px 8px 0 ${themePalette.secondary}`,
           }}
         >
           <ScrambleHeadline
             text={isHook ? hookBadge : seg.onScreenTitle}
             fontFamily={FONT_FAMILY}
-            fontSize={isHook ? 48 : 44}
+            fontSize={isHook ? 42 : 38}
             color={isHook ? themePalette.primaryText : '#FFFFFF'}
             uppercase
-            lineHeight={0.96}
+            lineHeight={0.98}
             letterSpacing="-0.02em"
           />
           {seg.bulletPoints.length > 0 && !isHook && (
-            <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <div style={{ marginTop: 9, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {seg.bulletPoints.slice(0, 2).map((bp, bIdx) => (
                 <span
                   key={bIdx}
                   style={{
                     fontFamily: FONT_FAMILY,
-                    fontSize: 22,
+                    fontSize: 19,
                     fontWeight: 900,
                     backgroundColor: bIdx === 0 ? themePalette.primary : themePalette.secondary,
                     color: bIdx === 0 ? themePalette.primaryText : themePalette.secondaryText,
-                    padding: '4px 14px',
+                    padding: '4px 12px',
                     textTransform: 'uppercase',
                     borderRadius: 4,
                   }}
@@ -214,11 +216,11 @@ const PromoSegment: React.FC<{
         <div
           style={{
             position: 'absolute',
-            left: 42,
-            bottom: 458,
+            left: SAFE_ZONE.LEFT,
+            bottom: SAFE_ZONE.CTA_BOTTOM,
             transform: `translateY(${ctaBounce}px)`,
             zIndex: 35,
-            maxWidth: 840,
+            maxWidth: SAFE_ZONE.LOWER_MAX_WIDTH,
           }}
         >
           <StackedLabelChip
@@ -229,9 +231,9 @@ const PromoSegment: React.FC<{
             chipColor={themePalette.primaryText}
             tabBg={themePalette.secondary}
             tabColor={themePalette.secondaryText}
-            chipFontSize={34}
-            tabFontSize={21}
-            icon={<ArrowDownLeft size={34} strokeWidth={3} color={themePalette.primaryText} />}
+            chipFontSize={30}
+            tabFontSize={19}
+            icon={<ArrowDownLeft size={28} strokeWidth={3} color={themePalette.primaryText} />}
           />
         </div>
       )}
@@ -255,6 +257,8 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
 
   const themePalette = resolveStyleTheme('street_promo', backdropVariant);
   const palette = resolveBackdropPalette(backdropVariant, 'street_promo');
+  const ctaSeg = segments.find((s) => s.role === 'cta');
+  const ctaStartFrame = ctaSeg ? ctaSeg.startFrame : undefined;
 
   return (
     <AbsoluteFill style={{ backgroundColor: themePalette.canvasBg }}>
@@ -307,7 +311,8 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
         theme="promo"
         fontFamily={FONT_FAMILY}
         accentOverride={themePalette.primary}
-        topPx={1165}
+        topPx={SAFE_ZONE.CALLOUT_TOP}
+        suppressAfterFrame={ctaStartFrame}
       />
 
       <KaraokeCaptions
@@ -315,7 +320,7 @@ export const Style2FlashPromo: React.FC<VideoJobProps> = (props) => {
         variant="promo"
         fontFamily={FONT_FAMILY}
         accentColor={themePalette.primary}
-        bottomPx={305}
+        bottomPx={SAFE_ZONE.CAPTION_BOTTOM}
       />
     </AbsoluteFill>
   );
