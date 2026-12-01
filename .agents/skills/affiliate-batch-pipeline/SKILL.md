@@ -30,7 +30,7 @@ description: >-
 7. If any Remotion component changed, verify `cd remotion && npx tsc --noEmit` and render `--local-preview` stills on 1–2 representative products, then visually inspect the PNGs via `read_file`.
 
 ## Stage 3 — Export Wave Voice Batch Job
-1. Verify `assets/voices/Sample Suara.mp3` (default affiliate voice) and matching `assets/voices/Sample Suara.txt` are intact.
+1. **Active Preferred Voice (`KoreTrimmed`):** Per user instruction (2026-12-01), all new/redo TTS batches must use the **`KoreTrimmed`** reference sample (`refText`: `"Anak rewel minta jajan terus? Kesel deh! Beli mainan sekarang dan dapatkan diskon eksklusif empat puluh persen!"`), replacing the older `Sample Suara.mp3` voice. Verify `assets/voices/Sample Suara.mp3` & `.txt` match before running local/Colab exports.
 2. Run `python scripts/voice_pack_manager.py export --all-pending --limit 10` (auto-skips products that already have validated voice packs).
 3. Output zip is written to `staging/colab_upload/voice_job_batch_<N>products.zip`.
 

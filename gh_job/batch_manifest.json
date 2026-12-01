@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "createdAt": "2026-11-30T20:46:14+07:00",
-  "selectedCount": 20,
-  "totalEligible": 40,
+  "createdAt": "2026-12-01T16:40:51+07:00",
+  "selectedCount": 16,
+  "totalEligible": 32,
   "products": [
     {
       "itemId": "19194665311",
@@ -152,163 +152,6 @@
       },
       "hasEnhancedScripts": true,
       "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\19194665311_scripts_enhanced.json",
-      "enhancedErrors": [],
-      "status": "pending",
-      "eligible": true
-    },
-    {
-      "itemId": "20370148342",
-      "shopId": "494896079",
-      "category": "gelas_minum_bayi_anti_tumpah_sedotan_pem",
-      "folderName": "20370148342_Satu_Keluarga_Botol_Minum_Air_Anak_Anti_Tumpah_Dengan_S",
-      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\gelas_minum_bayi_anti_tumpah_sedotan_pem\\20370148342_Satu_Keluarga_Botol_Minum_Air_Anak_Anti_Tumpah_Dengan_S",
-      "outputDir": "e:\\Affiliate Video Automation\\output\\gelas_minum_bayi_anti_tumpah_sedotan_pem\\20370148342_Satu_Keluarga_Botol_Minum_Air_Anak_Anti_Tumpah_Dengan_S",
-      "title": "Satu Keluarga Botol Minum Air Anak Anti Tumpah Dengan Sedotan 360ML C760 Perlengkapan Makan Bayi Gelas Training Cup Balita Water",
-      "shortTitle": "Satu_Keluarga_Botol_Minum_Air_Anak_Anti",
-      "priceDisplay": "Rp25.835",
-      "soldCount": 1000,
-      "rating": 4.7,
-      "reviewCount": 426,
-      "productUrl": "https://shopee.co.id/Satu-Keluarga-Botol-Minum-Air-Anak-Anti-Tumpah-Dengan-Sedotan-360ML-C760-Perlengkapan-Makan-Bayi-Gelas-Training-Cup-Balita-Water-i.494896079.20370148342?extraParams=%7B%22display_model_id%22%3A117874181136%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134201-22120-5r4k6ny30olv1c",
-      "affiliateUrl": "",
-      "keywordTag": "gelas minum bayi anti tumpah sedotan pemberat 360",
-      "description": "Koleksi botol susu yang dirancang khusus untuk membantu mencegah kolik (kembung) dengan mengurangi gelembung udara di dalam susu. Botol susu memenuhi standar untuk peralatan makan anak. Botol susu mendukung perkembangan gigi dan rahang bayi.\n\n\n\n\nDesain botolnya menarik, dengan dua pegangan botol kecil, Memudahkan bayi untuk memegang botol agar tidak terlepas dari genggaman tangan dan mempermudah masa transisi bayi dari botol ke cangkir minum.\n\n\n\n\nCara menggunakannya : air akan keluar jika sedotan disedot sambil dipencet atau di gigit . Jangan lubangi sedotan atau menggunting sedotan\n\n\n\n\nVariasi :\n\n- C760\n\n\n\n\nWarna :\n\n- Biru\n\n- Pink\n\n\n\n\nSpesifikasi :\n\n- Bahan : PC\n\n- Kapasitas : 360ml\n\n- Ukuran Produk : 14 x 8cm\n\n- Terdapat tali dengan ukuran 1.2meter\n\n- Bebas dari Bisphenol-A (BPA Free)\n\n\n\n\nBerat : 150gr / 1kg muat 8pcs\n\nProduk sebelum dikirim telah dicek/packing aman (MOHON ATC BUBBLE WARP / KARDUS AGAR BARANG AMAN SAMPAI KETUJUAN, DAN KERUSAKAN DISEBABKAN OLEH EKSPEDISI BUKAN KESALAHAN DARI TOKO...)\n\n\n\n\nMohon buat Video Unboxing saat paket Diterima dan Dibuka. karena kami tidak menerima komplainan jika ada barang yang rusak atau salah kirim tanpa Video Unboxing.\n\nJika ada kesalahan produk / kurang barang, harap Melampirkan video unboxing, foto produk dan Label Pengiriman.\n\nMohon untuk isi data Nama, Alamat, No Telp yang lengkap ( untuk memudahkan kurir menemukan alamat KK ).\n\nMohon di CEK ULANG Nama Produk, Jumlah, Varian, Warna yang sudah di klik sebelum CHECK OUT karena Warna / varian dikirim sesuai pilihan saat checkout. Tidak menerima permintaan mix / campur warna melalui catatan atau chat, karena pengiriman hanya mengikuti varian yang dipilih saat pemesanan",
-      "sourceHash": "sha256:1eab1e44f72ab556dcc7c65d",
-      "expectedBasenames": [
-        "20370148342_Satu_Keluarga_Botol_Minum_Air_Anak_Anti__Gaya1_POV_Storytelling",
-        "20370148342_Satu_Keluarga_Botol_Minum_Air_Anak_Anti__Gaya2_Racun_Shopee",
-        "20370148342_Satu_Keluarga_Botol_Minum_Air_Anak_Anti__Gaya3_Listicle_3_Alasan"
-      ],
-      "media": {
-        "photos": [
-          {
-            "relPath": "produk/photo_01.jpg",
-            "filename": "photo_01.jpg",
-            "sizeBytes": 142421
-          },
-          {
-            "relPath": "produk/photo_02.jpg",
-            "filename": "photo_02.jpg",
-            "sizeBytes": 153221
-          },
-          {
-            "relPath": "produk/photo_03.jpg",
-            "filename": "photo_03.jpg",
-            "sizeBytes": 44623
-          },
-          {
-            "relPath": "produk/photo_04.jpg",
-            "filename": "photo_04.jpg",
-            "sizeBytes": 169335
-          },
-          {
-            "relPath": "produk/photo_05.jpg",
-            "filename": "photo_05.jpg",
-            "sizeBytes": 135679
-          },
-          {
-            "relPath": "produk/photo_06.jpg",
-            "filename": "photo_06.jpg",
-            "sizeBytes": 164192
-          },
-          {
-            "relPath": "produk/photo_07.jpg",
-            "filename": "photo_07.jpg",
-            "sizeBytes": 30634
-          }
-        ],
-        "productVideos": [],
-        "reviewVideos": [
-          {
-            "relPath": "review_videos/review_01.mp4",
-            "filename": "review_01.mp4",
-            "sizeBytes": 342075,
-            "durationSec": 3.67,
-            "width": 1138,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_02.mp4",
-            "filename": "review_02.mp4",
-            "sizeBytes": 2046581,
-            "durationSec": 29.02,
-            "width": 720,
-            "height": 960,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_03.mp4",
-            "filename": "review_03.mp4",
-            "sizeBytes": 427933,
-            "durationSec": 3.52,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_04.mp4",
-            "filename": "review_04.mp4",
-            "sizeBytes": 927700,
-            "durationSec": 7.85,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_05.mp4",
-            "filename": "review_05.mp4",
-            "sizeBytes": 335311,
-            "durationSec": 4.41,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_06.mp4",
-            "filename": "review_06.mp4",
-            "sizeBytes": 2809838,
-            "durationSec": 27.28,
-            "width": 540,
-            "height": 960,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_07.mp4",
-            "filename": "review_07.mp4",
-            "sizeBytes": 727042,
-            "durationSec": 7.16,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": false
-          },
-          {
-            "relPath": "review_videos/review_08.mp4",
-            "filename": "review_08.mp4",
-            "sizeBytes": 390022,
-            "durationSec": 3.69,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": true
-          }
-        ],
-        "counts": {
-          "photos": 7,
-          "productVideos": 0,
-          "reviewVideos": 8,
-          "total": 15
-        }
-      },
-      "hasEnhancedScripts": true,
-      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\20370148342_scripts_enhanced.json",
       "enhancedErrors": [],
       "status": "pending",
       "eligible": true
@@ -2058,6 +1901,158 @@
       "eligible": true
     },
     {
+      "itemId": "25575835948",
+      "shopId": "1198980375",
+      "category": "kontainer_penyimpan_bubur_mpasi_kaca_ant",
+      "folderName": "25575835948_Momwell_Tempat_Mpasi_Kaca_3PCS_Wadah_Mpasi_Kaca_Penyimp",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\kontainer_penyimpan_bubur_mpasi_kaca_ant\\25575835948_Momwell_Tempat_Mpasi_Kaca_3PCS_Wadah_Mpasi_Kaca_Penyimp",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\kontainer_penyimpan_bubur_mpasi_kaca_ant\\25575835948_Momwell_Tempat_Mpasi_Kaca_3PCS_Wadah_Mpasi_Kaca_Penyimp",
+      "title": "Momwell Tempat Mpasi Kaca 3PCS Wadah Mpasi Kaca Penyimpanan Mpasi Glass Baby Food Container BPA Free GFB01",
+      "shortTitle": "Momwell_Tempat_Mpasi_Kaca_3PCS_Wadah_Mpasi",
+      "priceDisplay": "Rp21.400",
+      "soldCount": 10000,
+      "rating": 4.8,
+      "reviewCount": 32940,
+      "productUrl": "https://shopee.co.id/Momwell-Tempat-Mpasi-Kaca-3PCS-Wadah-Mpasi-Kaca-Penyimpanan-Mpasi-Glass-Baby-Food-Container-BPA-Free-GFB01-i.1198980375.25575835948?extraParams=%7B%22display_model_id%22%3A119240506015%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-822wp-mp98fzwqo7wsfe",
+      "affiliateUrl": "",
+      "keywordTag": "kontainer penyimpan bubur mpasi kaca anti bocor",
+      "description": "✅【Selamat datang di toko resmi Sweet Baby Indonesia!】\n\n✅【Semua produk perusahaan kami telah diverifikasi kualitas dan keamanannya】\n\n✅【Semua barang dalam stok dan dikirim dalam waktu 24 jam】\n\n🆗【Bebas pengembalian】\n\nJangan ragu, Anda akan puas!\n\n\n\n\n✅Gaya yang tersedia:\n\n1 buah(warna individu)\n\n3 buah(Satu untuk setiap warna)\n\n\n\n\n✅Warna yang tersedia : \n\nPink\n\nBiru\n\nKuning\n\n\n\n\n✅Jika mencari tempat makan anak yang kuat terhadap suhu panas dan juga dingin, maka produk ini adalah jawabannya.\n\n\n\n\n✅Tempat makan anak ini terbuat dari bahan kaca Borosilicate yang tahan terhadap perubahan suhu tinggi, oven glass ini MAMPU MENAHAN SUHU DINGIN HINGGA -20 DERAJAT CELCIUS DAN SUHU PANAS HINGGA 550 DERAJAT CELCIUS.\n\n\n\n\n✅Fitur Produk:\n\n1.Kapasitas : 170ml (Volume max 170 ml, takaran max 140 ml), dan 200 ml (takaran 180ml)\n\n2.Bebas BPA, Pthhalate, dan Timbal\t\n\n3.Terdapat skala pengukuran untuk memudahkan penakaran volume makanan didalamnya\t\n\n4.Bahan terbuat dari kaca borosilicate, tahan suhu ekstrim mulai dari -20°C sampai dengan 550°C.\t\n\n5.Freezer, microwave, dishwasher and oven safe\t\n\n6.Tutup anti bocor sehingga menghindarkan makanan bayi terkontaminasi pada saat penyimpanan\t\n\n7.Aman digunakan langsung pada kukusan dengan membuka katup udara \n\n8.Penutup PP yang dapat dilepas membuat pembersihan lebih mudah dan higienis karena tidak menahan bau makanan\n\n9. Wadah kaca serbaguna dapat digunakan untuk menyimpan makanan bayi, buah ataupun camilan \n\n\n\n\n✅Food Storage Containers adalah wadah makanan yang dapat digunakan untuk penyimpanan di lemari es maupun freezer secara praktis dan mudah. Container ini juga dapat digunakan untuk menghangatkan makanan di microwave. Supaya makanan si kecil  tidak terkontaminasi makanan lain di sekitarnya saat penyimpanan. Ukuran wadahnya (140-170 ml/kontainer) disesuaikan dengan bayi. Terbuat dari bahan BPA Free yang aman, serta memenuhi standar nasional dan internasional untuk keamanan  peralatan makan anak. \n\n\n\n\n✅Spesifikasi: \n\nBentuk: Persegi\n\nWarna : Pink, Biru, Kuning\n\nMaterial : 100 % Gelas Borosilikat BPA Free\n\nKapasitas: skala menunjukkan 140 ml (kapasitas maksimum 170ML), 180ml (kapasitas maksimal 230ml)\n\nKemasan : Individual Box\n\nUkuran : 8.5 x 8.3 x 6.5\n\n\n\n\n✅Isi Paket（1 Pcs）: \n\n1 Pcs gelas kotak makanan pendamping\n\n1 Pcs Sebuah kotak asli\n\n\n\n\n✅Isi Paket（3 Pcs）: \n\n1Pcs Pink+1Pcs Biru+1Pcs Kuning\n\n1 Pcs Sebuah kotak asli",
+      "sourceHash": "sha256:620c1b0ea7dd70027dab7801",
+      "expectedBasenames": [
+        "25575835948_Momwell_Tempat_Mpasi_Kaca_3PCS_Wadah_Mpasi__Gaya1_POV_Storytelling",
+        "25575835948_Momwell_Tempat_Mpasi_Kaca_3PCS_Wadah_Mpasi__Gaya2_Racun_Shopee",
+        "25575835948_Momwell_Tempat_Mpasi_Kaca_3PCS_Wadah_Mpasi__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [
+          {
+            "relPath": "produk/photo_01.jpg",
+            "filename": "photo_01.jpg",
+            "sizeBytes": 742867
+          },
+          {
+            "relPath": "produk/photo_02.jpg",
+            "filename": "photo_02.jpg",
+            "sizeBytes": 72105
+          },
+          {
+            "relPath": "produk/photo_03.jpg",
+            "filename": "photo_03.jpg",
+            "sizeBytes": 222566
+          },
+          {
+            "relPath": "produk/photo_04.jpg",
+            "filename": "photo_04.jpg",
+            "sizeBytes": 278525
+          },
+          {
+            "relPath": "produk/photo_05.jpg",
+            "filename": "photo_05.jpg",
+            "sizeBytes": 247666
+          },
+          {
+            "relPath": "produk/photo_06.jpg",
+            "filename": "photo_06.jpg",
+            "sizeBytes": 13516
+          }
+        ],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 616670,
+            "durationSec": 8.64,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 2087518,
+            "durationSec": 23.04,
+            "width": 720,
+            "height": 720,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 421215,
+            "durationSec": 9.57,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 3890079,
+            "durationSec": 32.74,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 763451,
+            "durationSec": 7.11,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 483406,
+            "durationSec": 5.62,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 5068229,
+            "durationSec": 53.36,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 861226,
+            "durationSec": 8.13,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 6,
+          "productVideos": 0,
+          "reviewVideos": 8,
+          "total": 14
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\25575835948_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
       "itemId": "27596035114",
       "shopId": "9290698",
       "category": "kontainer_penyimpan_bubur_mpasi_kaca_ant",
@@ -2332,539 +2327,6 @@
       },
       "hasEnhancedScripts": true,
       "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\27913754692_scripts_enhanced.json",
-      "enhancedErrors": [],
-      "status": "pending",
-      "eligible": true
-    },
-    {
-      "itemId": "41201527879",
-      "shopId": "833025994",
-      "category": "kontainer_penyimpan_bubur_mpasi_kaca_ant",
-      "folderName": "41201527879_Momosee_Wadah_Mpasi_Bayi_Kaca_Glass_Food_Container_Taha",
-      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\kontainer_penyimpan_bubur_mpasi_kaca_ant\\41201527879_Momosee_Wadah_Mpasi_Bayi_Kaca_Glass_Food_Container_Taha",
-      "outputDir": "e:\\Affiliate Video Automation\\output\\kontainer_penyimpan_bubur_mpasi_kaca_ant\\41201527879_Momosee_Wadah_Mpasi_Bayi_Kaca_Glass_Food_Container_Taha",
-      "title": "Momosee Wadah Mpasi Bayi Kaca Glass Food Container Tahan Panas Anti Tumpah BPA Free 240ml CJ24",
-      "shortTitle": "Momosee_Wadah_Mpasi_Bayi_Kaca_Glass_Food",
-      "priceDisplay": "Rp31.581",
-      "soldCount": 2000,
-      "rating": 4.9,
-      "reviewCount": 472,
-      "productUrl": "https://shopee.co.id/Momosee-Wadah-Mpasi-Bayi-Kaca-Glass-Food-Container-Tahan-Panas-Anti-Tumpah-BPA-Free-240ml-CJ24-i.833025994.41201527879?extraParams=%7B%22display_model_id%22%3A260124593194%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-8224x-mkhyedprc7idb2",
-      "affiliateUrl": "",
-      "keywordTag": "kontainer penyimpan bubur mpasi kaca anti bocor",
-      "description": "Hi Momoseers\n\nSemua ready stock ya mommies! \n\n\n\n\nPraktis dan Aman untuk Nutrisi Si Kecil!\n\nMemperkenalkan solusi cerdas untuk menyimpan makanan pendamping ASI (MPASI) buah hati Anda. Dengan bahan Kaca yang tahan suhu panas dan BPA Free pilihan ideal untuk menjaga nutrisi dan kesegaran setiap suapannya.\n\n\n\n\nProduk sudah berlogo Momosee sehingga produk dijamin orisinil❤️\n\n\n\n\n✨Spesifikasi Produk\n\n- Bahan body: Kaca BPA Free, Penutup : Silikon Food Grade\n\n- Tahan suhu panas dan dingin, suhu panas maks 200°C dan suhu dingin -20°C\n\n- Kapasitas: Garis ukur menunjukkan 210ML (kapasitas maksimum 240ML)\n\n- Ukuran produk 6.8cm x 8cm (diameter wadah 8cm)\n\n- Warna Hijau, Pink dan Kuning\n\n\n\n\n✨Fitur Unggulan\n\n1. Terdapat garis ukur: Dapat menakar kapasitas dari MPASI yang akan disimpan.\n\n2. Material Aman dan Bebas BPA: Terbuat dari bahan Kaca food-grade berkualitas tinggi yang aman untuk bayi dan bebas dari BPA (Bisphenol-A)\n\n3. Ukuran yang Tepat untuk Bayi: Ukuran yang ideal untuk porsi makan bayi \n\n4. Kedap Udara dan Anti Tumpah: Wadah ini menjaga makanan tetap segar dan mencegah risiko tumpah saat dibawa bepergian.\n\n5. Aman untuk Freezer dan Microwave : Aman disimpan di dalam freezer dan juga aman digunakan di dalam microwave untuk menghangatkan makanan dengan praktis (pastikan untuk membuka tutup wadah saat menghangatkan).\n\n6. Mudah Dibersihkan: Desainnya yang sederhana memudahkan Anda membersihkan wadah secara menyeluruh setelah digunakan, baik dengan tangan maupun menggunakan mesin pencuci piring.\n\n\n\n\n✨Isi Kemasan （1set）\n\n1 Pcs wadah kotak makanan\n\n1 Pcs penutup kotak\n\n\n\n\nPERATURAN TOKO \n\n1. Mohon untuk merekam ketika proses bongkar saat paket baru diterima (unboxing). Untuk ajukan pengembalian harus ada video unboxing.\n\n2. Mohon pastikan pesanan sudah betul ketika check out, untuk warna silahkan pilih di variasi, jangan tulis di catatan, karena jika sudah check out tidak bisa ditukar lagi.\n\n\n\n\nThank You Momoseers, Happy Shopping!\n\n\n\n\n#penyimpananmakanmpasi #kotakmpasibayi #wadahmakananbayi #wadahmpasi #penyimpananmpasi #tempatwadahmpasi #mpasibayi #peralatanmpasi #perlengkapanmpasi #wadahkotakmpasi",
-      "sourceHash": "sha256:065a7a7ecf090557050ff005",
-      "expectedBasenames": [
-        "41201527879_Momosee_Wadah_Mpasi_Bayi_Kaca_Glass_Food__Gaya1_POV_Storytelling",
-        "41201527879_Momosee_Wadah_Mpasi_Bayi_Kaca_Glass_Food__Gaya2_Racun_Shopee",
-        "41201527879_Momosee_Wadah_Mpasi_Bayi_Kaca_Glass_Food__Gaya3_Listicle_3_Alasan"
-      ],
-      "media": {
-        "photos": [
-          {
-            "relPath": "produk/photo_01.jpg",
-            "filename": "photo_01.jpg",
-            "sizeBytes": 540720
-          },
-          {
-            "relPath": "produk/photo_02.jpg",
-            "filename": "photo_02.jpg",
-            "sizeBytes": 64203
-          },
-          {
-            "relPath": "produk/photo_03.jpg",
-            "filename": "photo_03.jpg",
-            "sizeBytes": 139425
-          },
-          {
-            "relPath": "produk/photo_04.jpg",
-            "filename": "photo_04.jpg",
-            "sizeBytes": 624645
-          },
-          {
-            "relPath": "produk/photo_05.jpg",
-            "filename": "photo_05.jpg",
-            "sizeBytes": 441692
-          }
-        ],
-        "productVideos": [],
-        "reviewVideos": [
-          {
-            "relPath": "review_videos/review_01.mp4",
-            "filename": "review_01.mp4",
-            "sizeBytes": 516353,
-            "durationSec": 4.83,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_02.mp4",
-            "filename": "review_02.mp4",
-            "sizeBytes": 1525680,
-            "durationSec": 24.04,
-            "width": 480,
-            "height": 848,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_03.mp4",
-            "filename": "review_03.mp4",
-            "sizeBytes": 1102876,
-            "durationSec": 11.87,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_04.mp4",
-            "filename": "review_04.mp4",
-            "sizeBytes": 418313,
-            "durationSec": 6.04,
-            "width": 360,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_05.mp4",
-            "filename": "review_05.mp4",
-            "sizeBytes": 363552,
-            "durationSec": 3.27,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_06.mp4",
-            "filename": "review_06.mp4",
-            "sizeBytes": 389812,
-            "durationSec": 4.28,
-            "width": 640,
-            "height": 1138,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_07.mp4",
-            "filename": "review_07.mp4",
-            "sizeBytes": 272158,
-            "durationSec": 3.74,
-            "width": 1138,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_08.mp4",
-            "filename": "review_08.mp4",
-            "sizeBytes": 281471,
-            "durationSec": 4.2,
-            "width": 360,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          }
-        ],
-        "counts": {
-          "photos": 5,
-          "productVideos": 0,
-          "reviewVideos": 8,
-          "total": 13
-        }
-      },
-      "hasEnhancedScripts": true,
-      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\41201527879_scripts_enhanced.json",
-      "enhancedErrors": [],
-      "status": "pending",
-      "eligible": true
-    },
-    {
-      "itemId": "7944232008",
-      "shopId": "105051125",
-      "category": "kontainer_penyimpan_bubur_mpasi_kaca_ant",
-      "folderName": "7944232008_Kotak_Kaca_MPASI_150ml_(isi_2buah)_&_370ml_HARGA_GROSIR",
-      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\kontainer_penyimpan_bubur_mpasi_kaca_ant\\7944232008_Kotak_Kaca_MPASI_150ml_(isi_2buah)_&_370ml_HARGA_GROSIR",
-      "outputDir": "e:\\Affiliate Video Automation\\output\\kontainer_penyimpan_bubur_mpasi_kaca_ant\\7944232008_Kotak_Kaca_MPASI_150ml_(isi_2buah)_&_370ml_HARGA_GROSIR",
-      "title": "Kotak Kaca MPASI 150ml (isi 2buah) & 370ml HARGA GROSIR Kotak Makan Bayi Food Container MPASI CIKI",
-      "shortTitle": "Kotak_Kaca_MPASI_150ml_370ml_HARGA_GROSIR",
-      "priceDisplay": "Rp50.100 - Rp66.300",
-      "soldCount": 7000,
-      "rating": 4.9,
-      "reviewCount": 2600,
-      "productUrl": "https://shopee.co.id/Kotak-Kaca-MPASI-150ml-(isi-2buah)-370ml-HARGA-GROSIR-Kotak-Makan-Bayi-Food-Container-MPASI-CIKI-i.105051125.7944232008?extraParams=%7B%22display_model_id%22%3A177648797851%2C%22model_selection_logic%22%3A3%7D&image_ids=6cffb219c94e41167615b65ce4319eb1",
-      "affiliateUrl": "",
-      "keywordTag": "kontainer penyimpan bubur mpasi kaca anti bocor",
-      "description": "Kotak Kaca MPASI 150ml 2in1 HARGA GROSIR (isi 2buah) Kotak Makan Kaca Bayi  Food Container MPASI CIKI \n\n\n\n\n- Untuk Mpasi dengan takaran / tanpa takaran bentuknya persegi panjang ya moms\n\n- WAJIB dipakaikan asuransi saat mau chekout prodak mpasi\n\n- Tersedia 2 size: 150ml (isi 2 kotak dalam 1 set) dn 370ml (isi 1 kotak dalam 1 set)\n\n- Untuk Size 150ml ada 4 pilihan: Warna Kuning, Warna Kuning dengan takaran ML, Warna Pink, Warna Biru\n\n- Bebas BPA\n\n- Food grade\n\n- Tahan panas, tidak mudah pecah/meleleh\n\n- Tidak mudah bocor/tumpah (lock)\n\n- Aman di tempatkan di oven / freezer / microwave (maks 400 derajat C)\n\n- Kedap udara sehingga menjaga makanan lebih tahan lama dan higienis\n\n- Mudah dibersihkan\n\n\n\n\nNOTE : Tulis WARNA/SIZE/MOTIF yg diinginkan dan alternatifnya pada bagian \"KETERANGAN\" saat checkout, apabila tidak di isi kami akan kirim random.\n\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n\nTIPS BELANJA! \n\n1. Untuk menghemat ongkos kirim anda bisa membeli beberapa produk sekaligus dengan ongkos kirim yang sama. Ongkir dihitung perkilo bukan perproduk. \n\nLihat semua produk kami di: https://shopee.co.id/babymaniashopid\n\n2. Barang sudah kami cek sebelum pengiriman, agar paket lebih aman dan tidak rusak selama di ekspedisi, diharapkan dapat menambahkan bubble wrap dengan mengklik link dibawah ini, karena kerusakan selama di ekspedisi diluar tanggung jawab kami\n\nhttps://shopee.co.id/Bubble-Wrap-Tambahan-i.105051125.1661178485\n\n\n\n\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\n\n\n\n\nMembeli = Setuju ( no complain) pecah atau rusak karena expedisi bukan tanggung jawab seller\n\n#perlengkapanbaby #tempatmakanbaby #kado\n\n\n\n\nKotak Kaca MPASI 150ml 2in1 dan 370ml Ciki HARGA GROSIR Kotak Makan Kaca Bayi Food Container MPASI\n\n\n\n\nKotak Kaca MPASI 150ml 2in1 dan 370ml Ciki HARGA GROSIR Kotak Makan Kaca Bayi Food Container MPASI\n\n\n\n\nKotak Kaca MPASI 150ml 2in1 dan 370ml Ciki HARGA GROSIR Kotak Makan Kaca Bayi Food Container MPASI",
-      "sourceHash": "sha256:418313789a552c306c31c7d3",
-      "expectedBasenames": [
-        "7944232008_Kotak_Kaca_MPASI_150ml_370ml_HARGA_GROSIR__Gaya1_POV_Storytelling",
-        "7944232008_Kotak_Kaca_MPASI_150ml_370ml_HARGA_GROSIR__Gaya2_Racun_Shopee",
-        "7944232008_Kotak_Kaca_MPASI_150ml_370ml_HARGA_GROSIR__Gaya3_Listicle_3_Alasan"
-      ],
-      "media": {
-        "photos": [
-          {
-            "relPath": "produk/photo_01.jpg",
-            "filename": "photo_01.jpg",
-            "sizeBytes": 153185
-          },
-          {
-            "relPath": "produk/photo_02.jpg",
-            "filename": "photo_02.jpg",
-            "sizeBytes": 68092
-          },
-          {
-            "relPath": "produk/photo_03.jpg",
-            "filename": "photo_03.jpg",
-            "sizeBytes": 83686
-          },
-          {
-            "relPath": "produk/photo_04.jpg",
-            "filename": "photo_04.jpg",
-            "sizeBytes": 92516
-          },
-          {
-            "relPath": "produk/photo_05.jpg",
-            "filename": "photo_05.jpg",
-            "sizeBytes": 93611
-          },
-          {
-            "relPath": "produk/photo_06.jpg",
-            "filename": "photo_06.jpg",
-            "sizeBytes": 13951
-          },
-          {
-            "relPath": "produk/photo_07.jpg",
-            "filename": "photo_07.jpg",
-            "sizeBytes": 164848
-          }
-        ],
-        "productVideos": [],
-        "reviewVideos": [
-          {
-            "relPath": "review_videos/review_01.mp4",
-            "filename": "review_01.mp4",
-            "sizeBytes": 1269477,
-            "durationSec": 10.64,
-            "width": 640,
-            "height": 1136,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_02.mp4",
-            "filename": "review_02.mp4",
-            "sizeBytes": 1826012,
-            "durationSec": 15.04,
-            "width": 720,
-            "height": 1276,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_03.mp4",
-            "filename": "review_03.mp4",
-            "sizeBytes": 1031649,
-            "durationSec": 13.44,
-            "width": 360,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_04.mp4",
-            "filename": "review_04.mp4",
-            "sizeBytes": 535239,
-            "durationSec": 10.28,
-            "width": 360,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_05.mp4",
-            "filename": "review_05.mp4",
-            "sizeBytes": 2122890,
-            "durationSec": 22.0,
-            "width": 544,
-            "height": 960,
-            "fps": 25.0,
-            "hasAudio": false
-          },
-          {
-            "relPath": "review_videos/review_06.mp4",
-            "filename": "review_06.mp4",
-            "sizeBytes": 371885,
-            "durationSec": 6.4,
-            "width": 540,
-            "height": 958,
-            "fps": 25.0,
-            "hasAudio": false
-          },
-          {
-            "relPath": "review_videos/review_07.mp4",
-            "filename": "review_07.mp4",
-            "sizeBytes": 1080085,
-            "durationSec": 13.59,
-            "width": 540,
-            "height": 958,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_08.mp4",
-            "filename": "review_08.mp4",
-            "sizeBytes": 1010042,
-            "durationSec": 12.64,
-            "width": 540,
-            "height": 960,
-            "fps": 25.0,
-            "hasAudio": true
-          }
-        ],
-        "counts": {
-          "photos": 7,
-          "productVideos": 0,
-          "reviewVideos": 8,
-          "total": 15
-        }
-      },
-      "hasEnhancedScripts": true,
-      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\7944232008_scripts_enhanced.json",
-      "enhancedErrors": [],
-      "status": "pending",
-      "eligible": true
-    },
-    {
-      "itemId": "10712836728",
-      "shopId": "42161107",
-      "category": "mainan_dapur_masak_masakan_mini_keluar_a",
-      "folderName": "10712836728_SPRAYING_KITCHEN_SET_TOYS_-_Mainan_Masak_Masakan_Dapur",
-      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\mainan_dapur_masak_masakan_mini_keluar_a\\10712836728_SPRAYING_KITCHEN_SET_TOYS_-_Mainan_Masak_Masakan_Dapur",
-      "outputDir": "e:\\Affiliate Video Automation\\output\\mainan_dapur_masak_masakan_mini_keluar_a\\10712836728_SPRAYING_KITCHEN_SET_TOYS_-_Mainan_Masak_Masakan_Dapur",
-      "title": "SPRAYING KITCHEN SET TOYS - Mainan Masak Masakan Dapur Anak Uap Steamer",
-      "shortTitle": "SPRAYING_KITCHEN_SET_TOYS_Mainan_Masak",
-      "priceDisplay": "Rp825.000",
-      "soldCount": 1000,
-      "rating": 4.9,
-      "reviewCount": 378,
-      "productUrl": "https://shopee.co.id/SPRAYING-KITCHEN-SET-TOYS-Mainan-Masak-Masakan-Dapur-Anak-Uap-Steamer-i.42161107.10712836728?extraParams=%7B%22display_model_id%22%3A310429734464%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-822ws-mmdei3928u0x0f",
-      "affiliateUrl": "",
-      "keywordTag": "mainan dapur masak masakan mini keluar air uap",
-      "description": "READY STOCK!! Untuk bungkus kertas kado silahkan masuk ke toko / chat seller\n\n\n\n\nNOTE : MOHON DENGAN SANGAT SANGAT !! VIDEO KAN PROSES UNBOXING DARI AWAL HINGGA AKHIR BARANG DI TERIMA \n\n(kalau- kalau ada komplain barang VIDEO SANGAT PENTING UNTUK DI JADIKAN BUKTI !! kalau tidak ada mohon maaf dengan sebesar-besar nya kami tidak dapat terima bentuk komplain! )\n\n\n\n\nDeskripsi :\n\nMainan Kitchen Set Kompor yang bisa keluar UAP (seperti kompor asli) , ada water tap yang dapat di pencet dan mengeluarkan air (seperti wastafel).\n\n(khusus tipe 65 pcs) terdapat steamer bisa untuk steam telur bisa berputar, \n\n(khusus tipe 88 pcs) terdapat steamer rice cooker yang dapat mengeluarkan uap, \n\nbanyak laci dan lemari seperti kulkas, oven, dan lemari lainnya (seperti digambar). Terdapat papan tulis menu untuk mencatat menu menu yang akan dimasak.\n\n\n\n\nMainan Kitchen Set ini terdiri dari  43 pcs, 65 pcs dan 88 pcs Peralatan Rumah Tangga , Terdiri dari peralatan dapur, panci, wajan, kompor, gelas, saus, piring, dan masih banyak lainnya. Terbuat dari bahan berkualitas, sehingga aman untuk dimainkan buah hati Anda.\n\n\n\n\nWarna uni-sex \n\nReady 3 tipe :\n\n- isi 43 pcs (NUDE)\n\n- isi 43 pcs (GREY)\n\n- isi 65 pcs (NUDE)\n\n- isi 65 pcs (GREY)\n\n- isi 88 pcs (NUDE)\n\n- isi 88 pcs (GREY)\n\n\n\n\nSpesifikasi :\n\n- Keran dapat mengeluarkan air\n\n- Termasuk buah buahan , teko-tekoan, alat makan, papan tulis,  dan berbagai macam barang sesuai dgn foto \n\n- Kompor bisa keluar uap (seperti kompor asli)\n\n- Banyak compartment yg bisa dibuka (kulkas, oven, lemari) jadi barang2 bisa disimpan di dalam biar tidak berantakan dan hilang kalau habis main.\n\n- Bisa mengeluarkan Suara dan lampu pada kompor\n\n- Terdapat Papan Menu yang di include dengan 2pcs kapur dan 1 penghapus\n\n- Menggunakan baterai 3buah baterai AA (tidak termasuk)\n\n- Tipe 65 (dapat aksesoris lebih banyak dr 43 dan terdapat special fitur : steam telor yang berputar- putar, dan lebih besar)\n\n- Tipe 88 (dapat aksesoris lebih banyak seperti : steam rice cooker, lemari lebih banyak, tong sampah dan storage beans beserta tempat untuk menanam tanaman)\n\n\n\n\nsize 43 acc\n\n- Ukuran kemasan : 37 x 17.3 x 52.5 cm\n\n- Ukuran Setelah Dirakit : 51.5 x 23.5 x 72 cm\n\n\n\n\nsize 65 acc \n\n- Ukuran Kemasan : 47 x 18.5 x 65cm\n\n- Ukuran Setelah Dirakit : 71 x 28.5 x 93.5cm\n\n\n\n\nsize 88 acc\n\n- ukuran kemasan : 47 x 20 x 60 cm\n\n- ukuran setelah di rakit : 71 x 28 x 93 cm\n\n\n\n\nBerat : 5.500gram\n\n\n\n\n**Jangan Lupa Bintang 5 nya",
-      "sourceHash": "sha256:3dab76362a33282cc9f03369",
-      "expectedBasenames": [
-        "10712836728_SPRAYING_KITCHEN_SET_TOYS_Mainan_Masak__Gaya1_POV_Storytelling",
-        "10712836728_SPRAYING_KITCHEN_SET_TOYS_Mainan_Masak__Gaya2_Racun_Shopee",
-        "10712836728_SPRAYING_KITCHEN_SET_TOYS_Mainan_Masak__Gaya3_Listicle_3_Alasan"
-      ],
-      "media": {
-        "photos": [
-          {
-            "relPath": "produk/photo_01.jpg",
-            "filename": "photo_01.jpg",
-            "sizeBytes": 696344
-          },
-          {
-            "relPath": "produk/photo_02.jpg",
-            "filename": "photo_02.jpg",
-            "sizeBytes": 49678
-          },
-          {
-            "relPath": "produk/photo_03.jpg",
-            "filename": "photo_03.jpg",
-            "sizeBytes": 643661
-          },
-          {
-            "relPath": "produk/photo_04.jpg",
-            "filename": "photo_04.jpg",
-            "sizeBytes": 575256
-          },
-          {
-            "relPath": "produk/photo_05.jpg",
-            "filename": "photo_05.jpg",
-            "sizeBytes": 680341
-          },
-          {
-            "relPath": "produk/photo_06.jpg",
-            "filename": "photo_06.jpg",
-            "sizeBytes": 48931
-          }
-        ],
-        "productVideos": [],
-        "reviewVideos": [
-          {
-            "relPath": "review_videos/review_01.mp4",
-            "filename": "review_01.mp4",
-            "sizeBytes": 5034875,
-            "durationSec": 57.28,
-            "width": 480,
-            "height": 856,
-            "fps": 25.0,
-            "hasAudio": true
-          }
-        ],
-        "counts": {
-          "photos": 6,
-          "productVideos": 0,
-          "reviewVideos": 1,
-          "total": 7
-        }
-      },
-      "hasEnhancedScripts": true,
-      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\10712836728_scripts_enhanced.json",
-      "enhancedErrors": [],
-      "status": "pending",
-      "eligible": true
-    },
-    {
-      "itemId": "21357751928",
-      "shopId": "160412227",
-      "category": "mainan_dapur_masak_masakan_mini_keluar_a",
-      "folderName": "21357751928_Mainan_Masak_Masakan_Anak_Perempuan_Raja_Koki_957_Kitch",
-      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\mainan_dapur_masak_masakan_mini_keluar_a\\21357751928_Mainan_Masak_Masakan_Anak_Perempuan_Raja_Koki_957_Kitch",
-      "outputDir": "e:\\Affiliate Video Automation\\output\\mainan_dapur_masak_masakan_mini_keluar_a\\21357751928_Mainan_Masak_Masakan_Anak_Perempuan_Raja_Koki_957_Kitch",
-      "title": "Mainan Masak Masakan Anak Perempuan Raja Koki 957 Kitchen Set Jumbo Lagu Dan Suara Masak By Sumbermainananak",
-      "shortTitle": "Mainan_Masak_Masakan_Anak_Perempuan_Raja",
-      "priceDisplay": "Rp326.000",
-      "soldCount": 8000,
-      "rating": 4.8,
-      "reviewCount": 3413,
-      "productUrl": "https://shopee.co.id/Mainan-Masak-Masakan-Anak-Perempuan-Raja-Koki-957-Kitchen-Set-Jumbo-Lagu-Dan-Suara-Masak-By-Sumbermainananak-i.160412227.21357751928?extraParams=%7B%22display_model_id%22%3A156099651424%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134201-22100-qfuaygppl5iv76",
-      "affiliateUrl": "",
-      "keywordTag": "mainan dapur masak masakan mini keluar air uap",
-      "description": "Halo, selamat datang di Sumber Mainan Anak!\n\nKami menyediakan berbagai macam mainan anak yang aman. Semua produk dibuat dari bahan berkualitas, sehingga kuat dan tahan lama. Didesain dengan detail, membuat Si Kecil bisa belajar sambil bermain. Bikin anak betah main bersama mainan dari Sumber Mainan Anak!\n\nHappy shopping!\n\n\n\n\nRaja Koki 957\n\nBikin main bersama Si Kecil semakin seru dengan Raja Koki 957! Desain dan warnanya yang menarik, bantu menstimulasi aktivitas anak.\n\n\n\n\nDetail produk\n\nUntuk usia 3-7 tahun\n\nDengan fitur suara kompor dan lagu anak-anak Indonesia\n\nLengkap dengan berbagai macam aksesoris buah dan sayuran\n\n\n\n\nKeunggulan\n\n- Free ongkir.\n\n- Diskon produk s/d 10%.\n\n- Mainan berkualitas SNI.\n\n- Harga mainan sangat bersaing karena toko kami adalah pemain grosir/partai.\n\n- Sudah lebih dari 10 tahun di bidang mainan anak-anak.\n\n\n\n\nDetail ukuran\n\nBerat 6 kg\n\nPanjang 86 cm\n\nLebar 28 cm\n\nTinggi 88 cm\n\n \n\nCatatan penjual\n\nJam operasional dan klaim:\n\n- Buka setiap hari, pukul 08:00-17:00 WIB.\n\n- Pengiriman paket ke kurir pukul 16:30 WIB.\n\n- CO sebelum jam 16:00 WIB akan dikirim di hari yang sama.\n\n- Komplain harus menyertakan video unboxing yang jelas.",
-      "sourceHash": "sha256:06f324ed63dbd8b157a24914",
-      "expectedBasenames": [
-        "21357751928_Mainan_Masak_Masakan_Anak_Perempuan_Raja__Gaya1_POV_Storytelling",
-        "21357751928_Mainan_Masak_Masakan_Anak_Perempuan_Raja__Gaya2_Racun_Shopee",
-        "21357751928_Mainan_Masak_Masakan_Anak_Perempuan_Raja__Gaya3_Listicle_3_Alasan"
-      ],
-      "media": {
-        "photos": [
-          {
-            "relPath": "produk/photo_01.jpg",
-            "filename": "photo_01.jpg",
-            "sizeBytes": 294722
-          },
-          {
-            "relPath": "produk/photo_02.jpg",
-            "filename": "photo_02.jpg",
-            "sizeBytes": 228620
-          },
-          {
-            "relPath": "produk/photo_03.jpg",
-            "filename": "photo_03.jpg",
-            "sizeBytes": 156597
-          },
-          {
-            "relPath": "produk/photo_04.jpg",
-            "filename": "photo_04.jpg",
-            "sizeBytes": 171161
-          },
-          {
-            "relPath": "produk/photo_05.jpg",
-            "filename": "photo_05.jpg",
-            "sizeBytes": 50927
-          }
-        ],
-        "productVideos": [],
-        "reviewVideos": [
-          {
-            "relPath": "review_videos/review_01.mp4",
-            "filename": "review_01.mp4",
-            "sizeBytes": 1133605,
-            "durationSec": 15.02,
-            "width": 360,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_02.mp4",
-            "filename": "review_02.mp4",
-            "sizeBytes": 129821,
-            "durationSec": 5.32,
-            "width": 360,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_03.mp4",
-            "filename": "review_03.mp4",
-            "sizeBytes": 2607533,
-            "durationSec": 13.33,
-            "width": 720,
-            "height": 1280,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_04.mp4",
-            "filename": "review_04.mp4",
-            "sizeBytes": 259898,
-            "durationSec": 7.8,
-            "width": 360,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_05.mp4",
-            "filename": "review_05.mp4",
-            "sizeBytes": 453015,
-            "durationSec": 6.32,
-            "width": 720,
-            "height": 1280,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_06.mp4",
-            "filename": "review_06.mp4",
-            "sizeBytes": 754756,
-            "durationSec": 13.67,
-            "width": 360,
-            "height": 644,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_07.mp4",
-            "filename": "review_07.mp4",
-            "sizeBytes": 321089,
-            "durationSec": 7.96,
-            "width": 360,
-            "height": 640,
-            "fps": 25.0,
-            "hasAudio": true
-          },
-          {
-            "relPath": "review_videos/review_08.mp4",
-            "filename": "review_08.mp4",
-            "sizeBytes": 490682,
-            "durationSec": 6.44,
-            "width": 720,
-            "height": 1280,
-            "fps": 25.0,
-            "hasAudio": true
-          }
-        ],
-        "counts": {
-          "photos": 5,
-          "productVideos": 0,
-          "reviewVideos": 8,
-          "total": 13
-        }
-      },
-      "hasEnhancedScripts": true,
-      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\21357751928_scripts_enhanced.json",
       "enhancedErrors": [],
       "status": "pending",
       "eligible": true
