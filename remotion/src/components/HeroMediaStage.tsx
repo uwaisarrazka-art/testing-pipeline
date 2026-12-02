@@ -45,10 +45,12 @@ function hexToRgba(hex: string, alpha: number): string {
 }
 
 /**
- * Computes exact framed card dimensions strictly honoring the user's crop ceiling:
- * - Portrait 9:16-like media: at most 4.5% total vertical crop (~2.25% top + 2.25% bottom),
- *   hard-clamped so crop NEVER exceeds 9% (always <= 10% max rule).
- * - 3:4, 1:1, and 16:9 media: strictly 0% crop (exact natural aspect ratio).
+ * Computes framed card dimensions matching the full title-bar width (`maxInnerW`)
+ * while honoring the user's crop ceiling:
+ * - Portrait 9:16-like media (`natAR <= 0.64`): fills `maxInnerW` (full title-bar width)
+ *   and extends downward into the lower canvas/Keranjang Kuning zone with 0% crop for
+ *   standard 9:16 and <= 9% vertical crop for ultra-tall clips.
+ * - 3:4, 1:1, and 16:9 media: strictly 0% crop at full `maxInnerW` (exact natural aspect ratio).
  */
 function computeAdaptiveFrameBox(
   mediaType: SegmentMediaKind,
@@ -64,13 +66,15 @@ function computeAdaptiveFrameBox(
       ? 9 / 16
       : 3 / 4;
 
-  // Portrait 9:16-like media: exact height fit + <= 4.5% width expansion (never > 9% crop)
+  const innerW = maxInnerW;
+  const exactH = Math.round(innerW / natAR);
+
+  // Portrait 9:16-like media: full title-bar width, 0% crop for 9:16, hard-clamped <= 9% crop if ultra-tall
   if (natAR <= 0.64) {
-    const innerH = maxInnerH;
-    const exactW = innerH * natAR;
-    const maxSafeW = Math.round(exactW * 1.09);
-    const preferredW = Math.round(exactW * 1.045);
-    const innerW = Math.min(maxInnerW, maxSafeW, Math.max(Math.round(exactW), preferredW));
+    const innerH =
+      exactH <= maxInnerH
+        ? exactH
+        : Math.min(exactH, Math.max(maxInnerH, Math.round(exactH * 0.91)));
     return {
       innerW,
       innerH,
@@ -78,16 +82,16 @@ function computeAdaptiveFrameBox(
     };
   }
 
-  // 3:4, 1:1, or landscape media: strictly 0% crop! Match natural aspect ratio cleanly
-  let innerW = maxInnerW;
-  let innerH = Math.round(innerW / natAR);
-  if (innerH > maxInnerH) {
-    innerH = maxInnerH;
-    innerW = Math.round(innerH * natAR);
+  // 3:4, 1:1, or landscape media: strictly 0% crop! Match natural aspect ratio at full title-bar width
+  let wideW = innerW;
+  let wideH = exactH;
+  if (wideH > maxInnerH) {
+    wideH = maxInnerH;
+    wideW = Math.round(wideH * natAR);
   }
   return {
-    innerW,
-    innerH,
+    innerW: wideW,
+    innerH: wideH,
     fitMode: 'contain',
   };
 }
@@ -378,8 +382,9 @@ const SingleSliceStage: React.FC<{
   const bezelPad = isStreet ? 9 : 10;
   const borderW = isStreet ? 4 : 2.5;
   const frameOverhead = (bezelPad + borderW) * 2;
+  const tallFrameTop = heroTop + 8;
   const maxInnerW = SAFE_ZONE.SAFE_WIDTH - frameOverhead;
-  const maxInnerH = Math.max(580, heroHeight - 16 - frameOverhead);
+  const maxInnerH = Math.max(580, SAFE_ZONE.HEIGHT - tallFrameTop - 18 - frameOverhead);
   const { innerW, innerH, fitMode } = computeAdaptiveFrameBox(
     slice.mediaType,
     slice.mediaWidth,
@@ -390,6 +395,7 @@ const SingleSliceStage: React.FC<{
 
   const outerW = innerW + frameOverhead;
   const outerH = innerH + frameOverhead;
+  const isTallFrame = outerH > heroHeight;
   const innerRadius = Math.max(10, frameRadius - bezelPad);
   const frameMode = (activeTheme.variantId + segmentIndex) % 3;
   const glossX = interpolate(frame % 120, [0, 56, 120], [-220, outerW + 220, outerW + 220]);
@@ -414,12 +420,12 @@ const SingleSliceStage: React.FC<{
       <div
         style={{
           position: 'absolute',
-          top: heroTop,
+          top: isTallFrame ? tallFrameTop : heroTop,
           left: 0,
           right: 0,
-          height: heroHeight,
+          height: isTallFrame ? outerH : heroHeight,
           display: 'flex',
-          alignItems: 'center',
+          alignItems: isTallFrame ? 'flex-start' : 'center',
           justifyContent: 'center',
           pointerEvents: 'none',
         }}
@@ -431,7 +437,7 @@ const SingleSliceStage: React.FC<{
             height: outerH,
             opacity,
             transform: `translate(${enterTx}px, ${enterTy + floatY}px) scale(${enterScale})`,
-            transformOrigin: 'center center',
+            transformOrigin: isTallFrame ? 'center top' : 'center center',
           }}
         >
           {/* Optional layered backing card for UGC depth variation */}
