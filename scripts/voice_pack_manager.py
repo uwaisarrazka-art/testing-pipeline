@@ -52,7 +52,7 @@ def _find_voice_sample(assets_dir: Path, explicit_voice: Path | None = None) -> 
     if not voices_dir.is_dir():
         raise FileNotFoundError(f"Voices directory not found: {voices_dir}")
 
-    preferred = ["Sample Suara.mp3", "ref.wav", "ref.mp3"]
+    preferred = ["ref_kore_trimmed.wav", "ref.wav", "Sample Suara.mp3", "ref.mp3"]
     for name in preferred:
         cand = voices_dir / name
         if cand.is_file():
