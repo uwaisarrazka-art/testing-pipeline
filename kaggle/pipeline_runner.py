@@ -25,9 +25,9 @@ from scripts.script_schema import format_description_txt, validate_enhanced_scri
 from scripts.shopee_manifest import build_video_sidecar, write_video_sidecar
 
 BGM_BY_STYLE = {
-    "gaya1_pov": ("assets/bgm/bgm_gaya1_lofi.mp3", 0.14),
-    "gaya2_racun": ("assets/bgm/bgm_gaya2_energetic.mp3", 0.16),
-    "gaya3_listicle": ("assets/bgm/bgm_gaya3_editorial.mp3", 0.14),
+    "gaya1_pov": ("assets/bgm/bgm_gaya1_lofi.mp3", 0.12),
+    "gaya2_racun": ("assets/bgm/bgm_gaya2_energetic.mp3", 0.14),
+    "gaya3_listicle": ("assets/bgm/bgm_gaya3_editorial.mp3", 0.12),
 }
 
 SFX_BY_STYLE_AND_ROLE = {
@@ -41,15 +41,48 @@ NUM_BACKDROP_VARIANTS = 6
 MAX_PHOTO_SEC = 3.0
 
 
-def _partition_for_style(items: list[dict[str, Any]], style_idx: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def _prepare_boosted_vo(src_vo: Path, dst_vo: Path) -> None:
+    """Master VO to loud, clear broadcast level (-11.5 LUFS, TP=-1.0dB) with zero duration drift."""
+    dst_vo.parent.mkdir(parents=True, exist_ok=True)
+    ext = dst_vo.suffix.lower()
+    codec_args = ["-c:a", "libmp3lame", "-q:a", "2"] if ext == ".mp3" else ["-c:a", "pcm_s16le"]
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "quiet",
+        "-i",
+        str(src_vo),
+        "-af",
+        "loudnorm=I=-11.5:TP=-1.0:LRA=7",
+        "-ar",
+        "44100",
+        *codec_args,
+        str(dst_vo),
+    ]
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if res.returncode == 0 and dst_vo.is_file() and dst_vo.stat().st_size > 1000:
+            return
+    except Exception:
+        pass
+    shutil.copy2(src_vo, dst_vo)
+
+
+def _partition_for_style(
+    items: list[dict[str, Any]],
+    style_idx: int,
+    start_offset: int = 0,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Deterministically partition items modulo-3 so each style owns an exclusive primary slice."""
     n = len(items)
-    primary = [items[i] for i in range(n) if i % 3 == style_idx]
+    target = (style_idx - start_offset) % 3
+    primary = [items[i] for i in range(n) if i % 3 == target]
     overflow = [
         items[i]
         for offset in (1, 2)
         for i in range(n)
-        if i % 3 == (style_idx + offset) % 3
+        if i % 3 == (target + offset) % 3
     ]
     return primary, overflow
 
@@ -59,9 +92,12 @@ def _build_style_media_pools(
     style_idx: int,
 ) -> dict[str, list[dict[str, Any]]]:
     """Build style-specific primary and overflow media pools for cross-style clip diversity."""
-    rev_p, rev_o = _partition_for_style(prepared.get("reviewVideos", []), style_idx)
-    prod_p, prod_o = _partition_for_style(prepared.get("productVideos", []), style_idx)
-    ph_p, ph_o = _partition_for_style(prepared.get("photos", []), style_idx)
+    revs = prepared.get("reviewVideos", [])
+    prods = prepared.get("productVideos", [])
+    photos = prepared.get("photos", [])
+    rev_p, rev_o = _partition_for_style(revs, style_idx, start_offset=0)
+    prod_p, prod_o = _partition_for_style(prods, style_idx, start_offset=len(revs) % 3)
+    ph_p, ph_o = _partition_for_style(photos, style_idx, start_offset=0)
     return {
         "review_primary": rev_p,
         "review_overflow": rev_o,
@@ -78,7 +114,7 @@ def _pick_from_pool_chain(
     exclude_rel: str | None = None,
     rotate_offset: int = 0,
 ) -> dict[str, Any] | None:
-    """Pick first unused entry across ordered pool_chain, falling back cleanly if all used."""
+    """Pick first unused entry across ordered pool_chain, rotating cleanly if all used."""
     for pool in pool_chain:
         for cand in pool:
             rel = cand.get("relPath", "")
@@ -95,6 +131,29 @@ def _pick_from_pool_chain(
                 return cand
         return pool[start]
     return None
+
+
+def _pick_primary_then_overflow(
+    primary_pools: list[list[dict[str, Any]]],
+    overflow_pools: list[list[dict[str, Any]]],
+    used_rel_paths: set[str],
+    exclude_rel: str | None = None,
+    rotate_offset: int = 0,
+) -> dict[str, Any] | None:
+    """Use only this style's primary pools when non-empty; fall back to overflow only when primary is empty."""
+    if any(bool(p) for p in primary_pools):
+        return _pick_from_pool_chain(
+            primary_pools,
+            used_rel_paths,
+            exclude_rel=exclude_rel,
+            rotate_offset=rotate_offset,
+        )
+    return _pick_from_pool_chain(
+        overflow_pools,
+        used_rel_paths,
+        exclude_rel=exclude_rel,
+        rotate_offset=rotate_offset,
+    )
 
 
 def _entry_to_slice(entry: dict[str, Any], item_id: str, duration_frames: int) -> dict[str, Any]:
@@ -115,9 +174,11 @@ def _build_segment_media_timeline(
     item_id: str,
     used_rel_paths: set[str],
     seg_idx: int = 0,
+    style_idx: int = 0,
+    last_rel_path: str | None = None,
     media_hint: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Build segment media timeline enforcing <= MAX_PHOTO_SEC per photo slice."""
+    """Build segment media timeline keeping each style on unique videos (overflow fallback only if empty)."""
     max_photo_frames = max(30, int(round(MAX_PHOTO_SEC * fps)))
     all_pools_order = [
         style_pools["photos_primary"],
@@ -139,43 +200,49 @@ def _build_segment_media_timeline(
                 break
 
     if primary is None:
+        rot = style_idx + seg_idx
         if preferred == "product_video":
-            chain = [
-                style_pools["prod_primary"],
-                style_pools["review_primary"],
-                style_pools["prod_overflow"],
-                style_pools["review_overflow"],
-                style_pools["photos_primary"],
-                style_pools["photos_overflow"],
-            ]
-        elif preferred == "review" or preferred == "split":
-            chain = [
-                style_pools["review_primary"],
-                style_pools["prod_primary"],
-                style_pools["review_overflow"],
-                style_pools["prod_overflow"],
-                style_pools["photos_primary"],
-                style_pools["photos_overflow"],
-            ]
+            primary = _pick_primary_then_overflow(
+                [style_pools["prod_primary"], style_pools["review_primary"]],
+                [style_pools["prod_overflow"], style_pools["review_overflow"]],
+                used_rel_paths,
+                exclude_rel=last_rel_path,
+                rotate_offset=rot,
+            ) or _pick_primary_then_overflow(
+                [style_pools["photos_primary"]],
+                [style_pools["photos_overflow"]],
+                used_rel_paths,
+                exclude_rel=last_rel_path,
+                rotate_offset=rot,
+            )
         elif preferred == "photo":
-            chain = [
-                style_pools["photos_primary"],
-                style_pools["photos_overflow"],
-                style_pools["review_primary"],
-                style_pools["prod_primary"],
-                style_pools["review_overflow"],
-                style_pools["prod_overflow"],
-            ]
+            primary = _pick_primary_then_overflow(
+                [style_pools["photos_primary"]],
+                [style_pools["photos_overflow"]],
+                used_rel_paths,
+                exclude_rel=last_rel_path,
+                rotate_offset=rot,
+            ) or _pick_primary_then_overflow(
+                [style_pools["review_primary"], style_pools["prod_primary"]],
+                [style_pools["review_overflow"], style_pools["prod_overflow"]],
+                used_rel_paths,
+                exclude_rel=last_rel_path,
+                rotate_offset=rot,
+            )
         else:
-            chain = [
-                style_pools["review_primary"],
-                style_pools["prod_primary"],
-                style_pools["photos_primary"],
-                style_pools["review_overflow"],
-                style_pools["prod_overflow"],
-                style_pools["photos_overflow"],
-            ]
-        primary = _pick_from_pool_chain(chain, used_rel_paths, rotate_offset=seg_idx)
+            primary = _pick_primary_then_overflow(
+                [style_pools["review_primary"], style_pools["prod_primary"]],
+                [style_pools["review_overflow"], style_pools["prod_overflow"]],
+                used_rel_paths,
+                exclude_rel=last_rel_path,
+                rotate_offset=rot,
+            ) or _pick_primary_then_overflow(
+                [style_pools["photos_primary"]],
+                [style_pools["photos_overflow"]],
+                used_rel_paths,
+                exclude_rel=last_rel_path,
+                rotate_offset=rot,
+            )
 
     if primary is None:
         return [
@@ -199,13 +266,13 @@ def _build_segment_media_timeline(
     rem = seg_dur_frames - first_dur
     timeline = [_entry_to_slice(primary, item_id, first_dur)]
 
-    video_chain = [
-        style_pools["review_primary"],
-        style_pools["prod_primary"],
-        style_pools["review_overflow"],
-        style_pools["prod_overflow"],
-    ]
-    sub_vid = _pick_from_pool_chain(video_chain, used_rel_paths, rotate_offset=seg_idx + 1)
+    sub_vid = _pick_primary_then_overflow(
+        [style_pools["review_primary"], style_pools["prod_primary"]],
+        [style_pools["review_overflow"], style_pools["prod_overflow"]],
+        used_rel_paths,
+        exclude_rel=last_rel_path,
+        rotate_offset=style_idx + seg_idx + 1,
+    )
     if sub_vid is not None:
         used_rel_paths.add(sub_vid["relPath"])
         timeline.append(_entry_to_slice(sub_vid, item_id, rem))
@@ -214,12 +281,16 @@ def _build_segment_media_timeline(
     # Photo-only product fallback: split remainder into balanced <= max_photo_frames slices
     k = max(1, math.ceil(rem / max_photo_frames))
     base, extra = divmod(rem, k)
-    photo_chain = [style_pools["photos_primary"], style_pools["photos_overflow"]]
+    photo_chain = (
+        [style_pools["photos_primary"]]
+        if len(style_pools["photos_primary"]) >= 2
+        else [style_pools["photos_primary"], style_pools["photos_overflow"]]
+    )
     prev_rel = primary["relPath"]
     for i in range(k):
         chunk_dur = base + (1 if i < extra else 0)
         next_ph = _pick_from_pool_chain(
-            photo_chain, used_rel_paths, exclude_rel=prev_rel, rotate_offset=seg_idx + i + 1
+            photo_chain, used_rel_paths, exclude_rel=prev_rel, rotate_offset=style_idx + seg_idx + i + 1
         )
         chosen = next_ph or primary
         used_rel_paths.add(chosen["relPath"])
@@ -587,7 +658,7 @@ def run_pipeline(
                 src_vo = pack_root / vo_filename
                 if not src_vo.is_file():
                     raise FileNotFoundError(f"Pre-generated VO missing: {src_vo}")
-                shutil.copy2(src_vo, job_public_dir / vo_filename)
+                _prepare_boosted_vo(src_vo, job_public_dir / vo_filename)
                 vo_public_rel = f"jobs/{item_id}/{vo_filename}"
                 vo_res = {
                     "durationSec": st_voice["durationSec"],
@@ -611,6 +682,7 @@ def run_pipeline(
             orig_segs = style_obj.get("narrationSegments", [])
             remotion_segments: list[dict[str, Any]] = []
             used_rel_paths: set[str] = set()
+            last_rel_path: str | None = None
             for seg_idx, seg in enumerate(vo_res["segments"]):
                 hint = orig_segs[seg_idx].get("mediaHint") if seg_idx < len(orig_segs) else None
                 timeline = _build_segment_media_timeline(
@@ -621,8 +693,13 @@ def run_pipeline(
                     item_id=item_id,
                     used_rel_paths=used_rel_paths,
                     seg_idx=seg_idx,
+                    style_idx=s_idx,
+                    last_rel_path=last_rel_path,
                     media_hint=hint,
                 )
+                last_src = timeline[-1].get("mediaSrc", "") if timeline else ""
+                if "/media/" in last_src:
+                    last_rel_path = last_src.split("/media/", 1)[1]
                 first_slice = timeline[0]
                 seg_payload: dict[str, Any] = {
                     "id": seg["id"],
@@ -640,7 +717,7 @@ def run_pipeline(
                 }
                 remotion_segments.append(seg_payload)
 
-            bgm_src, bgm_vol = BGM_BY_STYLE.get(style_id, ("assets/bgm/bgm_gaya1_lofi.mp3", 0.14))
+            bgm_src, bgm_vol = BGM_BY_STYLE.get(style_id, ("assets/bgm/bgm_gaya1_lofi.mp3", 0.12))
             props_payload = {
                 "itemId": item_id,
                 "styleId": style_id,

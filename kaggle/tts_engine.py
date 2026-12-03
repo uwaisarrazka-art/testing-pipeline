@@ -97,7 +97,7 @@ def _concat_wavs_with_gaps(
             else:
                 out_wf.writeframes(tail_samples)
 
-    # Loudness normalization (-15 LUFS) to stereo 44.1kHz WAV
+    # Loudness normalization (-11.5 LUFS) to stereo 44.1kHz WAV
     res = subprocess.run(
         [
             "ffmpeg",
@@ -105,7 +105,7 @@ def _concat_wavs_with_gaps(
             "-i",
             str(raw_concat),
             "-af",
-            "loudnorm=I=-15:TP=-1.5:LRA=11",
+            "loudnorm=I=-11.5:TP=-1.0:LRA=7",
             "-ac",
             "2",
             "-ar",

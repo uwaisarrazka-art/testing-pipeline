@@ -2,10 +2,13 @@
 
 Strict invariants for all work inside this repository.
 
-## 1. Default Reference Voice & F5-TTS Safety
-- Default reference voice: `assets/voices/Sample Suara.mp3` (~9.44s Indonesian female conversational sample, previous Botol Minum reference backed up as `Sample Suara_old_backup.mp3`/`.txt`), paired with its exact transcript in `assets/voices/Sample Suara.txt` (`Halo Bu, ini aku. Ibu lagi sibuk nggak? Aku telpon sebentar aja, soalnya tadi Ibu bilang meteran listrik di rumah bunyi terus kan?`).
-- NEVER apply `silenceremove` with `stop_periods=1` (or aggressive mid-clip silence cuts) to `ref_audio` — it truncates multi-sentence references, causing 2x speech speed and reference-text leaks. Only use `highpass=f=70,loudnorm=I=-18:TP=-2:LRA=9` on `ref_audio`, and use the `areverse` start/end-only trim on generated segments.
-- Recommended F5-TTS base speeds: `gaya1_pov: 1.02`, `gaya2_racun: 1.08`, `gaya3_listicle: 1.04` (`nfe_step=40`, `cfg_strength=2.2`).
+## 1. Permanent OmniTTS Engine (Audio Kore) & Loudness Standard
+- **Permanent TTS Workflow (No Colab / Kaggle TTS):** All new voiceover generation MUST use the **OmniTTS Engine** MCP (`omni-tts` → `tts_batch_live_vo` with `site="aistudio_live"`, `voice="Kore"`, `capture_mode="hybrid"`, `output_format="mp3"`, or `tts_speak` with `voice="Kore"`).
+- Batch export/import commands:
+  1. Export clean per-style `.txt` scripts: `python scripts/voice_pack_manager.py export-omnitts --all-pending --limit 15`
+  2. Synthesize via `omni-tts` MCP `tts_batch_live_vo` into the printed `output_dir`
+  3. Master, align (`faster-whisper` local), and validate: `python scripts/voice_pack_manager.py import-omnitts "<output_dir>"`
+- **Audio Kore Loudness & Trim Invariant:** Always master Audio Kore voiceovers to **`loudnorm=I=-11.5:TP=-1.0:LRA=7`** (`compressor makeup=1.8`, `BGM_BY_STYLE = 0.12 / 0.14 / 0.12`) in both `scripts/omnitts_voice.py` and `kaggle/pipeline_runner.py` (`_prepare_boosted_vo`). NEVER apply `silenceremove` with `stop_periods=1` (or mid-clip silence cuts); only use the `areverse` start/end-only trim (`KORE_SILENCE_TRIM`) + `0.45s` tail padding (`apad`).
 
 ## 2. Mandatory Pre-Render Audio QA Gate
 - NEVER run `github_runner.py stage` or push a render batch before completing BOTH checks on newly imported voice packs:
@@ -17,8 +20,8 @@ Strict invariants for all work inside this repository.
 - For all new **`antigravity_bespoke_v4`** batches:
   - Generate Fact Briefs & rotated 8-angle assignments first with `python scripts/script_brief_builder.py --limit 15`.
   - Enforce ZERO non-acronym ALL-CAPS tokens (`>= 3` letters not in `TTS_ALLOWED_ACRONYMS`), ZERO glued tokens `> 16` letters, and ZERO self-repeated 5-gram clauses inside any segment.
-  - Enforce Batch Diversity Gate (`scripts/script_diversity.py`, auto-run during `voice_pack_manager.py export`): `0` duplicate hooks, `0` duplicate style CTAs, `0` banned legacy clichés, and pairwise 3-gram Jaccard similarity `< 25%` within the same category.
-- Always validate with `validate_enhanced_scripts(payload, strict_tts=True)` and keep `scripts/tts_normalizer.py` synchronized with both `colab/generate_voice_f5tts.ipynb` and `kaggle/generate_voice_f5tts_kaggle.ipynb`.
+  - Enforce Batch Diversity Gate (`scripts/script_diversity.py`, auto-run during `voice_pack_manager.py export-omnitts`): `0` duplicate hooks, `0` duplicate style CTAs, `0` banned legacy clichés, and pairwise 3-gram Jaccard similarity `< 25%` within the same category.
+- Always validate with `validate_enhanced_scripts(payload, strict_tts=True)` and normalize via `scripts/tts_normalizer.py` before OmniTTS export (`scripts/omnitts_voice.py`).
 
 ## 4. Visual Engine v5 Invariants (3 Distinct Style Identities & Media Quality)
 - **3 Distinct Visual Identities & Accents:**
@@ -27,8 +30,8 @@ Strict invariants for all work inside this repository.
   - `gaya3_listicle` (`Style3EditorialListicle`): **Modern Editorial Magazine** — `Space Grotesk` (`500`/`700`), crisp off-white canvas (`#F7F8FA`), deep navy (`#0F1D3A`), emerald (`#00A878`) & teal (`#0EA5A4`), architectural hairline borders (`2px`), `01/03` progress header & subtle grid backdrops.
 - **Max 3.0s Photo Rule (`MAX_PHOTO_SEC = 3.0`):** No static photo slice may exceed `3.0s` (`90 frames` at 30fps). Longer segments starting with a photo automatically sub-cut via `mediaTimeline` into a video clip (priority) or distinct subsequent photos (`<= 90 frames` each).
 - **Minimum Resolution Filter (Soft Fallback):** Reject corrupted/dark media and enforce `min_short_side >= 540px` for videos and `>= 600px` for photos; if `0` videos/photos pass on a product, fall back to the highest-resolution clips/photos available with a logged warning.
-- **All-Good-Video Utilization & Cross-Style Disjoint Partitioning:** Keep **all** passing portrait review videos (no `max_selected=5` cap; landscape held in reserve when portrait `< 3`), slice long clips (`>= 18s` / `>= 28s`) into non-overlapping windows, interleave by window, and partition modulo-3 across `gaya1_pov`, `gaya2_racun`, and `gaya3_listicle`.
-- **Strict Zero / Minimal Crop & Shopee 20:9 Safe-Zone Rule:** default `100% framed` (`layoutMode="framed"` unless explicitly overridden) with varied themed bezels/drop-shadows and 6 distinct color palettes per style (`backdropVariant` 0..5); keep hero product media large and uncropped (`0%` crop on 3:4/1:1/16:9 media, hard-clamped `<= 4.5%` preferred and **never > 10%** total crop on framed 9:16 videos; never use destructive dual-split strips or video zoom); keep all headers, hero frames, callouts, CTAs, and subtitles strictly inside `SAFE_ZONE` (`remotion/src/components/SafeZone.tsx`: `LEFT=110`, `TOP=180`, `CAPTION_BOTTOM=500`, `RIGHT_LOWER=190`) so nothing is clipped on 20:9/21:9 screens or covered by Keranjang Kuning.
+- **All-Good-Video Utilization & Unique Video per Style (Overflow Fallback Only If Empty):** Keep **all** passing portrait review videos (no `max_selected=5` cap; landscape held in reserve when portrait `< 3`), slice long clips (`>= 18s` / `>= 28s`) into non-overlapping windows, interleave by window, and partition modulo-3 across `gaya1_pov`, `gaya2_racun`, and `gaya3_listicle` (with `productVideos` offset by `len(reviewVideos) % 3`). Each style MUST stay strictly within its own `primary` video quota (`review_primary` / `prod_primary`) across all segments & photo `>3s` sub-cuts so all 3 rendered videos remain unique; fall back to `overflow` ("jatah video lain") ONLY when a style's own `primary` video pool is empty (`< 3` videos total on the product).
+- **Full Title-Bar-Width Framed Hero & Fixed Subtitle Position:** Default `100% framed` (`layoutMode="framed"`) with `outerW = SAFE_ZONE.SAFE_WIDTH` (`860px`, exact width of the top title bar) and 6 distinct color palettes per style (`backdropVariant` 0..5); tall portrait `9:16` frames (`outerH > HERO_HEIGHT`) anchor cleanly below the title bar (`tallFrameTop = HERO_TOP + 8 = 388px`) with **0% crop** on standard `9:16` (max `<= 9%` if ultra-tall) and extend downward into the bottom Keranjang Kuning / Shopee title area (`y <= 1905px`), while subtitles remain fixed at `SAFE_ZONE.CAPTION_BOTTOM = 500` (`zIndex: 45`) on top of the video. Keep top headers, horizontal width (`LEFT=110`, `RIGHT=110`), callouts, and CTAs strictly inside `SAFE_ZONE`.
 
 ## 5. Git & GitHub Actions Push Rules
 - Before pushing large `gh_job/` render commits on Windows, always use:

@@ -318,12 +318,58 @@ def cmd_status(cfg: dict[str, Any], args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export_omnitts(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    from scripts.omnitts_voice import export_omnitts_jobs
+
+    export_omnitts_jobs(
+        cfg,
+        product_id=args.product,
+        all_pending=bool(args.all_pending),
+        limit=args.limit,
+        force_voices=bool(args.force_voices),
+        allow_diversity_warnings=bool(args.allow_diversity_warnings),
+        out_dir=args.out_dir,
+        voice=args.voice_name,
+        site=args.site,
+    )
+    return 0
+
+
+def cmd_import_omnitts(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    from scripts.omnitts_voice import import_omnitts_outputs
+
+    import_omnitts_outputs(
+        cfg,
+        Path(args.source),
+        whisper_model_name=args.whisper_model,
+        use_whisper=not bool(args.no_whisper),
+        trim_silence=not bool(args.no_trim),
+    )
+    return 0
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Manage Google Colab F5-TTS-Indo voice packs.")
+    parser = argparse.ArgumentParser(description="Manage OmniTTS Engine (Kore) and legacy voice packs.")
     parser.add_argument("--config", type=Path, default=None, help="Path to config.json")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_exp = sub.add_parser("export", help="Export scripts + voice sample zip for Google Colab")
+    p_oe = sub.add_parser("export-omnitts", help="Export per-style .txt scripts for OmniTTS Engine (Kore)")
+    p_oe.add_argument("--product", type=str, default=None, help="Target itemId")
+    p_oe.add_argument("--all-pending", action="store_true", help="Export all eligible pending products")
+    p_oe.add_argument("--limit", type=int, default=None, help="Optional max products per wave (e.g. 10 or 15)")
+    p_oe.add_argument("--force-voices", action="store_true", help="Include products that already have validated voice packs")
+    p_oe.add_argument("--allow-diversity-warnings", action="store_true", help="Bypass v4 batch diversity gate (debug only)")
+    p_oe.add_argument("--out-dir", type=Path, default=None, help="Optional custom output directory for .txt scripts")
+    p_oe.add_argument("--voice-name", type=str, default="Kore", help="OmniTTS voice name (default: Kore)")
+    p_oe.add_argument("--site", type=str, default="aistudio_live", help="OmniTTS Live site (aistudio_live or gemini_web)")
+
+    p_oi = sub.add_parser("import-omnitts", help="Master (-11.5 LUFS), align with Whisper, and import OmniTTS audio folder")
+    p_oi.add_argument("source", type=str, help="Path to OmniTTS output folder containing <itemId>__<styleId>.mp3")
+    p_oi.add_argument("--whisper-model", type=str, default="small", help="faster-whisper model size (default: small)")
+    p_oi.add_argument("--no-whisper", action="store_true", help="Use proportional alignment instead of Whisper")
+    p_oi.add_argument("--no-trim", action="store_true", help="Skip start/end silence trim")
+
+    p_exp = sub.add_parser("export", help="Legacy: export scripts + voice sample zip for Colab")
     p_exp.add_argument("--product", type=str, default=None, help="Target itemId")
     p_exp.add_argument("--all-pending", action="store_true", help="Bundle eligible pending products into one batch zip")
     p_exp.add_argument("--limit", type=int, default=None, help="Optional max products per wave (e.g. 10 or 15)")
@@ -331,7 +377,7 @@ def main() -> int:
     p_exp.add_argument("--allow-diversity-warnings", action="store_true", help="Bypass v4 batch diversity gate (debug only)")
     p_exp.add_argument("--voice", type=Path, default=None, help="Explicit path to reference voice audio")
 
-    p_imp = sub.add_parser("import", help="Import finished voice_pack zip (single or batch) from Google Colab")
+    p_imp = sub.add_parser("import", help="Import finished voice_pack zip or folder")
     p_imp.add_argument("source", type=str, help="Path to voice_pack_*.zip or extracted folder")
 
     sub.add_parser("status", help="Show pending scripts vs validated voice packs")
@@ -339,6 +385,10 @@ def main() -> int:
     args = parser.parse_args()
     cfg = load_config(args.config)
 
+    if args.command == "export-omnitts":
+        return cmd_export_omnitts(cfg, args)
+    if args.command == "import-omnitts":
+        return cmd_import_omnitts(cfg, args)
     if args.command == "export":
         return cmd_export(cfg, args)
     if args.command == "import":

@@ -1208,6 +1208,186 @@ def test_anti_duplicate_physical_in_accounts_dir() -> None:
     print("PASS: test_anti_duplicate_physical_in_accounts_dir")
 
 
+def test_unique_video_per_style_and_fallback() -> None:
+    from kaggle.pipeline_runner import _build_segment_media_timeline, _build_style_media_pools
+
+    def _collect_videos_for_all_styles(prepared: dict) -> list[set[str]]:
+        prefs = ["review", "review", "photo", "review", "review"]
+        out: list[set[str]] = []
+        for s_idx in range(3):
+            pools = _build_style_media_pools(prepared, s_idx)
+            used: set[str] = set()
+            last_rel: str | None = None
+            vids: set[str] = set()
+            for seg_idx, pref in enumerate(prefs):
+                tl = _build_segment_media_timeline(
+                    style_pools=pools,
+                    preferred=pref,
+                    seg_dur_frames=180,
+                    fps=30,
+                    item_id="t1",
+                    used_rel_paths=used,
+                    seg_idx=seg_idx,
+                    style_idx=s_idx,
+                    last_rel_path=last_rel,
+                )
+                for sl in tl:
+                    if sl["mediaType"] == "video":
+                        vids.add(sl["mediaSrc"])
+                if tl and "/media/" in tl[-1]["mediaSrc"]:
+                    last_rel = tl[-1]["mediaSrc"].split("/media/", 1)[1]
+            out.append(vids)
+        return out
+
+    # Case 1: 3 review videos + 3 photos -> each style MUST use only its own unique video across all 5 segments
+    prep_3 = {
+        "reviewVideos": [
+            {"relPath": f"rv_{i:02d}.mp4", "mediaType": "video", "width": 720, "height": 1280}
+            for i in range(1, 4)
+        ],
+        "productVideos": [],
+        "photos": [
+            {"relPath": f"ph_{i:02d}.jpg", "mediaType": "image", "width": 1000, "height": 1000}
+            for i in range(1, 4)
+        ],
+    }
+    v3 = _collect_videos_for_all_styles(prep_3)
+    assert all(len(s) == 1 for s in v3), f"Expected 1 exclusive video per style, got {v3}"
+    assert v3[0].isdisjoint(v3[1]) and v3[1].isdisjoint(v3[2]) and v3[0].isdisjoint(v3[2]), f"Overlap in 3-video case: {v3}"
+
+    # Case 2: 2 review videos + 1 product video -> all 3 styles still get disjoint videos (offset rotation)
+    prep_2r_1p = {
+        "reviewVideos": [
+            {"relPath": "rv_01.mp4", "mediaType": "video", "width": 720, "height": 1280},
+            {"relPath": "rv_02.mp4", "mediaType": "video", "width": 720, "height": 1280},
+        ],
+        "productVideos": [
+            {"relPath": "pv_01.mp4", "mediaType": "video", "width": 720, "height": 1280},
+        ],
+        "photos": [],
+    }
+    v_mix = _collect_videos_for_all_styles(prep_2r_1p)
+    assert all(len(s) == 1 for s in v_mix), f"Expected 1 exclusive video per style, got {v_mix}"
+    assert v_mix[0].isdisjoint(v_mix[1]) and v_mix[1].isdisjoint(v_mix[2]) and v_mix[0].isdisjoint(v_mix[2]), f"Overlap in 2r+1p case: {v_mix}"
+
+    # Case 3: Only 2 videos total -> Style 0 & 1 stay unique; Style 2 falls back to overflow quota
+    prep_2 = {
+        "reviewVideos": [
+            {"relPath": "rv_01.mp4", "mediaType": "video", "width": 720, "height": 1280},
+            {"relPath": "rv_02.mp4", "mediaType": "video", "width": 720, "height": 1280},
+        ],
+        "productVideos": [],
+        "photos": [],
+    }
+    v2 = _collect_videos_for_all_styles(prep_2)
+    assert v2[0] == {"jobs/t1/media/rv_01.mp4"}
+    assert v2[1] == {"jobs/t1/media/rv_02.mp4"}
+    assert len(v2[2]) >= 1 and v2[2].issubset({"jobs/t1/media/rv_01.mp4", "jobs/t1/media/rv_02.mp4"})
+    print("PASS: test_unique_video_per_style_and_fallback")
+
+
+def test_vo_loudness_boost() -> None:
+    import re
+    import subprocess
+    from kaggle.pipeline_runner import _prepare_boosted_vo
+
+    sample_vo = PROJECT_ROOT / "state" / "voices" / "10368774456" / "vo_gaya1_pov.mp3"
+    if not sample_vo.is_file():
+        print("SKIP: test_vo_loudness_boost (sample_vo not present)")
+        return
+
+    def _mean_db(path: Path) -> float:
+        res = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "NUL" if sys.platform == "win32" else "/dev/null"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        m = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", res.stderr)
+        assert m, f"volumedetect failed: {res.stderr[-200:]}"
+        return float(m.group(1))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        dst = Path(tmp) / "vo_boosted.mp3"
+        _prepare_boosted_vo(sample_vo, dst)
+        assert dst.is_file() and dst.stat().st_size > 1000
+        orig_db = _mean_db(sample_vo)
+        boosted_db = _mean_db(dst)
+        assert boosted_db >= orig_db + 2.5, f"Expected >= +2.5 dB boost, got orig={orig_db} boosted={boosted_db}"
+    print("PASS: test_vo_loudness_boost")
+
+
+def test_omnitts_export_and_import_workflow() -> None:
+    import shutil
+    import subprocess
+    from scripts.omnitts_voice import export_omnitts_jobs, import_omnitts_outputs
+    from scripts.voice_pack_manager import validate_voice_pack_dir
+
+    cfg = load_config()
+    real_scripts = sorted((PROJECT_ROOT / "state" / "scripts").glob("*_scripts_enhanced.json"))
+    assert real_scripts, "Need at least 1 enhanced script for OmniTTS workflow test"
+    src_script = real_scripts[0]
+    sdata = json.loads(src_script.read_text(encoding="utf-8"))
+    iid = str(sdata["itemId"])
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        state_dir = tmp_dir / "state"
+        staging_dir = tmp_dir / "staging"
+        (state_dir / "scripts").mkdir(parents=True)
+        shutil.copy2(src_script, state_dir / "scripts" / src_script.name)
+
+        cfg_o = dict(cfg)
+        cfg_o["stateDir"] = str(state_dir)
+        cfg_o["stagingDir"] = str(staging_dir)
+
+        exp = export_omnitts_jobs(cfg_o, product_id=iid, voice="Kore", site="aistudio_live")
+        assert exp["exportedCount"] == 1 and exp["jobCount"] == 3
+        job_dir = Path(exp["jobDir"])
+        out_dir = Path(exp["audioOutDir"])
+        for spec in STYLE_SPECS:
+            txt_p = job_dir / f"{iid}__{spec['styleId']}.txt"
+            assert txt_p.is_file() and len(txt_p.read_text(encoding="utf-8").strip()) > 20
+            # Synthesize valid 30s spoken-duration tone MP3 so trim + loudnorm + validate pass cleanly
+            mp3_p = out_dir / f"{iid}__{spec['styleId']}.mp3"
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "quiet",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "sine=frequency=220:sample_rate=44100:duration=28",
+                    "-af",
+                    "volume=-22dB",
+                    "-c:a",
+                    "libmp3lame",
+                    str(mp3_p),
+                ],
+                check=True,
+            )
+
+        imp = import_omnitts_outputs(
+            cfg_o,
+            out_dir,
+            use_whisper=False,  # fast deterministic alignment check in unit test
+        )
+        assert imp["imported"] == [iid]
+        vdir = state_dir / "voices" / iid
+        vt = validate_voice_pack_dir(vdir, expected_item_id=iid)
+        assert vt["backend"] == "omnitts_gemini_live_kore"
+        assert vt["voice"] == "Kore"
+        for spec in STYLE_SPECS:
+            sid = spec["styleId"]
+            st = vt["styles"][sid]
+            assert (vdir / st["voFilename"]).is_file()
+            assert sum(s["durationFrames"] for s in st["segments"]) == st["durationInFrames"]
+            assert len(st["words"]) > 10
+    print("PASS: test_omnitts_export_and_import_workflow")
+
+
 def main() -> int:
     test_scanner_and_skip_no_media()
     test_product_1_enhanced_scripts_and_descriptions()
@@ -1225,6 +1405,9 @@ def main() -> int:
     test_github_runner_exclude_filter()
     test_distribute_accounts_balanced_move_and_manifests()
     test_anti_duplicate_physical_in_accounts_dir()
+    test_unique_video_per_style_and_fallback()
+    test_vo_loudness_boost()
+    test_omnitts_export_and_import_workflow()
     print("\nALL AUTOMATED TESTS PASSED!")
     return 0
 
