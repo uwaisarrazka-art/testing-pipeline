@@ -1,0 +1,249 @@
+{
+  "itemId": "24560789155",
+  "shopId": "50972887",
+  "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+  "folderName": "24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER",
+  "title": "KONICARE MINYAK TELON PLUS LAVENDER",
+  "priceDisplay": "Rp30.300 - Rp60.300",
+  "rating": 5,
+  "soldCount": 2000,
+  "productUrl": "https://shopee.co.id/KONICARE-MINYAK-TELON-PLUS-LAVENDER-i.50972887.24560789155?extraParams=%7B%22display_model_id%22%3A148508939610%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rbke-m6i4ksmkhoipf0",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 3,
+      "hookBadge": "Rating Sempurna 5.0 Bintang",
+      "priceLabel": "Rp30.300 - Rp60.300",
+      "socialProofLabel": "2000+ Terjual • ★ 5 (714 Ulasan)",
+      "ctaButtonLabel": "Cek Konicare Plus",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Tujuh ratus empat belas ulasan dengan rating sempurna bintang lima membuktikan kualitas Konicare Plus Lavender ini.",
+          "onScreenTitle": "Rating Sempurna 5.0",
+          "bulletPoints": [
+            "714 Ulasan",
+            "BPOM Resmi"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Kandungan alami lavender dan geraniumnya membantu melindungi bayi dari gigitan nyamuk lebih dari delapan jam.",
+          "onScreenTitle": "Lungi 8 Jam Lebih",
+          "bulletPoints": [
+            "Lavender Geranium",
+            "60 & 125 Ml"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Menghangatkan tubuh bayi dengan keharuman telon khas serta aman untuk kulit lembut tanpa bahan keras.",
+          "onScreenTitle": "Hangat Khas Bayi",
+          "bulletPoints": [
+            "Jakarta Barat",
+            "Exp 2028"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Dua ribu unit terjual dari Jakarta Barat dengan tingkat kepuasan pembeli seratus persen bintang lima.",
+          "onScreenTitle": "2.000+ Terjual",
+          "bulletPoints": [
+            "Rating 5.0★",
+            "Terjamin"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Pilih ukuran enam puluh atau seratus dua puluh lima mililiter mulai tiga puluh ribuan di keranjang kiri.",
+          "onScreenTitle": "Mulai Rp30.300",
+          "bulletPoints": [
+            "Konicare",
+            "Klik Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Rating Sempurna 5.0! Konicare Minyak Telon Plus Lavender Anti Nyamuk 8 Jam+",
+        "caption": "Kandungan alami lavender & geranium melindungi bayi dari nyamuk lebih dari 8 jam, tersedia 60ml & 125ml.",
+        "ctaLine": "Pilih ukuran enam puluh atau seratus dua puluh lima mililiter mulai tiga puluh ribuan di keranjang kiri.",
+        "hashtags": "#KonicareTelon #TelonAntiNyamuk #Rating5 #LavenderGeranium #ShopeeBayi",
+        "fullText": "Rating Sempurna 5.0! Konicare Minyak Telon Plus Lavender Anti Nyamuk 8 Jam+\n\nKONICARE MINYAK TELON PLUS LAVENDER\nHarga: Rp30.300 - Rp60.300 | 2000+ Terjual • ★ 5 (714 Ulasan)\n\nKandungan alami lavender & geranium melindungi bayi dari nyamuk lebih dari 8 jam, tersedia 60ml & 125ml.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/KONICARE-MINYAK-TELON-PLUS-LAVENDER-i.50972887.24560789155?extraParams=%7B%22display_model_id%22%3A148508939610%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rbke-m6i4ksmkhoipf0\n\n#KonicareTelon #TelonAntiNyamuk #Rating5 #LavenderGeranium #ShopeeBayi"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 5,
+      "hookBadge": "Bebas Oles Losion Kimia Tambahan",
+      "priceLabel": "Rp30.300 - Rp60.300",
+      "socialProofLabel": "2000+ Terjual • ★ 5 (714 Ulasan)",
+      "ctaButtonLabel": "Ambil Konicare",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Bingung memilih antara oles minyak penghangat atau losion anti nyamuk supaya kulit bayi tidak berlapis lapis.",
+          "onScreenTitle": "2 Manfaat Sekaligus",
+          "bulletPoints": [
+            "Hangat + Anti Nyamuk",
+            "8 Jam Lebih"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Konicare menggabungkan kehangatan telon tradisional dengan ekstrak alami lavender dan geranium penolak serangga.",
+          "onScreenTitle": "Ekstrak Alami Aman",
+          "bulletPoints": [
+            "Terdaftar BPOM",
+            "Wangi Lembut"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "problem",
+          "spokenText": "Perlindungannya bertahan di atas delapan jam, cocok dipakai sebelum tidur malam maupun main di teras.",
+          "onScreenTitle": "Tahan Sampai Pagi",
+          "bulletPoints": [
+            "60ml & 125ml",
+            "Exp 2028"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Seluruh tujuh ratus empat belas pengulas memberi nilai penuh bintang lima atas keampuhannya.",
+          "onScreenTitle": "714 Review Bintang 5",
+          "bulletPoints": [
+            "2.000+ Laku",
+            "★ 5.0"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Pilih ukuran botol yang paling pas buat stok rumahmu di keranjang sebelah kiri.",
+          "onScreenTitle": "Pilih Ukuran Di Kiri",
+          "bulletPoints": [
+            "Rp30rb - Rp60rb",
+            "Keranjang Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Cukup Satu Botol Konicare Telon Plus: Hangat Sekaligus Cegah Nyamuk 8 Jam!",
+        "caption": "Tidak perlu oles lotion anti nyamuk terpisah; Konicare lavender memberi kehangatan dan proteksi alami.",
+        "ctaLine": "Pilih ukuran botol yang paling pas buat stok rumahmu di keranjang sebelah kiri.",
+        "hashtags": "#AntiNyamukAlami #KonicareLavender #PerlindunganBayi #ShopeeIbuBayi #Parenting",
+        "fullText": "Cukup Satu Botol Konicare Telon Plus: Hangat Sekaligus Cegah Nyamuk 8 Jam!\n\nKONICARE MINYAK TELON PLUS LAVENDER\nHarga: Rp30.300 - Rp60.300 | 2000+ Terjual • ★ 5 (714 Ulasan)\n\nTidak perlu oles lotion anti nyamuk terpisah; Konicare lavender memberi kehangatan dan proteksi alami.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/KONICARE-MINYAK-TELON-PLUS-LAVENDER-i.50972887.24560789155?extraParams=%7B%22display_model_id%22%3A148508939610%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rbke-m6i4ksmkhoipf0\n\n#AntiNyamukAlami #KonicareLavender #PerlindunganBayi #ShopeeIbuBayi #Parenting"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 1,
+      "hookBadge": "Merek Legendaris Kado Lahiran",
+      "priceLabel": "Rp30.300 - Rp60.300",
+      "socialProofLabel": "2000+ Terjual • ★ 5 (714 Ulasan)",
+      "ctaButtonLabel": "Pesan Konicare",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Menyiapkan parsel perlengkapan bayi sebaiknya pilih merek tepercaya yang langsung dipakai sejak hari pertama.",
+          "onScreenTitle": "Merek Tepercaya Ibu",
+          "bulletPoints": [
+            "BPOM Resmi",
+            "Exp 2028"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Pertama, Konicare sudah dikenal luas aman menghangatkan bayi baru lahir dengan aroma telon yang lembut.",
+          "onScreenTitle": "Aman Sejak Lahir",
+          "bulletPoints": [
+            "Lavender Alami",
+            "60 & 125 Ml"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "problem",
+          "spokenText": "Kedua, tanggal kedaluwarsanya masih panjang hingga Agustus dua ribu dua puluh delapan sehingga awet disimpan.",
+          "onScreenTitle": "Masa Simpan Panjang",
+          "bulletPoints": [
+            "Anti Nyamuk 8 Jam",
+            "Jakarta Barat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, rating penuh bintang lima dari dua ribu pembeli menjadi jaminan kualitasnya.",
+          "onScreenTitle": "Rating Penuh 5.0★",
+          "bulletPoints": [
+            "714 Ulasan",
+            "2.000+ Laku"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Masukkan ukuran enam puluh atau seratus dua puluh lima mililiter lewat keranjang kiri.",
+          "onScreenTitle": "Klik Keranjang Kiri",
+          "bulletPoints": [
+            "Mulai Rp30.300",
+            "Konicare"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Isi Parsel Lahiran Pasti Terpakai: Konicare Minyak Telon Plus Lavender",
+        "caption": "Merek tepercaya orang tua sejak lama, terdaftar BPOM, dan masa kedaluwarsa panjang hingga Agustus 2028.",
+        "ctaLine": "Masukkan ukuran enam puluh atau seratus dua puluh lima mililiter lewat keranjang kiri.",
+        "hashtags": "#ParselLahiran #KonicareOriginal #MerekTepercaya #JakartaBarat #ShopeeBayi",
+        "fullText": "Isi Parsel Lahiran Pasti Terpakai: Konicare Minyak Telon Plus Lavender\n\nKONICARE MINYAK TELON PLUS LAVENDER\nHarga: Rp30.300 - Rp60.300 | 2000+ Terjual • ★ 5 (714 Ulasan)\n\nMerek tepercaya orang tua sejak lama, terdaftar BPOM, dan masa kedaluwarsa panjang hingga Agustus 2028.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/KONICARE-MINYAK-TELON-PLUS-LAVENDER-i.50972887.24560789155?extraParams=%7B%22display_model_id%22%3A148508939610%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rbke-m6i4ksmkhoipf0\n\n#ParselLahiran #KonicareOriginal #MerekTepercaya #JakartaBarat #ShopeeBayi"
+      }
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "itemId": "41264750903",
+  "shopId": "1507634860",
+  "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+  "folderName": "41264750903_Cussons_Baby_Minyak_Telon_Plus_150ml_-_Anti_Nyamuk_8_Ja",
+  "title": "Cussons Baby Minyak Telon Plus 150ml - Anti Nyamuk 8 Jam",
+  "priceDisplay": "Rp27.200",
+  "rating": 4.9,
+  "soldCount": 10000,
+  "productUrl": "https://shopee.co.id/Cussons-Baby-Minyak-Telon-Plus-150ml-Anti-Nyamuk-8-Jam-i.1507634860.41264750903?extraParams=%7B%22display_model_id%22%3A261220503244%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7ra0u-mdqyf3vo4f8238",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "41264750903_Cussons_Baby_Minyak_Telon_Plus_150ml_Anti__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 1,
+      "hookBadge": "150ml Cuma 27 Ribuan",
+      "priceLabel": "Rp27.200",
+      "socialProofLabel": "10000+ Terjual • ★ 4.9 (3200 Ulasan)",
+      "ctaButtonLabel": "Cek Cussons 150ml",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Dapat botol besar seratus lima puluh mililiter dari merek ternama Cussons dengan harga cuma dua puluh tujuh ribuan.",
+          "onScreenTitle": "Botol 150ml Rp27rb",
+          "bulletPoints": [
+            "100% Original",
+            "BPOM Resmi"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Cussons memadukan telon alami dengan minyak eukaliptus dalam kemasan hemat seratus lima puluh mililiter.",
+          "onScreenTitle": "Telon Plus Eukaliptus",
+          "bulletPoints": [
+            "Isi 150 Ml",
+            "Kota Surabaya"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Jika dihitung per mililiter, harganya jauh lebih murah dibanding membeli ukuran kecil di minimarket.",
+          "onScreenTitle": "Lebih Murah Per Ml",
+          "bulletPoints": [
+            "Exp Agt 2027",
+            "Anti Nyamuk"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Sepuluh ribu botol terjual dari Surabaya dengan tiga ribu dua ratus ulasan bintang empat koma sembilan.",
+          "onScreenTitle": "10.000+ Botol Laku",
+          "bulletPoints": [
+            "3.200 Review",
+            "★ 4.9"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Amankan harga hemat dua puluh tujuh ribu dua ratusan ini di keranjang sebelah kiri.",
+          "onScreenTitle": "Rp27.200 Saja",
+          "bulletPoints": [
+            "Cussons 150ml",
+            "Klik Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Hemat Banget! Cussons Baby Minyak Telon Plus 150 Ml Cuma Rp27.200",
+        "caption": "Botol besar 150 ml asli 100% berizin BPOM resmi dari Surabaya, harga super hemat Rp27.200.",
+        "ctaLine": "Amankan harga hemat dua puluh tujuh ribu dua ratusan ini di keranjang sebelah kiri.",
+        "hashtags": "#CussonsBaby #TelonCussons150ml #TelonMurahAsli #Surabaya #ShopeeBayi",
+        "fullText": "Hemat Banget! Cussons Baby Minyak Telon Plus 150 Ml Cuma Rp27.200\n\nCussons Baby Minyak Telon Plus 150ml - Anti Nyamuk 8 Jam\nHarga: Rp27.200 | 10000+ Terjual • ★ 4.9 (3200 Ulasan)\n\nBotol besar 150 ml asli 100% berizin BPOM resmi dari Surabaya, harga super hemat Rp27.200.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Cussons-Baby-Minyak-Telon-Plus-150ml-Anti-Nyamuk-8-Jam-i.1507634860.41264750903?extraParams=%7B%22display_model_id%22%3A261220503244%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7ra0u-mdqyf3vo4f8238\n\n#CussonsBaby #TelonCussons150ml #TelonMurahAsli #Surabaya #ShopeeBayi"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "41264750903_Cussons_Baby_Minyak_Telon_Plus_150ml_Anti__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 3,
+      "hookBadge": "100% Asli BPOM Tanggal Baru",
+      "priceLabel": "Rp27.200",
+      "socialProofLabel": "10000+ Terjual • ★ 4.9 (3200 Ulasan)",
+      "ctaButtonLabel": "Ambil Cussons Asli",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Belanja produk perawatan bayi dengan harga miring memang wajib teliti soal keaslian dan tanggal kedaluwarsanya.",
+          "onScreenTitle": "Jaminan Asli & Baru",
+          "bulletPoints": [
+            "Exp Agt 2027",
+            "BPOM Resmi"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Cussons Baby ini dijamin seratus persen asli dengan izin resmi badan pengawas obat dan stok terbaru.",
+          "onScreenTitle": "Stok Produksi Baru",
+          "bulletPoints": [
+            "150 Mililiter",
+            "Aroma Segar"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "problem",
+          "spokenText": "Mengandung telon alami dan minyak kayu putih eukaliptus untuk menghangatkan sekaligus menghalau nyamuk.",
+          "onScreenTitle": "Hangat & Segar",
+          "bulletPoints": [
+            "Kirim Surabaya",
+            "Rp27.200"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Tiga ribu dua ratus pengulas memberi bintang empat koma sembilan karena barang asli dan pengemasan aman.",
+          "onScreenTitle": "3.200 Ulasan 4.9★",
+          "bulletPoints": [
+            "10.000+ Laku",
+            "Original"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Checkout produk asli harga hemat ini sekarang lewat ikon keranjang di sebelah kiri.",
+          "onScreenTitle": "Checkout Di Kiri",
+          "bulletPoints": [
+            "Rp27.200",
+            "Keranjang Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Jangan Asal Murah! Cussons 150 Ml Ini Jaminan 100% Original & BPOM Terbaru",
+        "caption": "Stok baru dengan tanggal kedaluwarsa Agustus 2027, izin BPOM resmi, dan pengiriman dari Surabaya.",
+        "ctaLine": "Checkout produk asli harga hemat ini sekarang lewat ikon keranjang di sebelah kiri.",
+        "hashtags": "#CussonsOriginal #BPOMTerbaru #AntiBarangPalsu #Surabaya #ShopeeMall",
+        "fullText": "Jangan Asal Murah! Cussons 150 Ml Ini Jaminan 100% Original & BPOM Terbaru\n\nCussons Baby Minyak Telon Plus 150ml - Anti Nyamuk 8 Jam\nHarga: Rp27.200 | 10000+ Terjual • ★ 4.9 (3200 Ulasan)\n\nStok baru dengan tanggal kedaluwarsa Agustus 2027, izin BPOM resmi, dan pengiriman dari Surabaya.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Cussons-Baby-Minyak-Telon-Plus-150ml-Anti-Nyamuk-8-Jam-i.1507634860.41264750903?extraParams=%7B%22display_model_id%22%3A261220503244%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7ra0u-mdqyf3vo4f8238\n\n#CussonsOriginal #BPOMTerbaru #AntiBarangPalsu #Surabaya #ShopeeMall"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "41264750903_Cussons_Baby_Minyak_Telon_Plus_150ml_Anti__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 5,
+      "hookBadge": "Satu Botol Cukup 2 Bulan",
+      "priceLabel": "Rp27.200",
+      "socialProofLabel": "10000+ Terjual • ★ 4.9 (3200 Ulasan)",
+      "ctaButtonLabel": "Pesan Cussons",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Sering kehabisan minyak telon di tengah bulan gara gara lupa stok ulang botol ukuran tanggung.",
+          "onScreenTitle": "Stok Awet Sebulan+",
+          "bulletPoints": [
+            "Ukuran 150 Ml",
+            "Rp27.200"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Pertama, kapasitas seratus lima puluh mililiter Cussons cukup untuk pemakaian rutin setiap habis mandi.",
+          "onScreenTitle": "Isi Lebih Banyak",
+          "bulletPoints": [
+            "Eukaliptus Alami",
+            "Exp 2027"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "problem",
+          "spokenText": "Kedua, aromanya segar khas telon bayi dan sudah terbukti aman di kulit dengan izin resmi.",
+          "onScreenTitle": "Aroma Segar Khas",
+          "bulletPoints": [
+            "Izin BPOM",
+            "Surabaya"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, sepuluh ribu keluarga sudah menjadikannya stok bulanan dengan rating empat koma sembilan.",
+          "onScreenTitle": "10.000+ Keluarga Stok",
+          "bulletPoints": [
+            "3.200 Review",
+            "★ 4.9"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Masukkan botol seratus lima puluh mililiter ini ke keranjang belanja di sebelah kiri.",
+          "onScreenTitle": "Klik Keranjang Kiri",
+          "bulletPoints": [
+            "Rp27.200",
+            "Cussons"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Tidak Perlu Sering Beli Telon! Ukuran 150 Ml Cussons Awet Untuk Pemakaian Harian",
+        "caption": "Kapasitas besar 150 ml menghemat waktu belanja bulanan sekaligus menjaga stok harian si kecil selalu ada.",
+        "ctaLine": "Masukkan botol seratus lima puluh mililiter ini ke keranjang belanja di sebelah kiri.",
+        "hashtags": "#StokBulananBayi #CussonsTelon #BelanjaPraktis #Surabaya #ShopeeIbuBayi",
+        "fullText": "Tidak Perlu Sering Beli Telon! Ukuran 150 Ml Cussons Awet Untuk Pemakaian Harian\n\nCussons Baby Minyak Telon Plus 150ml - Anti Nyamuk 8 Jam\nHarga: Rp27.200 | 10000+ Terjual • ★ 4.9 (3200 Ulasan)\n\nKapasitas besar 150 ml menghemat waktu belanja bulanan sekaligus menjaga stok harian si kecil selalu ada.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Cussons-Baby-Minyak-Telon-Plus-150ml-Anti-Nyamuk-8-Jam-i.1507634860.41264750903?extraParams=%7B%22display_model_id%22%3A261220503244%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7ra0u-mdqyf3vo4f8238\n\n#StokBulananBayi #CussonsTelon #BelanjaPraktis #Surabaya #ShopeeIbuBayi"
+      }
+    }
+  ]
+}

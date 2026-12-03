@@ -118,7 +118,7 @@ jobs:
         with:
           name: render-${{ matrix.itemId }}-${{ matrix.style }}
           path: gh_out/
-          retention-days: 7
+          retention-days: 1
 
   combine:
     name: Verify & Package Bundle
@@ -149,4 +149,4 @@ jobs:
         with:
           name: affiliate-videos-bundle
           path: final_bundle/
-          retention-days: 14
+          retention-days: 3
