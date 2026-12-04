@@ -1,0 +1,1439 @@
+{
+  "version": 3,
+  "itemId": "26628390445",
+  "backend": "omnitts_gemini_live_kore",
+  "voice": "Kore",
+  "fps": 30,
+  "styles": {
+    "gaya1_pov": {
+      "voFilename": "vo_gaya1_pov.mp3",
+      "durationSec": 29.21,
+      "durationInFrames": 876,
+      "segments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "startFrame": 0,
+          "durationFrames": 166,
+          "onScreenTitle": "Paket Hemat 2 Item",
+          "bulletPoints": [
+            "Bak + Bantal",
+            "Kapasitas 45 Liter"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.868
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "startFrame": 166,
+          "durationFrames": 179,
+          "onScreenTitle": "Kapasitas Lega 45L",
+          "bulletPoints": [
+            "Pakai Lama",
+            "Ringan Dilipat"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.868
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "startFrame": 345,
+          "durationFrames": 190,
+          "onScreenTitle": "Hemat Biaya Belanja",
+          "bulletPoints": [
+            "Tidak Beli Terpisah",
+            "Kualitas Teruji"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.868
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "startFrame": 535,
+          "durationFrames": 169,
+          "onScreenTitle": "10.500 Ulasan Puas",
+          "bulletPoints": [
+            "10.000+ Terjual",
+            "★ 4.9"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.868
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "startFrame": 704,
+          "durationFrames": 172,
+          "onScreenTitle": "Rp160.550 Saja",
+          "bulletPoints": [
+            "Kirim 24 Jam",
+            "Klik Kiri"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.868
+        }
+      ],
+      "words": [
+        {
+          "text": "Dengan",
+          "startFrame": 0,
+          "endFrame": 6
+        },
+        {
+          "text": "bujet",
+          "startFrame": 6,
+          "endFrame": 14
+        },
+        {
+          "text": "seratus",
+          "startFrame": 14,
+          "endFrame": 19
+        },
+        {
+          "text": "enam",
+          "startFrame": 19,
+          "endFrame": 23
+        },
+        {
+          "text": "puluh",
+          "startFrame": 23,
+          "endFrame": 27
+        },
+        {
+          "text": "ribuan",
+          "startFrame": 27,
+          "endFrame": 50
+        },
+        {
+          "text": "saja,",
+          "startFrame": 50,
+          "endFrame": 61
+        },
+        {
+          "text": "kamu",
+          "startFrame": 68,
+          "endFrame": 72
+        },
+        {
+          "text": "sudah",
+          "startFrame": 72,
+          "endFrame": 79
+        },
+        {
+          "text": "dapat",
+          "startFrame": 79,
+          "endFrame": 86
+        },
+        {
+          "text": "bak",
+          "startFrame": 86,
+          "endFrame": 94
+        },
+        {
+          "text": "mandi",
+          "startFrame": 94,
+          "endFrame": 103
+        },
+        {
+          "text": "lipat",
+          "startFrame": 103,
+          "endFrame": 113
+        },
+        {
+          "text": "sekaligus",
+          "startFrame": 113,
+          "endFrame": 128
+        },
+        {
+          "text": "bantal",
+          "startFrame": 128,
+          "endFrame": 144
+        },
+        {
+          "text": "penyangga",
+          "startFrame": 144,
+          "endFrame": 155
+        },
+        {
+          "text": "bayi.",
+          "startFrame": 155,
+          "endFrame": 166
+        },
+        {
+          "text": "Mom",
+          "startFrame": 166,
+          "endFrame": 177
+        },
+        {
+          "text": "Sun",
+          "startFrame": 177,
+          "endFrame": 188
+        },
+        {
+          "text": "merancang",
+          "startFrame": 188,
+          "endFrame": 201
+        },
+        {
+          "text": "kapasitas",
+          "startFrame": 201,
+          "endFrame": 214
+        },
+        {
+          "text": "lega",
+          "startFrame": 214,
+          "endFrame": 224
+        },
+        {
+          "text": "empat",
+          "startFrame": 224,
+          "endFrame": 230
+        },
+        {
+          "text": "puluh",
+          "startFrame": 230,
+          "endFrame": 235
+        },
+        {
+          "text": "lima",
+          "startFrame": 235,
+          "endFrame": 240
+        },
+        {
+          "text": "liter",
+          "startFrame": 240,
+          "endFrame": 257
+        },
+        {
+          "text": "yang",
+          "startFrame": 257,
+          "endFrame": 266
+        },
+        {
+          "text": "cukup",
+          "startFrame": 266,
+          "endFrame": 278
+        },
+        {
+          "text": "menampung",
+          "startFrame": 278,
+          "endFrame": 288
+        },
+        {
+          "text": "anak",
+          "startFrame": 288,
+          "endFrame": 296
+        },
+        {
+          "text": "dari",
+          "startFrame": 296,
+          "endFrame": 306
+        },
+        {
+          "text": "newborn",
+          "startFrame": 306,
+          "endFrame": 319
+        },
+        {
+          "text": "hingga",
+          "startFrame": 319,
+          "endFrame": 328
+        },
+        {
+          "text": "balita.",
+          "startFrame": 328,
+          "endFrame": 338
+        },
+        {
+          "text": "Kalau",
+          "startFrame": 352,
+          "endFrame": 360
+        },
+        {
+          "text": "dihitung",
+          "startFrame": 360,
+          "endFrame": 371
+        },
+        {
+          "text": "per",
+          "startFrame": 377,
+          "endFrame": 379
+        },
+        {
+          "text": "pemakaian",
+          "startFrame": 379,
+          "endFrame": 393
+        },
+        {
+          "text": "selama",
+          "startFrame": 393,
+          "endFrame": 401
+        },
+        {
+          "text": "bertahun-tahun,",
+          "startFrame": 401,
+          "endFrame": 430
+        },
+        {
+          "text": "biayanya",
+          "startFrame": 430,
+          "endFrame": 439
+        },
+        {
+          "text": "terasa",
+          "startFrame": 439,
+          "endFrame": 448
+        },
+        {
+          "text": "sangat",
+          "startFrame": 448,
+          "endFrame": 456
+        },
+        {
+          "text": "ringan",
+          "startFrame": 456,
+          "endFrame": 467
+        },
+        {
+          "text": "dibanding",
+          "startFrame": 467,
+          "endFrame": 478
+        },
+        {
+          "text": "membeli",
+          "startFrame": 478,
+          "endFrame": 490
+        },
+        {
+          "text": "bak",
+          "startFrame": 490,
+          "endFrame": 496
+        },
+        {
+          "text": "dan",
+          "startFrame": 496,
+          "endFrame": 504
+        },
+        {
+          "text": "bantal",
+          "startFrame": 504,
+          "endFrame": 515
+        },
+        {
+          "text": "terpisah.",
+          "startFrame": 515,
+          "endFrame": 529
+        },
+        {
+          "text": "Lebih",
+          "startFrame": 542,
+          "endFrame": 550
+        },
+        {
+          "text": "dari",
+          "startFrame": 550,
+          "endFrame": 553
+        },
+        {
+          "text": "sepuluh",
+          "startFrame": 553,
+          "endFrame": 562
+        },
+        {
+          "text": "ribu",
+          "startFrame": 562,
+          "endFrame": 569
+        },
+        {
+          "text": "unit",
+          "startFrame": 569,
+          "endFrame": 577
+        },
+        {
+          "text": "laku",
+          "startFrame": 577,
+          "endFrame": 589
+        },
+        {
+          "text": "terjual",
+          "startFrame": 589,
+          "endFrame": 600
+        },
+        {
+          "text": "dengan",
+          "startFrame": 600,
+          "endFrame": 610
+        },
+        {
+          "text": "sepuluh",
+          "startFrame": 610,
+          "endFrame": 626
+        },
+        {
+          "text": "ribu",
+          "startFrame": 626,
+          "endFrame": 632
+        },
+        {
+          "text": "lima",
+          "startFrame": 626,
+          "endFrame": 634
+        },
+        {
+          "text": "ratus",
+          "startFrame": 634,
+          "endFrame": 642
+        },
+        {
+          "text": "ulasan",
+          "startFrame": 642,
+          "endFrame": 661
+        },
+        {
+          "text": "bintang",
+          "startFrame": 661,
+          "endFrame": 672
+        },
+        {
+          "text": "empat",
+          "startFrame": 672,
+          "endFrame": 682
+        },
+        {
+          "text": "koma",
+          "startFrame": 682,
+          "endFrame": 688
+        },
+        {
+          "text": "sembilan.",
+          "startFrame": 682,
+          "endFrame": 696
+        },
+        {
+          "text": "Amankan",
+          "startFrame": 712,
+          "endFrame": 729
+        },
+        {
+          "text": "harga",
+          "startFrame": 729,
+          "endFrame": 737
+        },
+        {
+          "text": "seratus",
+          "startFrame": 737,
+          "endFrame": 742
+        },
+        {
+          "text": "enam",
+          "startFrame": 742,
+          "endFrame": 746
+        },
+        {
+          "text": "puluh",
+          "startFrame": 746,
+          "endFrame": 751
+        },
+        {
+          "text": "ribu",
+          "startFrame": 751,
+          "endFrame": 764
+        },
+        {
+          "text": "lima",
+          "startFrame": 764,
+          "endFrame": 778
+        },
+        {
+          "text": "ratusan",
+          "startFrame": 778,
+          "endFrame": 791
+        },
+        {
+          "text": "ini",
+          "startFrame": 791,
+          "endFrame": 799
+        },
+        {
+          "text": "sebelum",
+          "startFrame": 799,
+          "endFrame": 823
+        },
+        {
+          "text": "promo",
+          "startFrame": 823,
+          "endFrame": 830
+        },
+        {
+          "text": "berubah",
+          "startFrame": 830,
+          "endFrame": 842
+        },
+        {
+          "text": "di",
+          "startFrame": 842,
+          "endFrame": 847
+        },
+        {
+          "text": "keranjang",
+          "startFrame": 847,
+          "endFrame": 854
+        },
+        {
+          "text": "kiri.",
+          "startFrame": 854,
+          "endFrame": 861
+        }
+      ],
+      "asrSimilarity": 0.868
+    },
+    "gaya2_racun": {
+      "voFilename": "vo_gaya2_racun.mp3",
+      "durationSec": 29.24,
+      "durationInFrames": 877,
+      "segments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "startFrame": 0,
+          "durationFrames": 164,
+          "onScreenTitle": "Pilih Toko Resmi",
+          "bulletPoints": [
+            "Kualitas Terverifikasi",
+            "Anti Bocor"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.92
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "startFrame": 164,
+          "durationFrames": 187,
+          "onScreenTitle": "Sudah Diverifikasi",
+          "bulletPoints": [
+            "Bantal Nyaman",
+            "45 Liter Lega"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.92
+        },
+        {
+          "id": "g2_seg3",
+          "role": "problem",
+          "startFrame": 351,
+          "durationFrames": 175,
+          "onScreenTitle": "Kirim Cepat 24 Jam",
+          "bulletPoints": [
+            "Layanan Responsif",
+            "Kab. Tangerang"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.92
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "startFrame": 526,
+          "durationFrames": 190,
+          "onScreenTitle": "10.500 Review 4.9★",
+          "bulletPoints": [
+            "10.000+ Terjual",
+            "Mutu Terjaga"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.92
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "startFrame": 716,
+          "durationFrames": 161,
+          "onScreenTitle": "Checkout Di Kiri",
+          "bulletPoints": [
+            "Rp160.550",
+            "Mom Sun Original"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.92
+        }
+      ],
+      "words": [
+        {
+          "text": "Belanja",
+          "startFrame": 0,
+          "endFrame": 8
+        },
+        {
+          "text": "bak",
+          "startFrame": 8,
+          "endFrame": 15
+        },
+        {
+          "text": "mandi",
+          "startFrame": 15,
+          "endFrame": 26
+        },
+        {
+          "text": "tanpa",
+          "startFrame": 26,
+          "endFrame": 33
+        },
+        {
+          "text": "merek",
+          "startFrame": 33,
+          "endFrame": 41
+        },
+        {
+          "text": "jelas",
+          "startFrame": 41,
+          "endFrame": 51
+        },
+        {
+          "text": "sering",
+          "startFrame": 51,
+          "endFrame": 61
+        },
+        {
+          "text": "bikin",
+          "startFrame": 61,
+          "endFrame": 69
+        },
+        {
+          "text": "khawatir",
+          "startFrame": 69,
+          "endFrame": 83
+        },
+        {
+          "text": "soal",
+          "startFrame": 83,
+          "endFrame": 92
+        },
+        {
+          "text": "sambungan",
+          "startFrame": 92,
+          "endFrame": 106
+        },
+        {
+          "text": "lipat",
+          "startFrame": 106,
+          "endFrame": 116
+        },
+        {
+          "text": "yang",
+          "startFrame": 116,
+          "endFrame": 120
+        },
+        {
+          "text": "gampang",
+          "startFrame": 120,
+          "endFrame": 130
+        },
+        {
+          "text": "bocor",
+          "startFrame": 130,
+          "endFrame": 140
+        },
+        {
+          "text": "atau",
+          "startFrame": 140,
+          "endFrame": 148
+        },
+        {
+          "text": "retak.",
+          "startFrame": 148,
+          "endFrame": 160
+        },
+        {
+          "text": "Produk",
+          "startFrame": 169,
+          "endFrame": 180
+        },
+        {
+          "text": "dari",
+          "startFrame": 180,
+          "endFrame": 185
+        },
+        {
+          "text": "toko",
+          "startFrame": 185,
+          "endFrame": 194
+        },
+        {
+          "text": "resmi",
+          "startFrame": 194,
+          "endFrame": 202
+        },
+        {
+          "text": "Mom",
+          "startFrame": 202,
+          "endFrame": 209
+        },
+        {
+          "text": "Sun",
+          "startFrame": 209,
+          "endFrame": 217
+        },
+        {
+          "text": "sudah",
+          "startFrame": 217,
+          "endFrame": 224
+        },
+        {
+          "text": "melalui",
+          "startFrame": 224,
+          "endFrame": 236
+        },
+        {
+          "text": "verifikasi",
+          "startFrame": 236,
+          "endFrame": 254
+        },
+        {
+          "text": "kualitas",
+          "startFrame": 254,
+          "endFrame": 270
+        },
+        {
+          "text": "dengan",
+          "startFrame": 270,
+          "endFrame": 278
+        },
+        {
+          "text": "bantal",
+          "startFrame": 278,
+          "endFrame": 290
+        },
+        {
+          "text": "mandi",
+          "startFrame": 290,
+          "endFrame": 300
+        },
+        {
+          "text": "empuk",
+          "startFrame": 300,
+          "endFrame": 308
+        },
+        {
+          "text": "yang",
+          "startFrame": 308,
+          "endFrame": 314
+        },
+        {
+          "text": "pas",
+          "startFrame": 314,
+          "endFrame": 320
+        },
+        {
+          "text": "di",
+          "startFrame": 320,
+          "endFrame": 326
+        },
+        {
+          "text": "badan",
+          "startFrame": 326,
+          "endFrame": 334
+        },
+        {
+          "text": "bayi.",
+          "startFrame": 334,
+          "endFrame": 346
+        },
+        {
+          "text": "Pengemasannya",
+          "startFrame": 356,
+          "endFrame": 374
+        },
+        {
+          "text": "rapi",
+          "startFrame": 374,
+          "endFrame": 384
+        },
+        {
+          "text": "serta",
+          "startFrame": 384,
+          "endFrame": 393
+        },
+        {
+          "text": "didukung",
+          "startFrame": 393,
+          "endFrame": 404
+        },
+        {
+          "text": "pengiriman",
+          "startFrame": 404,
+          "endFrame": 418
+        },
+        {
+          "text": "cepat",
+          "startFrame": 418,
+          "endFrame": 428
+        },
+        {
+          "text": "dua",
+          "startFrame": 428,
+          "endFrame": 433
+        },
+        {
+          "text": "puluh",
+          "startFrame": 433,
+          "endFrame": 438
+        },
+        {
+          "text": "empat",
+          "startFrame": 438,
+          "endFrame": 442
+        },
+        {
+          "text": "jam",
+          "startFrame": 442,
+          "endFrame": 458
+        },
+        {
+          "text": "sehingga",
+          "startFrame": 458,
+          "endFrame": 472
+        },
+        {
+          "text": "aman",
+          "startFrame": 472,
+          "endFrame": 478
+        },
+        {
+          "text": "sampai",
+          "startFrame": 478,
+          "endFrame": 485
+        },
+        {
+          "text": "rumah",
+          "startFrame": 485,
+          "endFrame": 493
+        },
+        {
+          "text": "tanpa",
+          "startFrame": 493,
+          "endFrame": 505
+        },
+        {
+          "text": "cacat.",
+          "startFrame": 505,
+          "endFrame": 518
+        },
+        {
+          "text": "Sepuluh",
+          "startFrame": 533,
+          "endFrame": 544
+        },
+        {
+          "text": "ribu",
+          "startFrame": 544,
+          "endFrame": 550
+        },
+        {
+          "text": "lima",
+          "startFrame": 544,
+          "endFrame": 553
+        },
+        {
+          "text": "ratus",
+          "startFrame": 553,
+          "endFrame": 562
+        },
+        {
+          "text": "pengulas",
+          "startFrame": 562,
+          "endFrame": 581
+        },
+        {
+          "text": "memberi",
+          "startFrame": 581,
+          "endFrame": 593
+        },
+        {
+          "text": "bintang",
+          "startFrame": 593,
+          "endFrame": 602
+        },
+        {
+          "text": "empat",
+          "startFrame": 602,
+          "endFrame": 610
+        },
+        {
+          "text": "koma",
+          "startFrame": 610,
+          "endFrame": 615
+        },
+        {
+          "text": "sembilan,",
+          "startFrame": 610,
+          "endFrame": 628
+        },
+        {
+          "text": "bukti",
+          "startFrame": 638,
+          "endFrame": 646
+        },
+        {
+          "text": "nyata",
+          "startFrame": 646,
+          "endFrame": 653
+        },
+        {
+          "text": "mutunya",
+          "startFrame": 653,
+          "endFrame": 665
+        },
+        {
+          "text": "jauh",
+          "startFrame": 665,
+          "endFrame": 677
+        },
+        {
+          "text": "di",
+          "startFrame": 677,
+          "endFrame": 680
+        },
+        {
+          "text": "atas",
+          "startFrame": 680,
+          "endFrame": 688
+        },
+        {
+          "text": "produk",
+          "startFrame": 688,
+          "endFrame": 696
+        },
+        {
+          "text": "biasa.",
+          "startFrame": 696,
+          "endFrame": 709
+        },
+        {
+          "text": "Pilih",
+          "startFrame": 722,
+          "endFrame": 736
+        },
+        {
+          "text": "produk",
+          "startFrame": 736,
+          "endFrame": 743
+        },
+        {
+          "text": "resmi",
+          "startFrame": 743,
+          "endFrame": 755
+        },
+        {
+          "text": "yang",
+          "startFrame": 755,
+          "endFrame": 763
+        },
+        {
+          "text": "terjamin",
+          "startFrame": 763,
+          "endFrame": 775
+        },
+        {
+          "text": "kualitasnya",
+          "startFrame": 775,
+          "endFrame": 797
+        },
+        {
+          "text": "lewat",
+          "startFrame": 797,
+          "endFrame": 806
+        },
+        {
+          "text": "ikon",
+          "startFrame": 806,
+          "endFrame": 817
+        },
+        {
+          "text": "keranjang",
+          "startFrame": 817,
+          "endFrame": 829
+        },
+        {
+          "text": "di",
+          "startFrame": 829,
+          "endFrame": 835
+        },
+        {
+          "text": "sebelah",
+          "startFrame": 835,
+          "endFrame": 844
+        },
+        {
+          "text": "kiri",
+          "startFrame": 844,
+          "endFrame": 850
+        },
+        {
+          "text": "layar.",
+          "startFrame": 850,
+          "endFrame": 862
+        }
+      ],
+      "asrSimilarity": 0.92
+    },
+    "gaya3_listicle": {
+      "voFilename": "vo_gaya3_listicle.mp3",
+      "durationSec": 29.64,
+      "durationInFrames": 889,
+      "segments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "startFrame": 0,
+          "durationFrames": 178,
+          "onScreenTitle": "Siap Mandi Sekejap",
+          "bulletPoints": [
+            "Buka Lipat Cepat",
+            "Ringkas Disimpan"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.887
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "startFrame": 178,
+          "durationFrames": 192,
+          "onScreenTitle": "Pasang Dalam Detik",
+          "bulletPoints": [
+            "Kapasitas 45L",
+            "Bantal Empuk"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.887
+        },
+        {
+          "id": "g3_seg3",
+          "role": "problem",
+          "startFrame": 370,
+          "durationFrames": 180,
+          "onScreenTitle": "Cepat Kering Rapi",
+          "bulletPoints": [
+            "Lipat Ramping",
+            "Anti Genangan"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.887
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "startFrame": 550,
+          "durationFrames": 177,
+          "onScreenTitle": "Dipercaya 10Rb+ Ibu",
+          "bulletPoints": [
+            "10.500 Ulasan",
+            "★ 4.9"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.887
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "startFrame": 727,
+          "durationFrames": 162,
+          "onScreenTitle": "Klik Keranjang Kiri",
+          "bulletPoints": [
+            "Rp160.550",
+            "Mom Sun TUB02"
+          ],
+          "preferredMedia": "review",
+          "asrSimilarity": 0.887
+        }
+      ],
+      "words": [
+        {
+          "text": "Rutinitas",
+          "startFrame": 0,
+          "endFrame": 13
+        },
+        {
+          "text": "pagi",
+          "startFrame": 13,
+          "endFrame": 24
+        },
+        {
+          "text": "bareng",
+          "startFrame": 24,
+          "endFrame": 31
+        },
+        {
+          "text": "bayi",
+          "startFrame": 31,
+          "endFrame": 42
+        },
+        {
+          "text": "butuh",
+          "startFrame": 42,
+          "endFrame": 49
+        },
+        {
+          "text": "perlengkapan",
+          "startFrame": 49,
+          "endFrame": 66
+        },
+        {
+          "text": "yang",
+          "startFrame": 66,
+          "endFrame": 74
+        },
+        {
+          "text": "cepat",
+          "startFrame": 74,
+          "endFrame": 83
+        },
+        {
+          "text": "disiapkan",
+          "startFrame": 83,
+          "endFrame": 100
+        },
+        {
+          "text": "dan",
+          "startFrame": 100,
+          "endFrame": 107
+        },
+        {
+          "text": "cepat",
+          "startFrame": 107,
+          "endFrame": 119
+        },
+        {
+          "text": "pula",
+          "startFrame": 119,
+          "endFrame": 125
+        },
+        {
+          "text": "dibereskan",
+          "startFrame": 125,
+          "endFrame": 142
+        },
+        {
+          "text": "begitu",
+          "startFrame": 142,
+          "endFrame": 149
+        },
+        {
+          "text": "selesai.",
+          "startFrame": 149,
+          "endFrame": 167
+        },
+        {
+          "text": "Pertama,",
+          "startFrame": 190,
+          "endFrame": 204
+        },
+        {
+          "text": "bak",
+          "startFrame": 221,
+          "endFrame": 223
+        },
+        {
+          "text": "Mom",
+          "startFrame": 223,
+          "endFrame": 228
+        },
+        {
+          "text": "Sun",
+          "startFrame": 228,
+          "endFrame": 234
+        },
+        {
+          "text": "tinggal",
+          "startFrame": 234,
+          "endFrame": 245
+        },
+        {
+          "text": "ditekan",
+          "startFrame": 245,
+          "endFrame": 255
+        },
+        {
+          "text": "ke",
+          "startFrame": 255,
+          "endFrame": 260
+        },
+        {
+          "text": "bawah",
+          "startFrame": 260,
+          "endFrame": 266
+        },
+        {
+          "text": "untuk",
+          "startFrame": 266,
+          "endFrame": 272
+        },
+        {
+          "text": "dibuka,",
+          "startFrame": 272,
+          "endFrame": 286
+        },
+        {
+          "text": "lalu",
+          "startFrame": 297,
+          "endFrame": 305
+        },
+        {
+          "text": "pasang",
+          "startFrame": 305,
+          "endFrame": 313
+        },
+        {
+          "text": "bantal",
+          "startFrame": 313,
+          "endFrame": 322
+        },
+        {
+          "text": "mandinya",
+          "startFrame": 322,
+          "endFrame": 333
+        },
+        {
+          "text": "dalam",
+          "startFrame": 333,
+          "endFrame": 343
+        },
+        {
+          "text": "hitungan",
+          "startFrame": 343,
+          "endFrame": 354
+        },
+        {
+          "text": "detik.",
+          "startFrame": 354,
+          "endFrame": 365
+        },
+        {
+          "text": "Kedua,",
+          "startFrame": 376,
+          "endFrame": 386
+        },
+        {
+          "text": "setelah",
+          "startFrame": 397,
+          "endFrame": 407
+        },
+        {
+          "text": "air",
+          "startFrame": 407,
+          "endFrame": 411
+        },
+        {
+          "text": "dibuang,",
+          "startFrame": 411,
+          "endFrame": 426
+        },
+        {
+          "text": "bak",
+          "startFrame": 433,
+          "endFrame": 437
+        },
+        {
+          "text": "langsung",
+          "startFrame": 437,
+          "endFrame": 447
+        },
+        {
+          "text": "terlipat",
+          "startFrame": 447,
+          "endFrame": 460
+        },
+        {
+          "text": "ramping",
+          "startFrame": 460,
+          "endFrame": 472
+        },
+        {
+          "text": "tanpa",
+          "startFrame": 472,
+          "endFrame": 482
+        },
+        {
+          "text": "menyisakan",
+          "startFrame": 482,
+          "endFrame": 494
+        },
+        {
+          "text": "genangan",
+          "startFrame": 494,
+          "endFrame": 508
+        },
+        {
+          "text": "di",
+          "startFrame": 508,
+          "endFrame": 515
+        },
+        {
+          "text": "lantai",
+          "startFrame": 515,
+          "endFrame": 523
+        },
+        {
+          "text": "kamar",
+          "startFrame": 523,
+          "endFrame": 532
+        },
+        {
+          "text": "mandi.",
+          "startFrame": 532,
+          "endFrame": 544
+        },
+        {
+          "text": "Ketiga,",
+          "startFrame": 557,
+          "endFrame": 569
+        },
+        {
+          "text": "sudah",
+          "startFrame": 580,
+          "endFrame": 586
+        },
+        {
+          "text": "dipercaya",
+          "startFrame": 586,
+          "endFrame": 600
+        },
+        {
+          "text": "lebih",
+          "startFrame": 600,
+          "endFrame": 608
+        },
+        {
+          "text": "dari",
+          "startFrame": 608,
+          "endFrame": 616
+        },
+        {
+          "text": "sepuluh",
+          "startFrame": 616,
+          "endFrame": 625
+        },
+        {
+          "text": "ribu",
+          "startFrame": 625,
+          "endFrame": 634
+        },
+        {
+          "text": "orang",
+          "startFrame": 634,
+          "endFrame": 640
+        },
+        {
+          "text": "tua",
+          "startFrame": 640,
+          "endFrame": 648
+        },
+        {
+          "text": "dengan",
+          "startFrame": 648,
+          "endFrame": 659
+        },
+        {
+          "text": "rating",
+          "startFrame": 659,
+          "endFrame": 668
+        },
+        {
+          "text": "nyaris",
+          "startFrame": 668,
+          "endFrame": 676
+        },
+        {
+          "text": "sempurna",
+          "startFrame": 676,
+          "endFrame": 691
+        },
+        {
+          "text": "empat",
+          "startFrame": 691,
+          "endFrame": 701
+        },
+        {
+          "text": "koma",
+          "startFrame": 701,
+          "endFrame": 706
+        },
+        {
+          "text": "sembilan.",
+          "startFrame": 701,
+          "endFrame": 719
+        },
+        {
+          "text": "Bikin",
+          "startFrame": 736,
+          "endFrame": 745
+        },
+        {
+          "text": "jadwal",
+          "startFrame": 745,
+          "endFrame": 754
+        },
+        {
+          "text": "mandi",
+          "startFrame": 754,
+          "endFrame": 764
+        },
+        {
+          "text": "harian",
+          "startFrame": 764,
+          "endFrame": 776
+        },
+        {
+          "text": "jauh",
+          "startFrame": 785,
+          "endFrame": 791
+        },
+        {
+          "text": "lebih",
+          "startFrame": 791,
+          "endFrame": 796
+        },
+        {
+          "text": "santai",
+          "startFrame": 796,
+          "endFrame": 810
+        },
+        {
+          "text": "dengan",
+          "startFrame": 810,
+          "endFrame": 817
+        },
+        {
+          "text": "menekan",
+          "startFrame": 817,
+          "endFrame": 831
+        },
+        {
+          "text": "tombol",
+          "startFrame": 831,
+          "endFrame": 841
+        },
+        {
+          "text": "keranjang",
+          "startFrame": 841,
+          "endFrame": 853
+        },
+        {
+          "text": "sebelah",
+          "startFrame": 853,
+          "endFrame": 864
+        },
+        {
+          "text": "kiri.",
+          "startFrame": 864,
+          "endFrame": 871
+        }
+      ],
+      "asrSimilarity": 0.887
+    }
+  }
+}
