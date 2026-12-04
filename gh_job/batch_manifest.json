@@ -1,0 +1,1538 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-04T16:12:22+07:00",
+  "selectedCount": 10,
+  "totalEligible": 15,
+  "products": [
+    {
+      "itemId": "2329465757",
+      "shopId": "146830481",
+      "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+      "folderName": "2329465757_Safe_Care_Minyak_Telon_3_Point_Oil_Aromatherapy_Roll_On",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\minyak_telon_aromaterapi_hangat_anti_nya\\2329465757_Safe_Care_Minyak_Telon_3_Point_Oil_Aromatherapy_Roll_On",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\minyak_telon_aromaterapi_hangat_anti_nya\\2329465757_Safe_Care_Minyak_Telon_3_Point_Oil_Aromatherapy_Roll_On",
+      "title": "Safe Care Minyak Telon 3 Point Oil Aromatherapy Roll On 10 ml",
+      "shortTitle": "Safe_Care_Minyak_Telon_3_Point_Oil",
+      "priceDisplay": "Rp18.330",
+      "soldCount": 5000,
+      "rating": 4.9,
+      "reviewCount": 1520,
+      "productUrl": "https://shopee.co.id/Safe-Care-Minyak-Telon-3-Point-Oil-Aromatherapy-Roll-On-10-ml-i.146830481.2329465757?extraParams=%7B%22display_model_id%22%3A71563075384%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7r98u-m0cv7jgui71c42",
+      "affiliateUrl": "",
+      "keywordTag": "minyak telon aromaterapi hangat anti nyamuk bayi",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKesehatan & Perawatan Bayi\nMinyak\nStok\nTERSEDIA\nMerek\nSafecare\nTipe Paket\nBundle\nVolume\n30ml\nFormulasi\nMinyak\nAroma\nCitrus, Buah\nBerat Produk\n10g\nMasa Penyimpanan\n24 Bulan\nProduk Custom\nTidak\nAsal Produk\nIndonesia\nTanggal Kedaluwarsa\n01-01-2028\nNo. Izin Edar (BPOM, PIRT)\nPOM TR. 163 698 481\nJumlah Produk Dalam Kemasan\n1\nUkuran Per Produk\n10ML\nDikirim Dari\nKAB. SIDOARJO\n\nDeskripsi Produk:\nSafe Care Minyak Telon 3 Point Oil Aromatherapy Roll On 10 ml\n\n\n\n\nIndikasi :\n\nMembantu meredakan perut kembung, membantu memberikan rasa hangat pada tubuh bayi, membantu melembutkan kulit bayi, dan membantu menghindari gigitan nyamuk hingga 8 jam.\n\n\n\n\nCara Pemakaian:\n\nOleskan secukupnya pada bagian yang diperlukan.\n\n\n\n\nKomposisi:\t\n\nOleum Eucalypti 13%, Oleum Cajuputi 8%, Oleum Foeniculi 12%, Oleum Cocos 15%, Oleum Lavandulae 2%, Oleum Jojoba 27%, Oleum Europaea 23%",
+      "sourceHash": "sha256:25b9528b51353083ae9de463",
+      "expectedBasenames": [
+        "2329465757_Safe_Care_Minyak_Telon_3_Point_Oil__Gaya1_POV_Storytelling",
+        "2329465757_Safe_Care_Minyak_Telon_3_Point_Oil__Gaya2_Racun_Shopee",
+        "2329465757_Safe_Care_Minyak_Telon_3_Point_Oil__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 1126468,
+            "durationSec": 15.66,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 2634980,
+            "durationSec": 22.7,
+            "width": 720,
+            "height": 1280,
+            "fps": 30.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 1435902,
+            "durationSec": 15.4,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 395641,
+            "durationSec": 6.16,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 366720,
+            "durationSec": 5.44,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 655700,
+            "durationSec": 8.44,
+            "width": 480,
+            "height": 854,
+            "fps": 25.0,
+            "hasAudio": false
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 1646972,
+            "durationSec": 16.4,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 475506,
+            "durationSec": 5.72,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 349038,
+            "durationSec": 3.84,
+            "width": 640,
+            "height": 1136,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 749334,
+            "durationSec": 8.51,
+            "width": 480,
+            "height": 854,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 196648,
+            "durationSec": 5.76,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 400689,
+            "durationSec": 4.56,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 12,
+          "total": 12
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\2329465757_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "24560789155",
+      "shopId": "50972887",
+      "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+      "folderName": "24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\minyak_telon_aromaterapi_hangat_anti_nya\\24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\minyak_telon_aromaterapi_hangat_anti_nya\\24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER",
+      "title": "KONICARE MINYAK TELON PLUS LAVENDER",
+      "shortTitle": "KONICARE_MINYAK_TELON_PLUS_LAVENDER",
+      "priceDisplay": "Rp30.300 - Rp60.300",
+      "soldCount": 2000,
+      "rating": 5,
+      "reviewCount": 714,
+      "productUrl": "https://shopee.co.id/KONICARE-MINYAK-TELON-PLUS-LAVENDER-i.50972887.24560789155?extraParams=%7B%22display_model_id%22%3A148508939610%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rbke-m6i4ksmkhoipf0",
+      "affiliateUrl": "",
+      "keywordTag": "minyak telon aromaterapi hangat anti nyamuk bayi",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKesehatan & Perawatan Bayi\nMinyak\nStok\nTERSEDIA\nMerek\nKONICARE\nTanggal Kedaluwarsa\n31-08-2028\nNo. Izin Edar (BPOM, PIRT)\nTR112624891\nAsal Produk\n-\nDikirim Dari\nKOTA JAKARTA BARAT\n\nDeskripsi Produk:\nKONICARE MINYAK TELON PLUS LAVENDER  \n\n \n\n60ML \n\n125ML \n\n\n\n\nBPOM : TR112624891 \n\n \n\nKonicare Minyak Telon Plus Lavender adalah dengan kandungan #alami #lavender dan geranium melindungi bayi dari gigitan nyamuk dan serangga selama lebih dari #8jam , menghangatkan tubuh bayi dengan keharuman telon yang khas bayi aman karena tidak mengandung tambahan parfum, dan dijamin #halal . \n\nKomposisi : Oleum Lavandulae 30 mg \n\nCajuputi Oil 42%, Anise Oil 10%, Lavender Oil 3%, Geranium Oil 3%, Cocos Oil 42% \n\nCara Pemakaian : \n\nUsapkan secara merata pada perut, punggung, serta dada, termasuk bagian tubuh terbuka yang mudah digigit nyamuk seperti leher, tangan, dan kaki. \n\nGunakan setiap habis mandi, sebelum tidur, atau kebutuhan \n\nPerhatian : \n\nObat luar \n\nHati – hati pada kulit yang sensitif terhadap bahan yang terkandung dalam produk ini \n\nSimpan ditempat sejuk dan kering \n\nSimpan di bawah suhu 30℃",
+      "sourceHash": "sha256:0c9a0fea2836cb02187a3b68",
+      "expectedBasenames": [
+        "24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER__Gaya1_POV_Storytelling",
+        "24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER__Gaya2_Racun_Shopee",
+        "24560789155_KONICARE_MINYAK_TELON_PLUS_LAVENDER__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 1303012,
+            "durationSec": 11.54,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 485306,
+            "durationSec": 4.68,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 840955,
+            "durationSec": 10.01,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 648800,
+            "durationSec": 5.68,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 1928669,
+            "durationSec": 19.68,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 510317,
+            "durationSec": 3.92,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 171244,
+            "durationSec": 3.88,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 881153,
+            "durationSec": 11.92,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 1143447,
+            "durationSec": 11.96,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 9,
+          "total": 9
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\24560789155_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "2642859749",
+      "shopId": "38076091",
+      "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+      "folderName": "2642859749_Minyak_Telon_Minyak_Kayu_Putih_Balsem_Tresno_Joyo_Origi",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\minyak_telon_aromaterapi_hangat_anti_nya\\2642859749_Minyak_Telon_Minyak_Kayu_Putih_Balsem_Tresno_Joyo_Origi",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\minyak_telon_aromaterapi_hangat_anti_nya\\2642859749_Minyak_Telon_Minyak_Kayu_Putih_Balsem_Tresno_Joyo_Origi",
+      "title": "Minyak Telon Minyak Kayu Putih | Balsem Tresno Joyo Original | Citronella | Lavender | Jeruk",
+      "shortTitle": "Minyak_Telon_Minyak_Kayu_Putih_Balsem",
+      "priceDisplay": "Rp12.762 - Rp31.185",
+      "soldCount": 10000,
+      "rating": 4.9,
+      "reviewCount": 45612,
+      "productUrl": "https://shopee.co.id/Minyak-Telon-Minyak-Kayu-Putih-Balsem-Tresno-Joyo-Original-Citronella-Lavender-Jeruk-i.38076091.2642859749?extraParams=%7B%22display_model_id%22%3A200339464958%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7ra0q-mcc3eavjtlxeda",
+      "affiliateUrl": "",
+      "keywordTag": "minyak telon aromaterapi hangat anti nyamuk bayi",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKesehatan & Perawatan Bayi\nMinyak\nStok Diskon\nTERSEDIA\nStok Lain\nTERSEDIA\nMerek\nTRESNO JOYO\nTipe Paket\nPaket Hemat\nFormulasi\nMinyak\nAroma\nCitrus, Bunga, Lavender\nBerat Produk\n30g\nMasa Penyimpanan\n12 Bulan\nProduk Custom\nTidak\nMystery Box\nYa\nTanggal Kedaluwarsa\n15-12-2027\nNo. Izin Edar (BPOM, PIRT)\nQD123711141\nZat Aktif\naman\nJumlah Produk Dalam Kemasan\n1\nUkuran Per Produk\n100ML\nAsal Produk\n-\nDikirim Dari\nKAB. BOGOR\n\nDeskripsi Produk:\nTresnojoyo Minyak Telon Anak Tresno Joyo\n\n\n\n\nTresno Joyo Minyak Telon adalah minyak telon varian baru. Minyak Telon ini terdiri dari formulasi anti nyamuk yang memberikan kehangatan si kecil dan melindungi gigitan nyamuk. \n\n\n\n\nMengandung bahan-bahan yang alami seperti Citronella, Lavender dan orange peel yang telah di kenal sebagai bahan yang alami. Minyak telon ini sangat berguna untuk mencegah dan mengobati perut kembung serta memberikan rasa hangat pada tubuh terutama buat si kecil. Sangat aman untuk buah hati Anda karena tidak panas di kulit dan baunya tidak menyengat sehingga membuat si kecil lebih nyaman dan aman saat memakainya. Membuat kehangantan tubuh si kecil dan membuat kulit lembab, sehingga si kecil bisa lebih aman saat main di luar rumah dan moms tidak perlu khawatir si kecil di gigit nyamuk. Memberi kehangatan seperti ungkapan kasih sayang ibu. \n\n\n\n\nKegunaan \n\nMembuat meredakan perut kembung/masuk angin\n\nMembuat rasa hangat dan nyaman pada tubuh bayi \n\nMenghindari dari gigitan nyamuk bahkan nyamuk demam berdarah\n\nMelembabkan kulit agar tidak kering",
+      "sourceHash": "sha256:66c729b4c7b160ebd9230f60",
+      "expectedBasenames": [
+        "2642859749_Minyak_Telon_Minyak_Kayu_Putih_Balsem__Gaya1_POV_Storytelling",
+        "2642859749_Minyak_Telon_Minyak_Kayu_Putih_Balsem__Gaya2_Racun_Shopee",
+        "2642859749_Minyak_Telon_Minyak_Kayu_Putih_Balsem__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 718836,
+            "durationSec": 6.48,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 1555782,
+            "durationSec": 15.0,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 822154,
+            "durationSec": 6.76,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 961352,
+            "durationSec": 8.64,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 1662172,
+            "durationSec": 14.28,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 1227749,
+            "durationSec": 11.4,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 1220357,
+            "durationSec": 11.12,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 2571182,
+            "durationSec": 26.8,
+            "width": 544,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": false
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 648681,
+            "durationSec": 5.48,
+            "width": 640,
+            "height": 1136,
+            "fps": 25.0,
+            "hasAudio": false
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 2681249,
+            "durationSec": 23.29,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 934582,
+            "durationSec": 12.0,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 11,
+          "total": 11
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\2642859749_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "3217568152",
+      "shopId": "228937522",
+      "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+      "folderName": "3217568152_Sidola_Minyak_Telon_100mL",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\minyak_telon_aromaterapi_hangat_anti_nya\\3217568152_Sidola_Minyak_Telon_100mL",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\minyak_telon_aromaterapi_hangat_anti_nya\\3217568152_Sidola_Minyak_Telon_100mL",
+      "title": "Sidola Minyak Telon 100mL",
+      "shortTitle": "Sidola_Minyak_Telon_100mL",
+      "priceDisplay": "Rp39.780",
+      "soldCount": 5000,
+      "rating": 5,
+      "reviewCount": 1600,
+      "productUrl": "https://shopee.co.id/Sidola-Minyak-Telon-100mL-i.228937522.3217568152?extraParams=%7B%22display_model_id%22%3A51563076288%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7quky-lf7s229apr3879",
+      "affiliateUrl": "",
+      "keywordTag": "minyak telon aromaterapi hangat anti nyamuk bayi",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKesehatan & Perawatan Bayi\nMinyak\nStok Diskon\n55\nStok Lain\n90\nMerek\nSidola\nTipe Paket\nBundle\nVolume\n100ml\nFormulasi\nMinyak\nBerat Produk\n250g\nMasa Penyimpanan\n24 Bulan\nProduk Custom\nTidak\nMystery Box\nYa\nAroma\noleum cajuputi\nTanggal Kedaluwarsa\n06-03-2030\nNo. Izin Edar (BPOM, PIRT)\n023 616 151\nZat Aktif\nlainnya\nJumlah Produk Dalam Kemasan\n1 pcs\nAsal Produk\n-\nDikirim Dari\nKOTA BANDUNG\n\nDeskripsi Produk:\nMinyak Telon SIDOLA dibuat dari bahan-bahan alami pilihan, yaitu campuran dari minyak adas (oleum foeniculi), minyak kelapa (oleum cocos), dan minyak kayu putih (oleum cajuputi).\n\nKegunaan\n\n* Memberi kehangatan pada tubuh.\n\n* Jika bayi kedinginan, kebutuhan kalorinya akan tinggi. Tenaganya akan berkurang karena dipakai untuk melawan rasa dingin. Tenaga yang tadinya digunakan untuk pertumbuhan bayi pun akan diambil dan terkuras untuk menghangatkan badannya. Jadi, minyak telon bermanfaat untuk memberikan kehangatan pada tubuh sang bayi. Sehingga kalori yang digunakan untuk menghangatkan tubuhnya bisa lebih dihemat untuk pertumbuhan bayi.\n\n* Membantu meredakan perut kembung.\n\n* Membantu meredakan gatal akibat gigitan serangga.\n\n* Membantu merelaksasikan tubuh karena mengandung aromaterapi.\n\n* Membantu memberikan kehangatan saat memijat bayi, anak-anak, atau orang dewasa.\n\nManfaat",
+      "sourceHash": "sha256:d9467d8e1c6c050be6d2267c",
+      "expectedBasenames": [
+        "3217568152_Sidola_Minyak_Telon_100mL__Gaya1_POV_Storytelling",
+        "3217568152_Sidola_Minyak_Telon_100mL__Gaya2_Racun_Shopee",
+        "3217568152_Sidola_Minyak_Telon_100mL__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 849316,
+            "durationSec": 7.17,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 1164366,
+            "durationSec": 10.8,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": false
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 193414,
+            "durationSec": 3.6,
+            "width": 540,
+            "height": 952,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 1098866,
+            "durationSec": 11.2,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 272280,
+            "durationSec": 4.13,
+            "width": 540,
+            "height": 952,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 1228768,
+            "durationSec": 11.94,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 554700,
+            "durationSec": 8.72,
+            "width": 540,
+            "height": 952,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 327428,
+            "durationSec": 5.13,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 622564,
+            "durationSec": 4.84,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 385421,
+            "durationSec": 4.76,
+            "width": 480,
+            "height": 854,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 631321,
+            "durationSec": 6.36,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 522171,
+            "durationSec": 4.92,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 12,
+          "total": 12
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\3217568152_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "392456493",
+      "shopId": "28890927",
+      "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+      "folderName": "392456493_Doodle_Minyak_Telon_Greentea_Ukuran_100_ml_Original",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\minyak_telon_aromaterapi_hangat_anti_nya\\392456493_Doodle_Minyak_Telon_Greentea_Ukuran_100_ml_Original",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\minyak_telon_aromaterapi_hangat_anti_nya\\392456493_Doodle_Minyak_Telon_Greentea_Ukuran_100_ml_Original",
+      "title": "Doodle Minyak Telon Greentea Ukuran 100 ml Original",
+      "shortTitle": "Doodle_Minyak_Telon_Greentea_Ukuran_100_ml",
+      "priceDisplay": "Rp57.000 - Rp62.000",
+      "soldCount": 10000,
+      "rating": 4.9,
+      "reviewCount": 47378,
+      "productUrl": "https://shopee.co.id/Doodle-Minyak-Telon-Greentea-Ukuran-100-ml-Original-i.28890927.392456493?extraParams=%7B%22display_model_id%22%3A315075236372%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztj-mv2klgqe7fgp98",
+      "affiliateUrl": "",
+      "keywordTag": "minyak telon aromaterapi hangat anti nyamuk bayi",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKesehatan & Perawatan Bayi\nMinyak\nStok\nTERSEDIA\nMerek\nDoodle\nTipe Paket\nPaket Hemat\nVolume\n100ml\nJenis Kulit Bayi\nKulit Normal\nFormulasi\nMinyak\nProduk Custom\nTidak\nMystery Box\nYa\nMasa Penyimpanan\n60 Bulan\nAroma\nGreen Tea\nTanggal Kedaluwarsa\n25-09-2030\nBerat Produk\n125g\nTipe Khusus\nBeraroma, Hangat, Menghindari Gigitan Nyamuk, Tidak Menyengat di Mata\nNo. Izin Edar (BPOM, PIRT)\nTR. 256064801\nZat Aktif\nCocos, Cajuputi, Anisi, Sweet Green tea\nJumlah Produk Dalam Kemasan\n1\nUkuran Per Produk\n100ML\nAsal Produk\n-\nDikirim Dari\nKOTA SURAKARTA (SOLO)\n\nDeskripsi Produk:\nMinyak Telon Doodle - Telon wangi green tea yang lembut-menyegarkan.\n\n\n\n\n“Hangat Sempurna Dengan Telon Yang Wanginya Beda”\n\nMinyak telon Doodle hadir sebagai modernisasi perawatan bayi berbasis konservatif. Fungsi dan manfaat minyak telon tradisional yang luar biasa dipadukan secara relevan dengan aroma wangi green tea yang lembut dan menyegarkan. Sehingga perlindungan kepada bayi dari gejala masuk angin seperti perut kembung dan gigitan nyamuk menjadi sebuah pengalaman exclusive, modern dan relevan dengan keluarga kontemporer. \n\n\n\n\nMENGAPA DOODLE EXCLUSIVE TELON OIL BEGITU SPESIAL?\n\n\n\n\nModern protection with all day green tea freshness\n\n\n\n\nInovasi minyak telon tradisional yang menghadirkan kehangatan sempurna dengan wangi yang beda, sekaligus efektif mencegah masuk angin dan perut kembung pada bayi, menghindarkan si kecil dari gigitan nyamuk, meredakan gatal akibat gigitan serangga. Paduan aroma sweet green tea yang lembut menyegarkan dan formulasi teksturnya yang oily membuat wangi dan hangatnya bertahan sepanjang hari. Dilengkapi dengan kemasan tutup fliptop yang aman dan praktis. Memberikan moms experience exclusive dan relevan untuk keluarga kontemporer.\n\n\n\n\nGentle warmth\n\n\n\n\nSensasi hangatnya relevan terhadap tubuh bayi, sehingga aman untuk newborn karena tidak menimbulkan iritasi kemerahan.\n\n\n\n\nExclusive green tea scent\n\n\n\n\nMenghadirkan aroma green tea yang lembut dan menyegarkan sehingga memberikan pengalaman perawatan exclusive.\n\n\n\n\nComfort warmth and protection system\n\n\n\n\nFormula cocos oil menghasilkan tekstur oily yang mempertahankan kehangatan cajuput lebih lama (tidak mudah menguap), sehingga efektif mencegah atau meredakan masuk angin dan perut kembung.\n\n\n\n\nMosquito protection \n\n\n\n\nKeharuman khas Doodle green tea efektif menghindarkan si kecil dari gigitan nyamuk.\n\n\n\n\nMeredakan bentol\n\n\n\n\nSenyawa aktif cineole dari cajuputi oil memberikan kehangatan yang efektif untuk meredakan bentol, bekerja sinergis dengan kandungan green tea yang kaya antioksidan untuk menenangkan kulit yang meradang akibat gigitan serangga, serta didukung oleh cocos oil yang melembabkan dan memperbaiki lapisan pelindung kulit guna mencegah lecet akibat digaruk.\n\n\n\n\nSafe and effortless flip-top cap\n\n\n\n\nDilengkapi tutup flip-top yang aman, praktis dan sangat mudah dibuka-tutup hanya dengan satu tangan.\n\n\n\n\nCARA PENGGUNAAN.\n\nTuangkan 5-10 tetes Doodle exclusive telon oil pada telapak tangan kemudian ikuti panduan di bawah ini : \n\n\n\n\nDailycare.\n\nUsapkan pada area perut, dada dan telapak kaki segera setiap habis mandi untuk memberikan rasa hangat yang dapat menjaga kenyamanan tubuh bayi dari gejala masuk angin, perut kembung dan gigitan nyamuk.\n\nPerut kembung\n\nUsapkan pada otot perut samping, depan, punggung tengah hingga bawah, otot paha dalam, betis dan telapak kaki sehingga minyak telon Doodle akan langsung menangani perut kembung melalui titik-titik meridian pencernaan.\n\nGejala masuk angin \n\n\n\n\nUsapkan pada otot perut depan, otot perut samping, punggung tengah hingga bawah dan telapak kaki sehingga telon Doodle akan langsung memicu bayi untuk buang angin (kentut) atau bersendawa.\n\nCuaca dingin dan hujan \n\n\n\n\nBerikan pijatan lembut di area punggung dan dada untuk merelaksasi otot bayi dan melancarkan pernapasan saat udara terasa dingin. \n\nGatal karena gigitan serangga\n\n\n\n\nUsapkan minyak telon Doodle pada area yang terkena gigitan agar senyawa cineole yang terkandung dalam cajuputi oil segera meredakan bentol-bentol akibat gigitan serangga, semut, rangrang, nyamuk, kutu.\n\nAktivitas diluar rumah\n\nUsapkan pada area dada, punggung, serta telapak kaki sebelum mengajak si kecil beraktivitas di ruang terbuka untuk melindungi si kecil dari terpaan angin (angin malam/pagi) sekaligus memberikan perlindungan dari gigitan nyamuk dan meredakan gata-gatal akibat gigitan serangga seperti semut.\n\nPersiapan bepergian.\n\nUsapkan pada area perut, dada dan telapak kaki sebelum mengenakan pakaian bepergian supaya saat di perjalanan (di dalam kendaraan ber-ac atau area bandara/stasiun) suhu tubuh bayi lebih stabil sehingga tidak mudah sensitif terhadap perubahan suhu udara luar.\n\n\n\n\n\n\n\nCARA PENYIMPANAN\n\nSimpan Minyak Telon Doodle di tempat yang kering dan sejuk, terlindung dari sinar matahari langsung, dengan suhu di bawah 30°c.\n\nMinyak Telon Doodle merupakan cairan obat luar.\n\n\n\n\nSPESIFIKASI PRODUK\n\nItem: Minyak Telon Doodle\n\nVarian ukuran: 60 &100 ml\n\nKomposisi: oleum cocos, oleum cajuputi, oleum anisi, oleum sweet green tea\n\n\n\n\nHADIRKAN MOMENT EXCLUSIVE BERSAMA SI KECIL HARI INI\n\nHubungi via chat jika ada pertanyaan lebih lanjut. \n\nHappy shopping, moms!\n\n\n\n\n#TelonDoodle #TelonYangWanginyaBeda#TelonBayi#Doodle_exclusive",
+      "sourceHash": "sha256:2b75ed5c1cdf6dfecab89bc0",
+      "expectedBasenames": [
+        "392456493_Doodle_Minyak_Telon_Greentea_Ukuran_100_ml__Gaya1_POV_Storytelling",
+        "392456493_Doodle_Minyak_Telon_Greentea_Ukuran_100_ml__Gaya2_Racun_Shopee",
+        "392456493_Doodle_Minyak_Telon_Greentea_Ukuran_100_ml__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 453295,
+            "durationSec": 6.78,
+            "width": 540,
+            "height": 958,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 2723449,
+            "durationSec": 36.84,
+            "width": 720,
+            "height": 720,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 403589,
+            "durationSec": 5.41,
+            "width": 640,
+            "height": 360,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 330121,
+            "durationSec": 6.62,
+            "width": 540,
+            "height": 958,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 508389,
+            "durationSec": 9.5,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 216505,
+            "durationSec": 6.08,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 399779,
+            "durationSec": 4.8,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 554387,
+            "durationSec": 4.72,
+            "width": 544,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 4679565,
+            "durationSec": 41.84,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 413352,
+            "durationSec": 5.96,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": false
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 259007,
+            "durationSec": 3.2,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 11,
+          "total": 11
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\392456493_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "4243246285",
+      "shopId": "79007779",
+      "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+      "folderName": "4243246285_RINJANI_Minyak_Telon_Plus_Anti_Nyamuk_Hingga_9_Jam_Orig",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\minyak_telon_aromaterapi_hangat_anti_nya\\4243246285_RINJANI_Minyak_Telon_Plus_Anti_Nyamuk_Hingga_9_Jam_Orig",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\minyak_telon_aromaterapi_hangat_anti_nya\\4243246285_RINJANI_Minyak_Telon_Plus_Anti_Nyamuk_Hingga_9_Jam_Orig",
+      "title": "RINJANI Minyak Telon Plus Anti Nyamuk Hingga 9 Jam Original Botol Pump 100ml Anti Tumpah BPOM HALAL",
+      "shortTitle": "RINJANI_Minyak_Telon_Plus_Anti_Nyamuk",
+      "priceDisplay": "Rp25.750",
+      "soldCount": 9000,
+      "rating": 4.8,
+      "reviewCount": 3400,
+      "productUrl": "https://shopee.co.id/RINJANI-Minyak-Telon-Plus-Anti-Nyamuk-Hingga-9-Jam-Original-Botol-Pump-100ml-Anti-Tumpah-BPOM-HALAL-i.79007779.4243246285?extraParams=%7B%22display_model_id%22%3A30370551105%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-8224q-mi5ykxb888ao73",
+      "affiliateUrl": "",
+      "keywordTag": "minyak telon aromaterapi hangat anti nyamuk bayi",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKesehatan & Perawatan Bayi\nMinyak\nStok\nTERSEDIA\nMerek\nRINJANI\nVolume\n100ml\nTipe Khusus\nTanpa Bahan Kimia\nJenis Kulit Bayi\nKulit Normal\nFormulasi\nMinyak\nAroma\nTidak Beraroma\nBerat Produk\n100g\nMasa Penyimpanan\n24 Bulan\nProduk Custom\nTidak\nTanggal Kedaluwarsa\n31-10-2029\nNo. Izin Edar (BPOM, PIRT)\nTR155685021\nZat Aktif\nOleum Cajuputi Oleum Anisi Oleum Cocos\nJumlah Produk Dalam Kemasan\n1\nUkuran Per Produk\n100ML\nAsal Produk\n-\nDikirim Dari\nKAB. KLATEN\n\nDeskripsi Produk:\nRinjani Minyak Telon Plus Anti Nyamuk – Hangatnya Asli Indonesia, Tidur Lebih Tenang\n\n\n\n\nRinjani Minyak Telon 100 ml diracik dari bahan-bahan alami pilihan untuk menghadirkan rasa hangat yang nyaman pada tubuh bayi. Kini hadir dengan nilai tambah yang paling dicari orang tua: membantu melindungi dari gigitan nyamuk hingga 9 jam, dengan kemasan botol pump yang rapi, anti tumpah, dan anti belepotan. Cocok untuk rutinitas setelah mandi, sebelum tidur, dan saat bepergian.\n\nUntuk Bunda - bunda dan keluarga yang butuh telon harian plus perlindungan dari nyamuk, Rinjani Telon Plus Anti Nyamuk memberikan kehangatan nyaman sekaligus proteksi hingga 9 jam, dengan botol pump yang lebih praktis dan higienis sehingga pemakaian di rumah maupun saat bepergian jadi lebih tenang tanpa tumpah dan belepotan.\n\n\n\n\nKEUNGGULAN UTAMA\n\n+ Telon hangat untuk rutinitas harian bayi dan keluarga\n\n+ Membantu meredakan rasa tidak nyaman pada perut kembung\n\n+ Membantu melindungi dari gigitan nyamuk hingga 9 jam\n\n+ Botol pump rapi: anti tumpah, anti belepotan, mudah ditakar\n\n+ Aroma khas telon klasik yang menenangkan dan menghadirkan nostalgia\n\n\n\n\nMANFAAT PEMAKAIAN\n\n- Setelah mandi: membantu menghangatkan tubuh\n\n- Sebelum tidur: membantu tidur lebih tenang dari gangguan gigitan nyamuk\n\n- Saat cuaca dingin atau bepergian: praktis dibawa, pemakaian rapi\n\n\n\n\nCARA PAKAI\n\nPump secukupnya, lalu oleskan dan ratakan pada:\n\na. Perut\n\nb. Punggung\n\nc. Dada\n\nd. Telapak kaki\n\nDapat digunakan setiap saat, terutama sehabis mandi, sebelum tidur, dan ketika cuaca dingin.\n\n\n\n\nKOMPOSISI\n\nOleum Cajuputi 40%\n\nOleum Anisi 5%\n\nOleum Cocos 55%\n\nVolume: 100 ml\n\n\n\n\nKadaluarsa: Februari 2027\n\nDiproduksi di Klaten\n\n\n\n\nPERHATIAN\n\nHanya untuk pemakaian luar.\n\nHindari kontak dengan mata, mulut, dan area kulit yang terluka.\n\nHentikan pemakaian bila terjadi iritasi dan konsultasikan dengan tenaga kesehatan bila diperlukan.\n\n\n\n\nSelamat berbelanja. Rinjani Minyak Telon Plus Anti Nyamuk membantu rutinitas harian si kecil jadi lebih hangat, rapi, dan tenang.",
+      "sourceHash": "sha256:644693659214e9fdaf69b038",
+      "expectedBasenames": [
+        "4243246285_RINJANI_Minyak_Telon_Plus_Anti_Nyamuk__Gaya1_POV_Storytelling",
+        "4243246285_RINJANI_Minyak_Telon_Plus_Anti_Nyamuk__Gaya2_Racun_Shopee",
+        "4243246285_RINJANI_Minyak_Telon_Plus_Anti_Nyamuk__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 915460,
+            "durationSec": 11.04,
+            "width": 720,
+            "height": 720,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 1636734,
+            "durationSec": 12.79,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 472953,
+            "durationSec": 6.0,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 374314,
+            "durationSec": 6.41,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 470106,
+            "durationSec": 4.88,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 116775,
+            "durationSec": 3.56,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 134094,
+            "durationSec": 3.53,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 785535,
+            "durationSec": 10.08,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 1090965,
+            "durationSec": 11.92,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 541305,
+            "durationSec": 8.81,
+            "width": 540,
+            "height": 952,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 839821,
+            "durationSec": 9.56,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 11,
+          "total": 11
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\4243246285_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "42900835303",
+      "shopId": "1527154575",
+      "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+      "folderName": "42900835303_Bebiotic_-_Baby_Calm_Rub_Oil_100_ml_-_Minyak_Telon_Bayi",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\minyak_telon_aromaterapi_hangat_anti_nya\\42900835303_Bebiotic_-_Baby_Calm_Rub_Oil_100_ml_-_Minyak_Telon_Bayi",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\minyak_telon_aromaterapi_hangat_anti_nya\\42900835303_Bebiotic_-_Baby_Calm_Rub_Oil_100_ml_-_Minyak_Telon_Bayi",
+      "title": "Bebiotic - Baby Calm Rub Oil 100 ml - Minyak Telon Bayi Calendula & Chamomile 8 Essential Oil - Hangatkan Tubuh, Bantu Redakan Gigitan Nyamuk",
+      "shortTitle": "Bebiotic_Baby_Calm_Rub_Oil_100_ml_Minyak",
+      "priceDisplay": "Rp20.000",
+      "soldCount": 4000,
+      "rating": 5,
+      "reviewCount": 998,
+      "productUrl": "https://shopee.co.id/Bebiotic-Baby-Calm-Rub-Oil-100-ml-Minyak-Telon-Bayi-Calendula-Chamomile-8-Essential-Oil-Hangatkan-Tubuh-Bantu-Redakan-Gigitan-Nyamuk-i.1527154575.42900835303?extraParams=%7B%22display_model_id%22%3A350184149700%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztf-mvbjacj66sjs7d",
+      "affiliateUrl": "",
+      "keywordTag": "minyak telon aromaterapi hangat anti nyamuk bayi",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKesehatan & Perawatan Bayi\nMinyak\nStok\nTERSEDIA\nMerek\nBebiotic\nTipe Paket\nPaket Hemat\nVolume\n100ml\nFormulasi\nMinyak\nAroma\nCitrus, Lavender, original\nBerat Produk\n150g\nMasa Penyimpanan\n24 Bulan\nProduk Custom\nTidak\nMystery Box\nYa\nAsal Produk\nIndonesia\nTanggal Kedaluwarsa\n30-09-2027\nNo. Izin Edar (BPOM, PIRT)\nNA18240118492\nZat Aktif\nlavender oil, peppermint oil, ginger oil, chamomile extract, calendula oil, almond oil, sunflower oil, jojoba oil\nJumlah Produk Dalam Kemasan\n1\nUkuran Per Produk\n100ML\nDikirim Dari\nKAB. BEKASI\n\nDeskripsi Produk:\nBebiotic Baby Calm Rub Oil merupakan minyak telon khusus yang diformulasikan untuk memberikan kenyamanan maksimal untuk kulit bayi. Dengan kandungan 8 jenis minyak esensial alami, membantu memberikan manfaat yang optimal untuk menjaga kesehatan dan kenyamanan kulit bayi.\n\n\n\n\nActive Ingredients:\n\n- Lavender Oil: Membantu mengurangi gejala kolik pada bayi.\n\n- Peppermint Oil: Membantu meredakan kemerahan dan gatal akibat gigitan serangga dan nyamuk, serta membantu meringankan perut kembung.\n\n- Ginger Oil : Menghangatkan tubuh serta mengurangi gejala mual dan muntah.\n\n- Chamomile Extract: Membuat bayi rileks dan tidur nyenyak.\n\n- Calendula Oil: Sebagai anti iritasi, membantu menghidrasi serta menutrisi kulit.\n\n- Almond Oil, Sunflower Oil, Jojoba Oil: Menjaga kesehatan skin barrier bayi, meningkatkan hidrasi kulit serta mengurangi peradangan.\n\n\n\n\nKegunaan:\n\n\n\n\n- Extra ginger oil untuk menghangatkan bayi lebih lama serta melindungi dari masuk angin dan perut kembung\n\n- Ekstra Peppermint oil untuk meredakan gejala flu Melindungi bayi dari gigitan nyamuk dan serangga hingga 12 jam\n\n- Extra Natural Oil yang dapat menutrisi kulit serta menjaga kelembapan kulit bayi\n\n- Terbuat dari bahan-bahan natural yang aman untuk kulit sensitif si kecil\n\n- Dapat digunakan kapanpun saat dibutuhkanSetelah mandi untuk memberikan kehangatan pada bayi\n\n- Ketika dalam perjalanan untuk melindungi dari masuk angin dan perut kembung\n\n- Sebelum tidur untuk melindungi dari gigitan nyamuk dan serangga\n\n- Saat terkena gigitan nyamuk untuk menghilangkan bekas gigitan\n\n- Saat bayi rewel untuk membatu meringankan ketidaknyamanan pada bayi\n\n- Tidak lengket dan cepat menyerap di kulit si kecil\n\n\n\n\nDermatologically tested | Cocok digunakan sejak Bayi Lahir | Hypoallergenic tested | Sensitive skin friendly | Natural Ingredients | Preservative-free\n\n\n\n\nCara Pakai: Oles dan pijatkan dengan lembut pada area perut, dada, dan punggung secara merata dan pemakaian dapat diulangi bila diperlukan.\n\n\n\n\nCara penyimpanan:\n\n• Simpan ditempat yang kering dalam keadaan tertutup & tidak terkena sinar matahari langsung\n\n• Jauhkan dari jangkauan anak - anak",
+      "sourceHash": "sha256:0c32072df79e06721597167f",
+      "expectedBasenames": [
+        "42900835303_Bebiotic_Baby_Calm_Rub_Oil_100_ml_Minyak__Gaya1_POV_Storytelling",
+        "42900835303_Bebiotic_Baby_Calm_Rub_Oil_100_ml_Minyak__Gaya2_Racun_Shopee",
+        "42900835303_Bebiotic_Baby_Calm_Rub_Oil_100_ml_Minyak__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 256988,
+            "durationSec": 4.37,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 6096117,
+            "durationSec": 30.81,
+            "width": 1080,
+            "height": 1920,
+            "fps": 29.97,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 1085822,
+            "durationSec": 10.56,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 637992,
+            "durationSec": 6.55,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 358264,
+            "durationSec": 9.43,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 289683,
+            "durationSec": 4.04,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 473406,
+            "durationSec": 8.64,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 996577,
+            "durationSec": 11.92,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 1088882,
+            "durationSec": 11.12,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 405731,
+            "durationSec": 4.55,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 922439,
+            "durationSec": 12.0,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 313868,
+            "durationSec": 5.04,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 12,
+          "total": 12
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\42900835303_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "6400919378",
+      "shopId": "186673669",
+      "category": "minyak_telon_aromaterapi_hangat_anti_nya",
+      "folderName": "6400919378_Habbie_Aromatic_Minyak_Telon_Bayi_08._Sakura_Flower_100",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\minyak_telon_aromaterapi_hangat_anti_nya\\6400919378_Habbie_Aromatic_Minyak_Telon_Bayi_08._Sakura_Flower_100",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\minyak_telon_aromaterapi_hangat_anti_nya\\6400919378_Habbie_Aromatic_Minyak_Telon_Bayi_08._Sakura_Flower_100",
+      "title": "Habbie Aromatic Minyak Telon Bayi 08. Sakura Flower 100ml | Telon Sakura yang Lembut & Elegan",
+      "shortTitle": "Habbie_Aromatic_Minyak_Telon_Bayi_08",
+      "priceDisplay": "Rp59.000",
+      "soldCount": 10000,
+      "rating": 4.9,
+      "reviewCount": 5185,
+      "productUrl": "https://shopee.co.id/Habbie-Aromatic-Minyak-Telon-Bayi-08.-Sakura-Flower-100ml-Telon-Sakura-yang-Lembut-Elegan-i.186673669.6400919378?extraParams=%7B%22display_model_id%22%3A262626363061%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134201-81ztm-mtwk9xinhts372",
+      "affiliateUrl": "",
+      "keywordTag": "minyak telon aromaterapi hangat anti nyamuk bayi",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKesehatan & Perawatan Bayi\nMinyak\nStok\nTERSEDIA\nMerek\nHABBIE\nTipe Paket\nPaket Hemat\nVolume\n100ml\nFormulasi\nMinyak\nAroma\nBunga\nBerat Produk\n150g\nMasa Penyimpanan\n24 Bulan\nProduk Custom\nTidak\nMystery Box\nYa\nTanggal Kedaluwarsa\n31-12-2028\nNo. Izin Edar (BPOM, PIRT)\nTR226009061\nZat Aktif\nminyak telon plus, minyak argan, daun bidara, lavender\nJumlah Produk Dalam Kemasan\n1\nUkuran Per Produk\n100ML\nAsal Produk\n-\nDikirim Dari\nKAB. BOGOR\n\nDeskripsi Produk:\nMINYAK TELON HABBIE SAKURA 100ML\n\n\n\n\nSedang mencari minyak telon dengan aroma yang lembut, segar, dan tidak terlalu menyengat? Minyak Telon Habbie Sakura hadir dengan perpaduan aroma floral dan fruity yang terinspirasi dari keindahan bunga sakura. Wanginya memberikan kesan fresh dan nyaman untuk menemani aktivitas si kecil maupun seluruh keluarga.\n\nDiformulasikan dengan kombinasi bahan pilihan seperti Bidara, Lavender, Argan Oil, Minyak Kayu Putih, dan Essential Oil, Minyak Telon Habbie Sakura tidak hanya memberikan rasa hangat di tubuh, tetapi juga menghadirkan aroma yang menyenangkan sepanjang hari. \n\n\n\n\nCara Penggunaan\n\n-Untuk penggunaan pada kulit:\n\nOleskan Minyak Telon Habbie Sakura pada tangan, dada, perut, punggung, leher, atau telapak kaki secukupnya hingga terasa hangat.\n\n-Untuk penggunaan pada pakaian:\n\nOleskan secukupnya pada pakaian untuk menikmati aroma yang lebih tahan lama.\n\n-Untuk penggunaan diffuser:\n\nTeteskan 3–5 tetes ke dalam diffuser sesuai kebutuhan. Hindari penggunaan berlebihan agar aroma tetap nyaman saat digunakan.\n\n\n\n\nMost Asked Questions\n\nQ: Apakah aman digunakan untuk bayi?\n\nA: Ya, Minyak Telon Habbie diformulasikan khusus dan aman digunakan untuk bayi sesuai petunjuk penggunaan.\n\nQ: Apakah aman untuk kulit sensitif?\n\nA: Formula dibuat untuk penggunaan sehari-hari. Jika bayi memiliki kondisi kulit tertentu, disarankan melakukan uji coba terlebih dahulu pada area kecil kulit.\n\nQ: Apakah bisa digunakan bersama produk perawatan bayi lainnya?\n\nA: Ya, dapat digunakan sebagai bagian dari rutinitas perawatan harian si kecil.\n\nQ: Apakah produk ini sudah BPOM dan Halal?\n\nA: Ya, Minyak Telon Habbie telah terdaftar BPOM dan bersertifikat Halal.\n\nQ: Berapa lama masa simpan produk?\n\nA: Masa simpan produk hingga 2 tahun sejak tanggal produksi. Informasi lengkap dapat dilihat pada kemasan produk yang diterima.\n\nQ: Bagaimana jika produk yang diterima rusak atau tidak sesuai?\n\nA: Kami menyediakan layanan komplain maksimal 7 hari setelah barang diterima dengan menyertakan video unboxing tanpa jeda.\n\n\n\n\nBelanja lebih tenang dengan Habbie Official Shop\n\n\n\n\nGaransi\n\nKami hanya menjual produk original Habbie. Jika terdapat kendala pada produk yang diterima, silahkan hubungi customer service kami maksimal 7 hari setelah barang diterima. Untuk membantu proses verifikasi, mohon sertakan video unboxing tanpa jeda dari awal paket dibuka. Customer service aktif setiap hari.\n\n\n\n\nShipping & Packaging\n\nSetiap pesanan akan dikemas dengan aman untuk membantu menjaga kualitas produk selama pengiriman. Pesanan diproses secepat mungkin sesuai antrian yang masuk. Pastikan alamat dan nomor telepon yang dicantumkan sudah benar agar proses pengiriman berjalan lancar.",
+      "sourceHash": "sha256:2a7397b5d640c66cbae58ac6",
+      "expectedBasenames": [
+        "6400919378_Habbie_Aromatic_Minyak_Telon_Bayi_08__Gaya1_POV_Storytelling",
+        "6400919378_Habbie_Aromatic_Minyak_Telon_Bayi_08__Gaya2_Racun_Shopee",
+        "6400919378_Habbie_Aromatic_Minyak_Telon_Bayi_08__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 1062879,
+            "durationSec": 11.87,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 2336933,
+            "durationSec": 20.83,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 674886,
+            "durationSec": 6.15,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 328149,
+            "durationSec": 7.43,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 986379,
+            "durationSec": 8.28,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 1328555,
+            "durationSec": 21.03,
+            "width": 540,
+            "height": 952,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 822978,
+            "durationSec": 10.52,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 1059884,
+            "durationSec": 16.89,
+            "width": 540,
+            "height": 958,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 1025085,
+            "durationSec": 11.88,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 688623,
+            "durationSec": 6.2,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 421049,
+            "durationSec": 6.8,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 1051452,
+            "durationSec": 10.1,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 12,
+          "total": 12
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\6400919378_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "1036307442",
+      "shopId": "61515118",
+      "category": "Selimut_Bayi_blanket",
+      "folderName": "1036307442_Selimut_Bayi_Topi_Boneka_3D_Selimut_Bayi_Karakter_Fleec",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\Selimut_Bayi_blanket\\1036307442_Selimut_Bayi_Topi_Boneka_3D_Selimut_Bayi_Karakter_Fleec",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\Selimut_Bayi_blanket\\1036307442_Selimut_Bayi_Topi_Boneka_3D_Selimut_Bayi_Karakter_Fleec",
+      "title": "Selimut Bayi Topi Boneka 3D / Selimut Bayi Karakter Fleece",
+      "shortTitle": "Selimut_Bayi_Topi_Boneka_3D_Selimut_Bayi",
+      "priceDisplay": "Rp45.500",
+      "soldCount": 10000,
+      "rating": 4.8,
+      "reviewCount": 95240,
+      "productUrl": "https://shopee.co.id/Selimut-Bayi-Topi-Boneka-3D-Selimut-Bayi-Karakter-Fleece-i.61515118.1036307442?extraParams=%7B%22display_model_id%22%3A27421871016%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztg-mtymksmambyg56",
+      "affiliateUrl": "",
+      "keywordTag": "Selimut Bayi blanket",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKamar Bayi\nSelimut & Bedong\nStok\nTERSEDIA\nMerek\nCARTERLOVE\nTipe Paket\nPaket Hemat\nMaterial Handuk & Kain\nLainnya\nBahan\nWol\nProduk Custom\nTidak\nQuantity per Pack\n1\nMotif\nCartoon Characters\nUkuran Tempat Tidur\n100 x 70 cm\nDimensi (P x L x T)\n100 x 70 cm\nJumlah Produk Dalam Kemasan\n1\nUkuran Per Produk\n1Piece\nNo.Sertifikat (SNI,K3L,UTTP)\n-\nAsal Produk\n-\nDikirim Dari\nKOTA BEKASI\n\nDeskripsi Produk:\nBest Seller! Selimut Topi Bayi Boneka /Selimut Bayi Karakter Fleece\n\n\n\n\n*MAAF, TIDAK DAPAT diretur, dengan alasan apapun juga (sobek/cacat/kotor/kegunting saat buka paket, dll) karena paket ratusan dan juga keterbatasan waktu, jadi tidak mungkin kami buka dan dicek satu per satu (terlebih lagi sudah di-tag dari pabrik). apabila tidak bisa memaklumi barang reject (yg tentunya tidak kami sengaja kirimkan) maka disarankan utk beli di toko fisik saja.ATC=SETUJU. thx \n\n\n\n\nSelimut yang ada TOPInya.Bahan DOUBLE fleece bolak balik yang lembut. Size kurleb 76x 80 cm.\n\ntag just to you, kolaco baby, CarterLove, Jojo, Lyv, Bizy Bee, Tru Luv, Summersault tergantung dari pabrik supplier. atc=setuju.\n\n\n\n\nSelimut bayi Double Fleece memberikan kehangatan untuk tubuh mungil si buah hati, terutama saat cuaca dingin atau saat bepergian.\n\nSelimut bayi lucu ini berbahan halus dan lembut pada bagian luar dan dalamnya sehingga nyaman saat bersentuhan dengan kulit bayi.\n\n\n\n\n#selimutbayi #selimuttopibayi #selimutboneka #selimutkarakter",
+      "sourceHash": "sha256:11eacc6715205af2478ec9ad",
+      "expectedBasenames": [
+        "1036307442_Selimut_Bayi_Topi_Boneka_3D_Selimut_Bayi__Gaya1_POV_Storytelling",
+        "1036307442_Selimut_Bayi_Topi_Boneka_3D_Selimut_Bayi__Gaya2_Racun_Shopee",
+        "1036307442_Selimut_Bayi_Topi_Boneka_3D_Selimut_Bayi__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 2070327,
+            "durationSec": 10.2,
+            "width": 720,
+            "height": 1280,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 5884401,
+            "durationSec": 23.67,
+            "width": 720,
+            "height": 1280,
+            "fps": 30.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 1957232,
+            "durationSec": 17.56,
+            "width": 720,
+            "height": 1280,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 372792,
+            "durationSec": 13.52,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": false
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 348787,
+            "durationSec": 4.67,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 960336,
+            "durationSec": 13.01,
+            "width": 640,
+            "height": 360,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 507921,
+            "durationSec": 5.96,
+            "width": 480,
+            "height": 848,
+            "fps": 25.0,
+            "hasAudio": false
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 1328598,
+            "durationSec": 26.44,
+            "width": 352,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 267227,
+            "durationSec": 3.71,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 1250117,
+            "durationSec": 11.38,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 1751367,
+            "durationSec": 21.52,
+            "width": 480,
+            "height": 852,
+            "fps": 25.0,
+            "hasAudio": false
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 11,
+          "total": 11
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\1036307442_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "18595119993",
+      "shopId": "405920907",
+      "category": "Selimut_Bayi_blanket",
+      "folderName": "18595119993_[KINTAKUN_BABY]_Selimut_Bayi_Newborn_Lembut_Selimut_Bay",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\Selimut_Bayi_blanket\\18595119993_[KINTAKUN_BABY]_Selimut_Bayi_Newborn_Lembut_Selimut_Bay",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\Selimut_Bayi_blanket\\18595119993_[KINTAKUN_BABY]_Selimut_Bayi_Newborn_Lembut_Selimut_Bay",
+      "title": "[KINTAKUN BABY] Selimut Bayi Newborn Lembut Selimut Bayi Topi Hoodie Blanket Baby Tebal Halus Selimut Tebal dan Lembut Multivarian Selimut Hoodie Bayi",
+      "shortTitle": "Selimut_Bayi_Newborn_Lembut_Selimut_Bayi",
+      "priceDisplay": "Rp87.900",
+      "soldCount": 10000,
+      "rating": 4.9,
+      "reviewCount": 5509,
+      "productUrl": "https://shopee.co.id/-KINTAKUN-BABY-Selimut-Bayi-Newborn-Lembut-Selimut-Bayi-Topi-Hoodie-Blanket-Baby-Tebal-Halus-Selimut-Tebal-dan-Lembut-Multivarian-Selimut-Hoodie-Bayi-i.405920907.18595119993?extraParams=%7B%22display_model_id%22%3A248400758238%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztq-msl4lir6lw5hf5",
+      "affiliateUrl": "",
+      "keywordTag": "Selimut Bayi blanket",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nIbu & Bayi\nKamar Bayi\nSelimut & Bedong\nStok Diskon\n9\nStok Lain\nTERSEDIA\nMerek\nKintakun\nTipe Paket\nBundle\nBahan\nKatun, microtex\nProduk Custom\nTidak\nMystery Box\nYa\nQuantity per Pack\n1\nMotif\nMotif Hewan, Animals\nGaya\nModern\nAsal Produk\nIndonesia\nFitur Popok\nnyerap air\nUkuran Tempat Tidur\n75x75\nDimensi (P x L x T)\n20 x 16 x 7 cm\nJumlah Produk Dalam Kemasan\n1\nNo.Sertifikat (SNI,K3L,UTTP)\nNo.113/BSKJl/BBT/TEXPA/W-06/12/2022\nDikirim Dari\nKOTA BANDUNG\n\nDeskripsi Produk:\nBaby Hoodie Blanket merupakan pilihan tepat untuk kenyamanan dan keamanan si kecil. Telah bersertifikat SNI, selimut ini aman untuk kulit bayi yang sensitif. Produk multifungsi ini dapat digunakan sebagai selimut harian, alas tidur, dan sebagai bedong. Terbuat dari serat Microtex yang lembut dan dilengkapi dengan teknologi HiBreath Tech, selimut ini menawarkan sirkulasi udara yang optimal sehingga tetap sejuk dan nyaman digunakan sepanjang hari. Dilengkapi pula dengan Rich Color Technology yang menjaga warna tetap cerah dan tidak mudah luntur, serta mudah dalam perawatan sehingga praktis dan orang tua tidak kerepotan lagi.\n\n\n\n\nKelebihan :\n\n- Sanitize. Aman untuk Kulit\n\nBersertifikasi SNI dan telah ter-sanitasi, bebas dari bakteri penyebab bau, sehingga aman & cocok untuk kulit sensitif bayi. \n\n- Motif Foil Berkilau\n\nDilengkapi teknologi Metallic Printing menghasilkan motif foil emas/silver. Memberikan sentuhan aesthetic yang cantik dan berkilau.\n\n- Selimut Multifungsi\n\nSelimut hoodie multifungsi yang bisa digunakan sebagai selimut, alas tidur, atau bedong bayi. \n\n- Breathable, Lembut & Nyaman\n\nDengan serat microtex yang dilengkapi teknologi Hi-Breath, membuat kain lebih breathable, halus & lembut, sehingga lebih nyaman dipakai seharian.\n\n\n\n\nUkuran : 75 x 75 cm\n\n\n\n\nInstruksi Perawatan : \n\n- Cuci sebelum digunakan\n\n- Teknik pencucian hanya menggunakan tangan saja\n\n- Jangan direndam\n\n- Jangan gunakan pemutih\n\n- Tidak boleh diperas\n\n- Keringkan di tempat teduh\n\n- Tidak boleh disetrika.",
+      "sourceHash": "sha256:35747939deb59c2282519fc9",
+      "expectedBasenames": [
+        "18595119993_Selimut_Bayi_Newborn_Lembut_Selimut_Bayi__Gaya1_POV_Storytelling",
+        "18595119993_Selimut_Bayi_Newborn_Lembut_Selimut_Bayi__Gaya2_Racun_Shopee",
+        "18595119993_Selimut_Bayi_Newborn_Lembut_Selimut_Bayi__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 490681,
+            "durationSec": 6.06,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 933731,
+            "durationSec": 17.04,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 2702125,
+            "durationSec": 14.27,
+            "width": 720,
+            "height": 1280,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 514841,
+            "durationSec": 7.3,
+            "width": 540,
+            "height": 960,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 883087,
+            "durationSec": 8.66,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 477056,
+            "durationSec": 5.22,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 391287,
+            "durationSec": 5.32,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 1066745,
+            "durationSec": 11.92,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 888815,
+            "durationSec": 12.03,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 1720960,
+            "durationSec": 15.81,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 488951,
+            "durationSec": 12.33,
+            "width": 360,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 11,
+          "total": 11
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\18595119993_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    }
+  ]
+}
