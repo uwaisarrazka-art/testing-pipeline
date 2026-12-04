@@ -326,7 +326,14 @@ def align_style_audio_to_segments(
         for t in toks:
             flat_tokens.append((s_idx, t))
 
-    rec_words = _transcribe_words(mp3_path, whisper_model) if whisper_model is not None else []
+    raw_rec_words = _transcribe_words(mp3_path, whisper_model) if whisper_model is not None else []
+    rec_words: list[tuple[str, float, float]] = []
+    for rw, rs, re_ in raw_rec_words:
+        expanded = [p for p in re.split(r"\s+", normalize_indonesian_tts_text(rw).strip()) if p] or [rw]
+        span = max(0.04, re_ - rs)
+        step = span / len(expanded)
+        for idx, tok in enumerate(expanded):
+            rec_words.append((tok, rs + idx * step, rs + (idx + 1) * step))
     norm_target = [re.sub(r"[^a-z0-9]", "", t.lower()) for _, t in flat_tokens]
     norm_rec = [re.sub(r"[^a-z0-9]", "", r[0].lower()) for r in rec_words]
 
