@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T18:05:07+07:00",
+  "updatedAt": "2026-12-04T20:07:26+07:00",
   "accounts": [
     "Gallery Aika",
     "Byme22",
@@ -4031,6 +4031,144 @@
         }
       },
       "distributedAt": "2026-12-04T18:04:53+07:00"
+    },
+    "27212147908": {
+      "category": "Selimut_Bayi_blanket",
+      "folderName": "27212147908_CULLINAN_Baby_Selimut_Bayi_Minky_Dot_-_Baby_Blanket_-_S",
+      "mode": "move",
+      "assignments": {
+        "Gallery Aika": {
+          "styleId": "gaya3_listicle",
+          "videoFile": "27212147908_CULLINAN_Baby_Selimut_Bayi_Minky_Dot_Baby__Gaya3_Listicle_3_Alasan.mp4",
+          "relPath": "Selimut_Bayi_blanket/27212147908_CULLINAN_Baby_Selimut_Bayi_Minky_Dot_Baby__Gaya3_Listicle_3_Alasan.mp4"
+        },
+        "Byme22": {
+          "styleId": "gaya2_racun",
+          "videoFile": "27212147908_CULLINAN_Baby_Selimut_Bayi_Minky_Dot_Baby__Gaya2_Racun_Shopee.mp4",
+          "relPath": "Selimut_Bayi_blanket/27212147908_CULLINAN_Baby_Selimut_Bayi_Minky_Dot_Baby__Gaya2_Racun_Shopee.mp4"
+        },
+        "Farid": {
+          "styleId": "gaya1_pov",
+          "videoFile": "27212147908_CULLINAN_Baby_Selimut_Bayi_Minky_Dot_Baby__Gaya1_POV_Storytelling.mp4",
+          "relPath": "Selimut_Bayi_blanket/27212147908_CULLINAN_Baby_Selimut_Bayi_Minky_Dot_Baby__Gaya1_POV_Storytelling.mp4"
+        }
+      },
+      "distributedAt": "2026-12-04T20:07:00+07:00"
+    },
+    "28287880979": {
+      "category": "Selimut_Bayi_blanket",
+      "folderName": "28287880979_BABY_LEON_Blanket_On_The_Go_Blanket_2in1_Selimut_Bayi_N",
+      "mode": "move",
+      "assignments": {
+        "Gallery Aika": {
+          "styleId": "gaya1_pov",
+          "videoFile": "28287880979_BABY_LEON_Blanket_On_The_Go_Blanket_2in1__Gaya1_POV_Storytelling.mp4",
+          "relPath": "Selimut_Bayi_blanket/28287880979_BABY_LEON_Blanket_On_The_Go_Blanket_2in1__Gaya1_POV_Storytelling.mp4"
+        },
+        "Byme22": {
+          "styleId": "gaya3_listicle",
+          "videoFile": "28287880979_BABY_LEON_Blanket_On_The_Go_Blanket_2in1__Gaya3_Listicle_3_Alasan.mp4",
+          "relPath": "Selimut_Bayi_blanket/28287880979_BABY_LEON_Blanket_On_The_Go_Blanket_2in1__Gaya3_Listicle_3_Alasan.mp4"
+        },
+        "Farid": {
+          "styleId": "gaya2_racun",
+          "videoFile": "28287880979_BABY_LEON_Blanket_On_The_Go_Blanket_2in1__Gaya2_Racun_Shopee.mp4",
+          "relPath": "Selimut_Bayi_blanket/28287880979_BABY_LEON_Blanket_On_The_Go_Blanket_2in1__Gaya2_Racun_Shopee.mp4"
+        }
+      },
+      "distributedAt": "2026-12-04T20:07:00+07:00"
+    },
+    "29725069306": {
+      "category": "Selimut_Bayi_blanket",
+      "folderName": "29725069306_Ummababyshop_Blanket_On_The_Go_-_Selimut_Bayi_Multifung",
+      "mode": "move",
+      "assignments": {
+        "Gallery Aika": {
+          "styleId": "gaya1_pov",
+          "videoFile": "29725069306_Ummababyshop_Blanket_On_The_Go_Selimut__Gaya1_POV_Storytelling.mp4",
+          "relPath": "Selimut_Bayi_blanket/29725069306_Ummababyshop_Blanket_On_The_Go_Selimut__Gaya1_POV_Storytelling.mp4"
+        },
+        "Byme22": {
+          "styleId": "gaya3_listicle",
+          "videoFile": "29725069306_Ummababyshop_Blanket_On_The_Go_Selimut__Gaya3_Listicle_3_Alasan.mp4",
+          "relPath": "Selimut_Bayi_blanket/29725069306_Ummababyshop_Blanket_On_The_Go_Selimut__Gaya3_Listicle_3_Alasan.mp4"
+        },
+        "Farid": {
+          "styleId": "gaya2_racun",
+          "videoFile": "29725069306_Ummababyshop_Blanket_On_The_Go_Selimut__Gaya2_Racun_Shopee.mp4",
+          "relPath": "Selimut_Bayi_blanket/29725069306_Ummababyshop_Blanket_On_The_Go_Selimut__Gaya2_Racun_Shopee.mp4"
+        }
+      },
+      "distributedAt": "2026-12-04T20:07:00+07:00"
+    },
+    "48950473384": {
+      "category": "Selimut_Bayi_blanket",
+      "folderName": "48950473384_BABYLEON_Selimut_Bayi_Multifungsi_Selimut_Bayi_Baru_Lah",
+      "mode": "move",
+      "assignments": {
+        "Gallery Aika": {
+          "styleId": "gaya2_racun",
+          "videoFile": "48950473384_BABYLEON_Selimut_Bayi_Multifungsi_Selimut__Gaya2_Racun_Shopee.mp4",
+          "relPath": "Selimut_Bayi_blanket/48950473384_BABYLEON_Selimut_Bayi_Multifungsi_Selimut__Gaya2_Racun_Shopee.mp4"
+        },
+        "Byme22": {
+          "styleId": "gaya1_pov",
+          "videoFile": "48950473384_BABYLEON_Selimut_Bayi_Multifungsi_Selimut__Gaya1_POV_Storytelling.mp4",
+          "relPath": "Selimut_Bayi_blanket/48950473384_BABYLEON_Selimut_Bayi_Multifungsi_Selimut__Gaya1_POV_Storytelling.mp4"
+        },
+        "Farid": {
+          "styleId": "gaya3_listicle",
+          "videoFile": "48950473384_BABYLEON_Selimut_Bayi_Multifungsi_Selimut__Gaya3_Listicle_3_Alasan.mp4",
+          "relPath": "Selimut_Bayi_blanket/48950473384_BABYLEON_Selimut_Bayi_Multifungsi_Selimut__Gaya3_Listicle_3_Alasan.mp4"
+        }
+      },
+      "distributedAt": "2026-12-04T20:07:00+07:00"
+    },
+    "13542379629": {
+      "category": "set_alat_makan_bayi_silikon_food_grade_s",
+      "folderName": "13542379629_LAKOEOFFICIALMALL_Botol_Dot_Silikon_Sendok_Makan_Bayi_S",
+      "mode": "move",
+      "assignments": {
+        "Gallery Aika": {
+          "styleId": "gaya3_listicle",
+          "videoFile": "13542379629_LAKOEOFFICIALMALL_Botol_Dot_Silikon_Sendok__Gaya3_Listicle_3_Alasan.mp4",
+          "relPath": "set_alat_makan_bayi_silikon_food_grade_s/13542379629_LAKOEOFFICIALMALL_Botol_Dot_Silikon_Sendok__Gaya3_Listicle_3_Alasan.mp4"
+        },
+        "Byme22": {
+          "styleId": "gaya2_racun",
+          "videoFile": "13542379629_LAKOEOFFICIALMALL_Botol_Dot_Silikon_Sendok__Gaya2_Racun_Shopee.mp4",
+          "relPath": "set_alat_makan_bayi_silikon_food_grade_s/13542379629_LAKOEOFFICIALMALL_Botol_Dot_Silikon_Sendok__Gaya2_Racun_Shopee.mp4"
+        },
+        "Farid": {
+          "styleId": "gaya1_pov",
+          "videoFile": "13542379629_LAKOEOFFICIALMALL_Botol_Dot_Silikon_Sendok__Gaya1_POV_Storytelling.mp4",
+          "relPath": "set_alat_makan_bayi_silikon_food_grade_s/13542379629_LAKOEOFFICIALMALL_Botol_Dot_Silikon_Sendok__Gaya1_POV_Storytelling.mp4"
+        }
+      },
+      "distributedAt": "2026-12-04T20:07:00+07:00"
+    },
+    "14308410891": {
+      "category": "set_alat_makan_bayi_silikon_food_grade_s",
+      "folderName": "14308410891_LITTLEDINO_-_BABY_SILICONE_SUCTION_HALFMOON_SET_MANGKOK",
+      "mode": "move",
+      "assignments": {
+        "Gallery Aika": {
+          "styleId": "gaya3_listicle",
+          "videoFile": "14308410891_LITTLEDINO_BABY_SILICONE_SUCTION_HALFMOON__Gaya3_Listicle_3_Alasan.mp4",
+          "relPath": "set_alat_makan_bayi_silikon_food_grade_s/14308410891_LITTLEDINO_BABY_SILICONE_SUCTION_HALFMOON__Gaya3_Listicle_3_Alasan.mp4"
+        },
+        "Byme22": {
+          "styleId": "gaya1_pov",
+          "videoFile": "14308410891_LITTLEDINO_BABY_SILICONE_SUCTION_HALFMOON__Gaya1_POV_Storytelling.mp4",
+          "relPath": "set_alat_makan_bayi_silikon_food_grade_s/14308410891_LITTLEDINO_BABY_SILICONE_SUCTION_HALFMOON__Gaya1_POV_Storytelling.mp4"
+        },
+        "Farid": {
+          "styleId": "gaya2_racun",
+          "videoFile": "14308410891_LITTLEDINO_BABY_SILICONE_SUCTION_HALFMOON__Gaya2_Racun_Shopee.mp4",
+          "relPath": "set_alat_makan_bayi_silikon_food_grade_s/14308410891_LITTLEDINO_BABY_SILICONE_SUCTION_HALFMOON__Gaya2_Racun_Shopee.mp4"
+        }
+      },
+      "distributedAt": "2026-12-04T20:07:00+07:00"
     }
   }
 }
