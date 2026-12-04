@@ -39,11 +39,11 @@ description: >-
 1. Call the `omni-tts` MCP tool **`tts_batch_live_vo`** with:
    - `source`: `<job_dir>` (`staging/omnitts_jobs/<wave>/`)
    - `output_dir`: `<audio_out_dir>` (`staging/omnitts_outputs/<wave>/`)
-   - `site`: `"aistudio_live"` (gunakan `reset_every_n: 6`) atau `"gemini_web"` (gunakan `reset_every_n: 15` jika kuota AI Studio habis)
+   - `site`: `"aistudio_live"` (gunakan `reset_every_n: 12`, 10–15x/sesi) atau `"gemini_web"` (gunakan `reset_every_n: 15` jika kuota AI Studio habis)
    - `voice`: `"Kore"`
    - `capture_mode`: `"hybrid"`
    - `output_format`: `"mp3"`
-   - `reset_every_n`: `6` (`aistudio_live`) / `15` (`gemini_web`)
+   - `reset_every_n`: `12` (`aistudio_live`) / `15` (`gemini_web`)
    - `skip_existing`: `true`
    *(Alternatively, if API keys are configured in `tts_pool_status`, `tts_speak` with `provider="gemini"` / `"auto"` and `voice="Kore"` writing `<itemId>__<styleId>.mp3` into `<audio_out_dir>` produces the same compatible output.)*
 
