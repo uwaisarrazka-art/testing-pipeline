@@ -1,0 +1,250 @@
+{
+  "itemId": "27863587095",
+  "shopId": "1356271519",
+  "category": "tenda_bermain_anak_lipat_istana_dalam_ru",
+  "folderName": "27863587095_LUKATSU_Tenda_Putri_Tenda_Mainan_Anak_Jumbo_Rumah_Kasti",
+  "title": "LUKATSU Tenda Putri Tenda Mainan Anak Jumbo Rumah Kastil Gadis Dalam Ruangan Rumah Boneka Tenda Portabel",
+  "priceDisplay": "Rp173.460",
+  "rating": 4.8,
+  "soldCount": 10000,
+  "reviewCount": 16400,
+  "productUrl": "https://shopee.co.id/LUKATSU-Tenda-Putri-Tenda-Mainan-Anak-Jumbo-Rumah-Kastil-Gadis-Dalam-Ruangan-Rumah-Boneka-Tenda-Portabel-i.1356271519.27863587095?extraParams=%7B%22display_model_id%22%3A446683304153%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rasf-m3na2cgvwdec2f",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "27863587095_LUKATSU_Tenda_Putri_Tenda_Mainan_Anak__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 0,
+      "hookBadge": "Solusi Lukatsu Tenda Putri Tenda",
+      "priceLabel": "Rp173.460",
+      "socialProofLabel": "Rating 4.8 | 10,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Sering habis waktu merakit mainan rumah rumahan anak yang punya puluhan baut dan petunjuk membingungkan?",
+          "onScreenTitle": "Masalah Harian",
+          "bulletPoints": [
+            "Sering Habis Waktu",
+            "Merakit Mainan Rumah"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "problem",
+          "spokenText": "Tenda putri Lukatsu ini cepat dirakit dalam beberapa menit sehingga anak bisa langsung bermain.",
+          "onScreenTitle": "Solusi Praktis",
+          "bulletPoints": [
+            "Tenda Putri Lukatsu",
+            "Ini Cepat Dirakit"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "feature",
+          "spokenText": "Ukurannya lega seratus tiga puluh lima kali seratus dua puluh lima sentimeter dengan tinggi seratus lima puluh sentimeter.",
+          "onScreenTitle": "Detail Bahan",
+          "bulletPoints": [
+            "Ukurannya Lega Seratus",
+            "Tiga Puluh Lima"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Sepuluh ribu unit terjual dengan enam belas ribu empat ratus ulasan bintang empat koma delapan.",
+          "onScreenTitle": "Terbukti Laris",
+          "bulletPoints": [
+            "Sepuluh Ribu Unit",
+            "Terjual Dengan Enam"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Pilih warna lembut favorit anak seharga seratus tujuh puluh tiga ribuan di keranjang!",
+          "onScreenTitle": "Cek Keranjang",
+          "bulletPoints": [
+            "Pilih Warna Lembut",
+            "Favorit Anak Seharga"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah (4.8★)",
+        "caption": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah - Tenda putri Lukatsu ini cepat dirakit dalam beberapa menit sehingga anak bisa langsung bermain. Sepuluh ribu unit terjual dengan enam belas ribu empat ratus ulasan bintang empat koma delapan.",
+        "ctaLine": "Pilih warna lembut favorit anak seharga seratus tujuh puluh tiga ribuan di keranjang!",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah - Tenda putri Lukatsu ini cepat dirakit dalam beberapa menit sehingga anak bisa langsung bermain. Sepuluh ribu unit terjual dengan enam belas ribu empat ratus ulasan bintang empat koma delapan.\n\nPilih warna lembut favorit anak seharga seratus tujuh puluh tiga ribuan di keranjang!\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "27863587095_LUKATSU_Tenda_Putri_Tenda_Mainan_Anak__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 1,
+      "hookBadge": "Pilihan Hemat Lukatsu Tenda Putri Tenda",
+      "priceLabel": "Rp173.460",
+      "socialProofLabel": "Rating 4.8 | 10,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Saat paket tenda putri Lukatsu dibuka, kainnya terasa halus dengan jendela tirai yang menambah kesan manis.",
+          "onScreenTitle": "Wajib Tahu",
+          "bulletPoints": [
+            "Saat Paket Tenda",
+            "Putri Lukatsu Dibuka"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "problem",
+          "spokenText": "Ukuran tingginya mencapai seratus lima puluh sentimeter sehingga ruang di dalamnya terasa lapang dan lega.",
+          "onScreenTitle": "Keunggulan Utama",
+          "bulletPoints": [
+            "Ukuran Tingginya Mencapai",
+            "Seratus Lima Puluh"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "feature",
+          "spokenText": "Pemasangannya ringkas tanpa alat dan mudah dilipat kembali saat ingin dibawa ke rumah nenek.",
+          "onScreenTitle": "Spesifikasi Pas",
+          "bulletPoints": [
+            "Pemasangannya Ringkas Tanp",
+            "Alat Dan Mudah"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Enam belas ribu empat ratus pembeli sudah mengulasnya dengan rating bagus empat koma delapan bintang.",
+          "onScreenTitle": "Ulasan Pembeli",
+          "bulletPoints": [
+            "Enam Belas Ribu",
+            "Empat Ratus Pembeli"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Amankan warna pilihanmu lewat ikon keranjang sebelah kiri sebelum stok habis.",
+          "onScreenTitle": "Ambil Sekarang",
+          "bulletPoints": [
+            "Amankan Warna Pilihanmu",
+            "Lewat Ikon Keranjang"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah (4.8★)",
+        "caption": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah - Ukuran tingginya mencapai seratus lima puluh sentimeter sehingga ruang di dalamnya terasa lapang dan lega. Enam belas ribu empat ratus pembeli sudah mengulasnya dengan rating bagus empat koma delapan bintang.",
+        "ctaLine": "Amankan warna pilihanmu lewat ikon keranjang sebelah kiri sebelum stok habis.",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah - Ukuran tingginya mencapai seratus lima puluh sentimeter sehingga ruang di dalamnya terasa lapang dan lega. Enam belas ribu empat ratus pembeli sudah mengulasnya dengan rating bagus empat koma delapan bintang.\n\nAmankan warna pilihanmu lewat ikon keranjang sebelah kiri sebelum stok habis.\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "27863587095_LUKATSU_Tenda_Putri_Tenda_Mainan_Anak__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 2,
+      "hookBadge": "Tiga Alasan Lukatsu Tenda Putri Tenda",
+      "priceLabel": "Rp173.460",
+      "socialProofLabel": "Rating 4.8 | 10,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Tenda mainan tipis sering mudah miring dan kusam warnanya padahal baru sebentar dipakai anak bermain.",
+          "onScreenTitle": "Kesan Pertama",
+          "bulletPoints": [
+            "Tenda Mainan Tipis",
+            "Sering Mudah Miring"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "problem",
+          "spokenText": "Pertama, tenda Lukatsu berdiri lebih tegak dengan ukuran lapang hingga tinggi seratus lima puluh sentimeter.",
+          "onScreenTitle": "Alasan Pertama",
+          "bulletPoints": [
+            "Pertama Tenda Lukatsu",
+            "Berdiri Lebih Tegak"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "feature",
+          "spokenText": "Kedua, kainnya halus dan nyaman untuk menemani anak membaca atau bermain rumah rumahan bersama teman.",
+          "onScreenTitle": "Alasan Kedua",
+          "bulletPoints": [
+            "Kedua Kainnya Halus",
+            "Dan Nyaman Untuk"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, sudah dipercaya lebih dari sepuluh ribu keluarga dengan harga seratus tujuh puluh tiga ribuan.",
+          "onScreenTitle": "Alasan Ketiga",
+          "bulletPoints": [
+            "Ketiga Sudah Dipercaya",
+            "Lebih Dari Sepuluh"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Klik tombol keranjang di bawah untuk menghadiahkan tenda putri cantik ini hari ini.",
+          "onScreenTitle": "Miliki Sekarang",
+          "bulletPoints": [
+            "Klik Tombol Keranjang",
+            "Bawah Untuk Menghadiahkan"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah (4.8★)",
+        "caption": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah - Pertama, tenda Lukatsu berdiri lebih tegak dengan ukuran lapang hingga tinggi seratus lima puluh sentimeter. Ketiga, sudah dipercaya lebih dari sepuluh ribu keluarga dengan harga seratus tujuh puluh tiga ribuan.",
+        "ctaLine": "Klik tombol keranjang di bawah untuk menghadiahkan tenda putri cantik ini hari ini.",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Lukatsu Tenda Putri Tenda Mainan Anak Jumbo Rumah - Pertama, tenda Lukatsu berdiri lebih tegak dengan ukuran lapang hingga tinggi seratus lima puluh sentimeter. Ketiga, sudah dipercaya lebih dari sepuluh ribu keluarga dengan harga seratus tujuh puluh tiga ribuan.\n\nKlik tombol keranjang di bawah untuk menghadiahkan tenda putri cantik ini hari ini.\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    }
+  ]
+}

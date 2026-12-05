@@ -1,0 +1,250 @@
+{
+  "itemId": "25519763955",
+  "shopId": "440739033",
+  "category": "sepeda_keseimbangan_balance_bike_anak_mi",
+  "folderName": "25519763955_Balance_Bike_EXOTIC_Sepeda_Anak_Roda_Tiga_Ride_on_Toys",
+  "title": "Balance Bike EXOTIC Sepeda Anak Roda Tiga Ride on Toys ET2005 | ET2008 | ET2120 | ET2135 | ET3109",
+  "priceDisplay": "Rp143.000 - Rp243.600",
+  "rating": 4.9,
+  "soldCount": 1000,
+  "reviewCount": 474,
+  "productUrl": "https://shopee.co.id/Balance-Bike-EXOTIC-Sepeda-Anak-Roda-Tiga-Ride-on-Toys-ET2005-ET2008-ET2120-ET2135-ET3109-i.440739033.25519763955?extraParams=%7B%22display_model_id%22%3A176997948476%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134253-822z7-mib4429ebnya67",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "25519763955_Balance_Bike_EXOTIC_Sepeda_Anak_Roda_Tiga__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 3,
+      "hookBadge": "Solusi Balance Bike Exotic Sepeda",
+      "priceLabel": "Rp143.000 - Rp243.600",
+      "socialProofLabel": "Rating 4.9 | 1,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Saat kemasan dibuka, sepeda roda tiga Eksotik ini langsung terasa mantap dengan pegangan anti selip.",
+          "onScreenTitle": "Masalah Harian",
+          "bulletPoints": [
+            "Saat Kemasan Dibuka",
+            "Sepeda Roda Tiga"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "problem",
+          "spokenText": "Roda tiga yang lebar menjaga keseimbangan anak pemula agar tidak mudah oleng ke samping.",
+          "onScreenTitle": "Solusi Praktis",
+          "bulletPoints": [
+            "Roda Tiga Yang",
+            "Lebar Menjaga Keseimbangan"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "feature",
+          "spokenText": "Tingginya sekitar empat puluh sembilan sentimeter dengan panjang bodi lima puluh empat sentimeter yang stabil.",
+          "onScreenTitle": "Detail Bahan",
+          "bulletPoints": [
+            "Tingginya Sekitar Empat",
+            "Puluh Sembilan Sentimeter"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Seribu unit telah terjual dengan empat ratus tujuh puluh empat ulasan bintang empat koma sembilan.",
+          "onScreenTitle": "Terbukti Laris",
+          "bulletPoints": [
+            "Seribu Unit Telah",
+            "Terjual Dengan Empat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Pilih varian warnanya mulai seratus empat puluh tiga ribuan lewat keranjang kiri!",
+          "onScreenTitle": "Cek Keranjang",
+          "bulletPoints": [
+            "Pilih Varian Warnanya",
+            "Mulai Seratus Empat"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride (4.9★)",
+        "caption": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride - Roda tiga yang lebar menjaga keseimbangan anak pemula agar tidak mudah oleng ke samping. Seribu unit telah terjual dengan empat ratus tujuh puluh empat ulasan bintang empat koma sembilan.",
+        "ctaLine": "Pilih varian warnanya mulai seratus empat puluh tiga ribuan lewat keranjang kiri!",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride - Roda tiga yang lebar menjaga keseimbangan anak pemula agar tidak mudah oleng ke samping. Seribu unit telah terjual dengan empat ratus tujuh puluh empat ulasan bintang empat koma sembilan.\n\nPilih varian warnanya mulai seratus empat puluh tiga ribuan lewat keranjang kiri!\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "25519763955_Balance_Bike_EXOTIC_Sepeda_Anak_Roda_Tiga__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 4,
+      "hookBadge": "Pilihan Hemat Balance Bike Exotic Sepeda",
+      "priceLabel": "Rp143.000 - Rp243.600",
+      "socialProofLabel": "Rating 4.9 | 1,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Mencari hadiah untuk balita usia satu sampai tiga tahun memang paling pas yang langsung melatih motorik.",
+          "onScreenTitle": "Wajib Tahu",
+          "bulletPoints": [
+            "Mencari Hadiah Untuk",
+            "Balita Usia Satu"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "problem",
+          "spokenText": "Sepeda roda tiga tanpa pedal ini aman dipakai belajar keseimbangan awal di dalam maupun luar ruangan.",
+          "onScreenTitle": "Keunggulan Utama",
+          "bulletPoints": [
+            "Sepeda Roda Tiga",
+            "Tanpa Pedal Ini"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "feature",
+          "spokenText": "Pegangan setangnya sudah dilapisi bahan anti selip serta bodinya stabil dengan lebar empat puluh dua sentimeter.",
+          "onScreenTitle": "Spesifikasi Pas",
+          "bulletPoints": [
+            "Pegangan Setangnya Sudah",
+            "Dilapisi Bahan Anti"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Empat ratus tujuh puluh empat ulasan pembeli memberi nilai empat koma sembilan untuk keamanannya.",
+          "onScreenTitle": "Ulasan Pembeli",
+          "bulletPoints": [
+            "Empat Ratus Tujuh",
+            "Puluh Empat Ulasan"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Tambahkan ke keranjang belanja sekarang mumpung pilihan warnanya masih lengkap.",
+          "onScreenTitle": "Ambil Sekarang",
+          "bulletPoints": [
+            "Tambahkan Keranjang Belanj",
+            "Sekarang Mumpung Pilihan"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride (4.9★)",
+        "caption": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride - Sepeda roda tiga tanpa pedal ini aman dipakai belajar keseimbangan awal di dalam maupun luar ruangan. Empat ratus tujuh puluh empat ulasan pembeli memberi nilai empat koma sembilan untuk keamanannya.",
+        "ctaLine": "Tambahkan ke keranjang belanja sekarang mumpung pilihan warnanya masih lengkap.",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride - Sepeda roda tiga tanpa pedal ini aman dipakai belajar keseimbangan awal di dalam maupun luar ruangan. Empat ratus tujuh puluh empat ulasan pembeli memberi nilai empat koma sembilan untuk keamanannya.\n\nTambahkan ke keranjang belanja sekarang mumpung pilihan warnanya masih lengkap.\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "25519763955_Balance_Bike_EXOTIC_Sepeda_Anak_Roda_Tiga__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 5,
+      "hookBadge": "Tiga Alasan Balance Bike Exotic Sepeda",
+      "priceLabel": "Rp143.000 - Rp243.600",
+      "socialProofLabel": "Rating 4.9 | 1,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Membuka paket sepeda roda tiga ini langsung memperlihatkan bodi rapi tanpa bagian tajam yang berbahaya.",
+          "onScreenTitle": "Kesan Pertama",
+          "bulletPoints": [
+            "Membuka Paket Sepeda",
+            "Roda Tiga Ini"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "problem",
+          "spokenText": "Pertama, pegangan anti selip membuat genggaman tangan kecil anak tetap mantap saat bermanuver.",
+          "onScreenTitle": "Alasan Pertama",
+          "bulletPoints": [
+            "Pertama Pegangan Anti",
+            "Selip Membuat Genggaman"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "feature",
+          "spokenText": "Kedua, konfigurasi roda tiga memberi rasa aman ekstra bagi balita yang baru mulai melatih keseimbangan.",
+          "onScreenTitle": "Alasan Kedua",
+          "bulletPoints": [
+            "Kedua Konfigurasi Roda",
+            "Tiga Memberi Rasa"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, terbukti disukai ratusan orang tua dengan rating tinggi empat koma sembilan bintang.",
+          "onScreenTitle": "Alasan Ketiga",
+          "bulletPoints": [
+            "Ketiga Terbukti Disukai",
+            "Ratusan Orang Tua"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Dapatkan sepeda roda tiga mulai seratus empat puluh tiga ribuan ini lewat tombol keranjang.",
+          "onScreenTitle": "Miliki Sekarang",
+          "bulletPoints": [
+            "Dapatkan Sepeda Roda",
+            "Tiga Mulai Seratus"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride (4.9★)",
+        "caption": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride - Pertama, pegangan anti selip membuat genggaman tangan kecil anak tetap mantap saat bermanuver. Ketiga, terbukti disukai ratusan orang tua dengan rating tinggi empat koma sembilan bintang.",
+        "ctaLine": "Dapatkan sepeda roda tiga mulai seratus empat puluh tiga ribuan ini lewat tombol keranjang.",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Balance Bike Exotic Sepeda Anak Roda Tiga Ride - Pertama, pegangan anti selip membuat genggaman tangan kecil anak tetap mantap saat bermanuver. Ketiga, terbukti disukai ratusan orang tua dengan rating tinggi empat koma sembilan bintang.\n\nDapatkan sepeda roda tiga mulai seratus empat puluh tiga ribuan ini lewat tombol keranjang.\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "itemId": "15847316435",
+  "shopId": "592653398",
+  "category": "tenda_bermain_anak_lipat_istana_dalam_ru",
+  "folderName": "15847316435_Tenda_Anak_Jumbo_4_-_5_Orang_Tenda_Anak_Ukuran160_X160",
+  "title": "Tenda Anak Jumbo 4 - 5 Orang / Tenda Anak Ukuran160 X160 Cm",
+  "priceDisplay": "Rp131.500 - Rp215.000",
+  "rating": 4.8,
+  "soldCount": 10000,
+  "reviewCount": 4600,
+  "productUrl": "https://shopee.co.id/Tenda-Anak-Jumbo-4-5-Orang-Tenda-Anak-Ukuran160-X160-Cm-i.592653398.15847316435?extraParams=%7B%22display_model_id%22%3A230424795766%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztp-ms0xl7447cp046",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "15847316435_Tenda_Anak_Jumbo_4_5_Orang_Tenda_Anak__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 0,
+      "hookBadge": "Solusi Tenda Anak Jumbo 4",
+      "priceLabel": "Rp131.500 - Rp215.000",
+      "socialProofLabel": "Rating 4.8 | 10,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Cari kado mainan berukuran besar yang bisa dipakai bermain ramai ramai bersama kakak, adik, dan sepupu?",
+          "onScreenTitle": "Masalah Harian",
+          "bulletPoints": [
+            "Cari Kado Mainan",
+            "Berukuran Besar Yang"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "problem",
+          "spokenText": "Tenda anak ukuran besar ini sanggup menampung empat hingga lima anak sekaligus dengan nyaman di dalamnya.",
+          "onScreenTitle": "Solusi Praktis",
+          "bulletPoints": [
+            "Tenda Anak Ukuran",
+            "Besar Ini Sanggup"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "feature",
+          "spokenText": "Bahannya memakai kain tahan air dan rangka pipa yang ringan namun berdiri kokoh saat dipasang.",
+          "onScreenTitle": "Detail Bahan",
+          "bulletPoints": [
+            "Bahannya Memakai Kain",
+            "Tahan Air Dan"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Sepuluh ribu unit terjual dengan empat ribu enam ratus ulasan bintang empat koma delapan.",
+          "onScreenTitle": "Terbukti Laris",
+          "bulletPoints": [
+            "Sepuluh Ribu Unit",
+            "Terjual Dengan Empat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Pilih model tendanya mulai seratus tiga puluh satu ribuan di keranjang kiri!",
+          "onScreenTitle": "Cek Keranjang",
+          "bulletPoints": [
+            "Pilih Model Tendanya",
+            "Mulai Seratus Tiga"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Tenda Anak Jumbo 4 5 Orang Tenda Anak (4.8★)",
+        "caption": "Tenda Anak Jumbo 4 5 Orang Tenda Anak - Tenda anak ukuran besar ini sanggup menampung empat hingga lima anak sekaligus dengan nyaman di dalamnya. Sepuluh ribu unit terjual dengan empat ribu enam ratus ulasan bintang empat koma delapan.",
+        "ctaLine": "Pilih model tendanya mulai seratus tiga puluh satu ribuan di keranjang kiri!",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Tenda Anak Jumbo 4 5 Orang Tenda Anak - Tenda anak ukuran besar ini sanggup menampung empat hingga lima anak sekaligus dengan nyaman di dalamnya. Sepuluh ribu unit terjual dengan empat ribu enam ratus ulasan bintang empat koma delapan.\n\nPilih model tendanya mulai seratus tiga puluh satu ribuan di keranjang kiri!\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "15847316435_Tenda_Anak_Jumbo_4_5_Orang_Tenda_Anak__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 1,
+      "hookBadge": "Pilihan Hemat Tenda Anak Jumbo 4",
+      "priceLabel": "Rp131.500 - Rp215.000",
+      "socialProofLabel": "Rating 4.8 | 10,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Tenda ukuran besar ini menjadi ruang bermain ideal untuk melatih interaksi sosial anak bersama teman sebayanya.",
+          "onScreenTitle": "Wajib Tahu",
+          "bulletPoints": [
+            "Tenda Ukuran Besar",
+            "Ini Menjadi Ruang"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "problem",
+          "spokenText": "Material kain tahan airnya mudah dilap bersih dan cukup sejuk berkat sirkulasi jendela di samping.",
+          "onScreenTitle": "Keunggulan Utama",
+          "bulletPoints": [
+            "Material Kain Tahan",
+            "Airnya Mudah Dilap"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "feature",
+          "spokenText": "Dalam satu paket sudah lengkap tiang penyangga dan kain tenda yang langsung siap dirakit di rumah.",
+          "onScreenTitle": "Spesifikasi Pas",
+          "bulletPoints": [
+            "Dalam Satu Paket",
+            "Sudah Lengkap Tiang"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Empat ribu enam ratus ulasan pembeli memberi nilai empat koma delapan bintang atas kelapangan ruangnya.",
+          "onScreenTitle": "Ulasan Pembeli",
+          "bulletPoints": [
+            "Empat Ribu Enam",
+            "Ratus Ulasan Pembeli"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Ambil varian warna favorit keluarga lewat keranjang sebelah kiri sekarang.",
+          "onScreenTitle": "Ambil Sekarang",
+          "bulletPoints": [
+            "Ambil Varian Warna",
+            "Favorit Keluarga Lewat"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Tenda Anak Jumbo 4 5 Orang Tenda Anak (4.8★)",
+        "caption": "Tenda Anak Jumbo 4 5 Orang Tenda Anak - Material kain tahan airnya mudah dilap bersih dan cukup sejuk berkat sirkulasi jendela di samping. Empat ribu enam ratus ulasan pembeli memberi nilai empat koma delapan bintang atas kelapangan ruangnya.",
+        "ctaLine": "Ambil varian warna favorit keluarga lewat keranjang sebelah kiri sekarang.",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Tenda Anak Jumbo 4 5 Orang Tenda Anak - Material kain tahan airnya mudah dilap bersih dan cukup sejuk berkat sirkulasi jendela di samping. Empat ribu enam ratus ulasan pembeli memberi nilai empat koma delapan bintang atas kelapangan ruangnya.\n\nAmbil varian warna favorit keluarga lewat keranjang sebelah kiri sekarang.\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "15847316435_Tenda_Anak_Jumbo_4_5_Orang_Tenda_Anak__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 2,
+      "hookBadge": "Tiga Alasan Tenda Anak Jumbo 4",
+      "priceLabel": "Rp131.500 - Rp215.000",
+      "socialProofLabel": "Rating 4.8 | 10,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Anak sering berebut tempat main di dalam rumah karena tenda kecil cuma muat satu anak saja?",
+          "onScreenTitle": "Kesan Pertama",
+          "bulletPoints": [
+            "Anak Sering Berebut",
+            "Tempat Main Dalam"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "problem",
+          "spokenText": "Pertama, tenda ukuran besar ini muat hingga lima orang sehingga waktu bermain bersama terasa jauh lebih seru.",
+          "onScreenTitle": "Alasan Pertama",
+          "bulletPoints": [
+            "Pertama Tenda Ukuran",
+            "Besar Ini Muat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "feature",
+          "spokenText": "Kedua, bahannya tahan air dan kokoh untuk dipakai bermain di ruang keluarga maupun halaman rumah.",
+          "onScreenTitle": "Alasan Kedua",
+          "bulletPoints": [
+            "Kedua Bahannya Tahan",
+            "Air Dan Kokoh"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, harganya sangat terjangkau mulai seratus tiga puluh satu ribuan untuk ukuran selapang ini.",
+          "onScreenTitle": "Alasan Ketiga",
+          "bulletPoints": [
+            "Ketiga Harganya Sangat",
+            "Terjangkau Mulai Seratus"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Yuk miliki tenda keluarga lega ini lewat tombol keranjang di bawah sekarang.",
+          "onScreenTitle": "Miliki Sekarang",
+          "bulletPoints": [
+            "Yuk Miliki Tenda",
+            "Keluarga Lega Ini"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Tenda Anak Jumbo 4 5 Orang Tenda Anak (4.8★)",
+        "caption": "Tenda Anak Jumbo 4 5 Orang Tenda Anak - Pertama, tenda ukuran besar ini muat hingga lima orang sehingga waktu bermain bersama terasa jauh lebih seru. Ketiga, harganya sangat terjangkau mulai seratus tiga puluh satu ribuan untuk ukuran selapang ini.",
+        "ctaLine": "Yuk miliki tenda keluarga lega ini lewat tombol keranjang di bawah sekarang.",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Tenda Anak Jumbo 4 5 Orang Tenda Anak - Pertama, tenda ukuran besar ini muat hingga lima orang sehingga waktu bermain bersama terasa jauh lebih seru. Ketiga, harganya sangat terjangkau mulai seratus tiga puluh satu ribuan untuk ukuran selapang ini.\n\nYuk miliki tenda keluarga lega ini lewat tombol keranjang di bawah sekarang.\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    }
+  ]
+}

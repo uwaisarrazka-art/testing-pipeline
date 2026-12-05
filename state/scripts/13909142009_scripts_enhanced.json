@@ -1,0 +1,250 @@
+{
+  "itemId": "13909142009",
+  "shopId": "31866298",
+  "category": "set_tanah_liat_clay_ringan_kering_24_war",
+  "folderName": "13909142009_Clay-On_Polymer_Clay_Ovenbaked_20_40GRAM_24_Warna_Pilih",
+  "title": "Clay-On Polymer Clay Ovenbaked 20/40GRAM 24 Warna Pilihan",
+  "priceDisplay": "Rp12.500 - Rp23.000",
+  "rating": 4.9,
+  "soldCount": 1000,
+  "reviewCount": 121,
+  "productUrl": "https://shopee.co.id/Clay-On-Polymer-Clay-Ovenbaked-20-40GRAM-24-Warna-Pilihan-i.31866298.13909142009?extraParams=%7B%22display_model_id%22%3A330896091868%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134201-820nf-mo0la2kki8lgfe",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "13909142009_Clay_On_Polymer_Clay_Ovenbaked_20_40GRAM__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 0,
+      "hookBadge": "Solusi Clay-On Polymer Clay Ovenbaked",
+      "priceLabel": "Rp12.500 - Rp23.000",
+      "socialProofLabel": "Rating 4.9 | 1,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Anak lagi suka bikin prakarya tapi hasil karyanya gampang retak dan hancur saat kering?",
+          "onScreenTitle": "Masalah Harian",
+          "bulletPoints": [
+            "Anak Lagi Suka",
+            "Bikin Prakarya Tapi"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "problem",
+          "spokenText": "Lilin polimer panggang dua puluh empat warna ini bisa mengeras permanen setelah dipanaskan di oven.",
+          "onScreenTitle": "Solusi Praktis",
+          "bulletPoints": [
+            "Lilin Polimer Panggang",
+            "Dua Puluh Empat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "feature",
+          "spokenText": "Tersedia ukuran dua puluh dan empat puluh gram dengan formula tidak beracun dan warna cerah.",
+          "onScreenTitle": "Detail Bahan",
+          "bulletPoints": [
+            "Tersedia Ukuran Dua",
+            "Puluh Dan Empat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Seribu paket telah terjual dengan seratus dua puluh satu ulasan bintang empat koma sembilan.",
+          "onScreenTitle": "Terbukti Laris",
+          "bulletPoints": [
+            "Seribu Paket Telah",
+            "Terjual Dengan Seratus"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Pilih varian warna mulai dua belas ribuan lewat keranjang sebelah kiri sekarang!",
+          "onScreenTitle": "Cek Keranjang",
+          "bulletPoints": [
+            "Pilih Varian Warna",
+            "Mulai Dua Belas"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna (4.9★)",
+        "caption": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna - Lilin polimer panggang dua puluh empat warna ini bisa mengeras permanen setelah dipanaskan di oven. Seribu paket telah terjual dengan seratus dua puluh satu ulasan bintang empat koma sembilan.",
+        "ctaLine": "Pilih varian warna mulai dua belas ribuan lewat keranjang sebelah kiri sekarang!",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna - Lilin polimer panggang dua puluh empat warna ini bisa mengeras permanen setelah dipanaskan di oven. Seribu paket telah terjual dengan seratus dua puluh satu ulasan bintang empat koma sembilan.\n\nPilih varian warna mulai dua belas ribuan lewat keranjang sebelah kiri sekarang!\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "13909142009_Clay_On_Polymer_Clay_Ovenbaked_20_40GRAM__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 1,
+      "hookBadge": "Pilihan Hemat Clay-On Polymer Clay Ovenbaked",
+      "priceLabel": "Rp12.500 - Rp23.000",
+      "socialProofLabel": "Rating 4.9 | 1,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Sekali beli paket dua puluh empat warna mulai dua belas ribuan, kreativitas anak langsung tersalurkan seharian.",
+          "onScreenTitle": "Wajib Tahu",
+          "bulletPoints": [
+            "Sekali Beli Paket",
+            "Dua Puluh Empat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "problem",
+          "spokenText": "Tekstur lilin polimernya lembut mudah dibentuk detail kecil namun tidak mudah pudar setelah dipanggang.",
+          "onScreenTitle": "Keunggulan Utama",
+          "bulletPoints": [
+            "Tekstur Lilin Polimernya",
+            "Lembut Mudah Dibentuk"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "feature",
+          "spokenText": "Aman untuk proyek prakarya maupun membuat gantungan kunci karena sudah lolos sertifikasi keamanan mainan.",
+          "onScreenTitle": "Spesifikasi Pas",
+          "bulletPoints": [
+            "Aman Untuk Proyek",
+            "Prakarya Maupun Membuat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Seratus dua puluh satu pembeli memberi nilai tinggi empat koma sembilan bintang untuk kualitas warnanya.",
+          "onScreenTitle": "Ulasan Pembeli",
+          "bulletPoints": [
+            "Seratus Dua Puluh",
+            "Satu Pembeli Memberi"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Masukkan varian ukuran dua puluh atau empat puluh gram ke keranjang belanja sekarang.",
+          "onScreenTitle": "Ambil Sekarang",
+          "bulletPoints": [
+            "Masukkan Varian Ukuran",
+            "Dua Puluh Atau"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna (4.9★)",
+        "caption": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna - Tekstur lilin polimernya lembut mudah dibentuk detail kecil namun tidak mudah pudar setelah dipanggang. Seratus dua puluh satu pembeli memberi nilai tinggi empat koma sembilan bintang untuk kualitas warnanya.",
+        "ctaLine": "Masukkan varian ukuran dua puluh atau empat puluh gram ke keranjang belanja sekarang.",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna - Tekstur lilin polimernya lembut mudah dibentuk detail kecil namun tidak mudah pudar setelah dipanggang. Seratus dua puluh satu pembeli memberi nilai tinggi empat koma sembilan bintang untuk kualitas warnanya.\n\nMasukkan varian ukuran dua puluh atau empat puluh gram ke keranjang belanja sekarang.\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "13909142009_Clay_On_Polymer_Clay_Ovenbaked_20_40GRAM__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 2,
+      "hookBadge": "Tiga Alasan Clay-On Polymer Clay Ovenbaked",
+      "priceLabel": "Rp12.500 - Rp23.000",
+      "socialProofLabel": "Rating 4.9 | 1,000+ Terjual",
+      "ctaButtonLabel": "Cek Keranjang Kiri",
+      "ttsSpeed": 1.0,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Saat pertama kali dipegang, lilin polimer ini terasa padat serta tidak lengket di tangan.",
+          "onScreenTitle": "Kesan Pertama",
+          "bulletPoints": [
+            "Saat Pertama Kali",
+            "Dipegang Lilin Polimer"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "problem",
+          "spokenText": "Pertama, melatih ketelitian jari dan imajinasi anak saat membentuk karakter atau miniatur tiga dimensi.",
+          "onScreenTitle": "Alasan Pertama",
+          "bulletPoints": [
+            "Pertama Melatih Ketelitian",
+            "Jari Dan Imajinasi"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "feature",
+          "spokenText": "Kedua, hasilnya tidak beracun dan bisa mengeras awet setelah dipanggang sesuai petunjuk kemasan.",
+          "onScreenTitle": "Alasan Kedua",
+          "bulletPoints": [
+            "Kedua Hasilnya Tidak",
+            "Beracun Dan Bisa"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, pilihan dua puluh empat warnanya lengkap dengan harga sangat hemat mulai dua belas ribuan.",
+          "onScreenTitle": "Alasan Ketiga",
+          "bulletPoints": [
+            "Ketiga Pilihan Dua",
+            "Puluh Empat Warnanya"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Segera miliki bahan prakarya berkualitas ini lewat tombol keranjang di bawah.",
+          "onScreenTitle": "Miliki Sekarang",
+          "bulletPoints": [
+            "Segera Miliki Bahan",
+            "Prakarya Berkualitas Ini"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna (4.9★)",
+        "caption": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna - Pertama, melatih ketelitian jari dan imajinasi anak saat membentuk karakter atau miniatur tiga dimensi. Ketiga, pilihan dua puluh empat warnanya lengkap dengan harga sangat hemat mulai dua belas ribuan.",
+        "ctaLine": "Segera miliki bahan prakarya berkualitas ini lewat tombol keranjang di bawah.",
+        "hashtags": "#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting",
+        "fullText": "Clay-On Polymer Clay Ovenbaked 20 40gram 24 Warna - Pertama, melatih ketelitian jari dan imajinasi anak saat membentuk karakter atau miniatur tiga dimensi. Ketiga, pilihan dua puluh empat warnanya lengkap dengan harga sangat hemat mulai dua belas ribuan.\n\nSegera miliki bahan prakarya berkualitas ini lewat tombol keranjang di bawah.\n\n#shopeeaffiliate #rekomendasi #racunshopee #perlengkapananak #parenting"
+      }
+    }
+  ]
+}
