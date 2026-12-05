@@ -10,12 +10,11 @@ description: >-
   or ingest rendered bundles.
 ---
 
-# Affiliate Batch Pipeline SOP (v5 — OmniTTS Kore Permanent Workflow + Unique Video Partition)
+# Affiliate Batch Pipeline SOP (v5 — Piper Kore Fine-Tune Permanent Workflow + Unique Video Partition)
 
 ## Recommended Wave Strategy (for Large 50–100+ Product Batches)
-- Collect raw product folders in `downloads/` freely, then process in **waves of 10–15 products** (`30–45` videos per wave).
-- Why waves: keeps local **OmniTTS Engine** (`Kore`) voice synthesis + Whisper alignment fast and keeps `gh_job/` Git pushes clean while overlapping Wave 1 GitHub Actions rendering with Wave 2 script/TTS preparation.
-- **No Colab / Kaggle TTS:** All voiceover generation is executed permanently via the **OmniTTS Engine** MCP (`omni-tts`) using voice **`Kore`**.
+- Collect raw product folders in `downloads/` freely (skip products with `< 3` usable media), then process in **waves of 15–35 products**.
+- **Permanent VO Engine:** All voiceover generation uses the fine-tuned **Piper Kore (`id_ID-kore_affiliate-medium`, Ronde 1)** workflow (`export-kore` → Google Drive `01_Voice_Job_Waves/` → `import-kore`). *(OmniTTS `export-omnitts` / `import-omnitts` remains as optional backup.)*
 
 ## Stage 1 — Scan & Inspect Pending Products
 1. Run `python scripts/scan_and_prepare.py --all-status` to list `pending` products vs already `rendered` / `skipped_no_media`.
@@ -31,29 +30,20 @@ description: >-
 6. Validate every script with `validate_enhanced_scripts(data, strict_tts=True)`, check `python scripts/script_diversity.py --v4-only`, and run `python scripts/test_pipeline.py`.
 7. If any Remotion component changed, verify `npm --prefix remotion run typecheck` and render Remotion preview stills, then visually inspect the PNGs via `read_file`.
 
-## Stage 3 — Export OmniTTS Batch Script Job
-1. Run `python scripts/voice_pack_manager.py export-omnitts --all-pending --limit 15` (auto-skips products that already have validated voice packs and runs the `v4` batch diversity gate).
-2. Outputs per-style `.txt` scripts (`<itemId>__<styleId>.txt`) to `staging/omnitts_jobs/<wave>/` along with `omnitts_job_manifest.json` and prints the exact `audio_out_dir` (`staging/omnitts_outputs/<wave>/`).
+## Stage 3 — Export Piper Kore Batch Script Job & Upload to Google Drive
+1. Run `python scripts/voice_pack_manager.py export-kore --all-pending --limit 15` (auto-skips products with valid voice packs, enforces `v4` batch diversity gate + Kore 5-sentence / 10–21 word / 0-digit / 0-symbol rules).
+2. Outputs `.txt` scripts and `kore_scripts_<N>prod_<3N>txt.zip` into `staging/kore_jobs/wave_<timestamp>/`.
+3. Upload the `.zip` to Google Drive folder `01_Voice_Job_Waves/` (`gdrive mutate upload "<zip_path>" --parent 184NXR1_v1wTo0DT--nM63CoJn5dAuoC_`) and share the Drive URL (`gdrive readonly url <file_id>`) so the Piper Kore VO agent can synthesize it.
 
-## Stage 4 — Generate Audio Kore Voiceovers via OmniTTS Engine (Permanent)
-1. Call the `omni-tts` MCP tool **`tts_batch_live_vo`** with:
-   - `source`: `<job_dir>` (`staging/omnitts_jobs/<wave>/`)
-   - `output_dir`: `<audio_out_dir>` (`staging/omnitts_outputs/<wave>/`)
-   - `site`: `"aistudio_live"` (gunakan `reset_every_n: 12`, 10–15x/sesi) atau `"gemini_web"` (gunakan `reset_every_n: 15` jika kuota AI Studio habis)
-   - `voice`: `"Kore"`
-   - `capture_mode`: `"hybrid"`
-   - `output_format`: `"mp3"`
-   - `reset_every_n`: `12` (`aistudio_live`) / `15` (`gemini_web`)
-   - `skip_existing`: `true`
-   *(Alternatively, if API keys are configured in `tts_pool_status`, `tts_speak` with `provider="gemini"` / `"auto"` and `voice="Kore"` writing `<itemId>__<styleId>.mp3` into `<audio_out_dir>` produces the same compatible output.)*
+## Stage 4 — Generate Audio via Piper Kore VO Agent
+1. The Piper Kore VO agent processes the uploaded `.txt` scripts using `id_ID-kore_affiliate-medium` (Ronde 1, `final/`) and returns `voice_pack_piper_kore_<N>prod.zip` containing `<itemId>__<styleId>.wav` and `<itemId>__<styleId>.wav.timings.json`.
 
-## Stage 5 — Master (`-11.5 LUFS`), Align with Whisper & Mandatory Audio QA Gate
-1. Import & master the OmniTTS outputs:
-   `python scripts/voice_pack_manager.py import-omnitts "<audio_out_dir>"`
-   - Applies safe start/end silence trim (`areverse` only, never mid-clip `stop_periods=1`), **Audio Kore broadcast mastering (`loudnorm=I=-11.5:TP=-1.0:LRA=7`, `makeup=1.8`)**, and `0.45s` clean tail padding.
-   - Aligns word & segment frame timestamps locally via `faster-whisper` (`small`, `language="id"`) and validates via `validate_voice_pack_dir` into `state/voices/<itemId>/`.
-2. Audit all imported `voice_timings.json` files: confirm `1.9 <= words/sec <= 3.5`, `asrSimilarity >= 0.72` (when present), and zero anomalies.
-3. Directly listen to 2–3 generated MP3 files across products/styles via `read_file` to confirm loud/clear Audio Kore volume, natural pace, clean pronunciation, and intact endings. Do NOT proceed if any issue is heard.
+## Stage 5 — Master (`-11.5 LUFS`), Import & Mandatory Audio QA Gate
+1. Import & master the Piper Kore outputs:
+   `python scripts/voice_pack_manager.py import-kore "<path-to-voice_pack_piper_kore.zip>"`
+   - Applies **Audio Kore broadcast mastering (`loudnorm=I=-11.5:TP=-1.0:LRA=7`, `makeup=1.8`)** + `0.45s` clean tail padding (`trim_silence=False` to preserve Piper's `0.0s` start timestamps), interpolates any missing word frames, and validates via `validate_voice_pack_dir` into `state/voices/<itemId>/`.
+2. Audit all imported `voice_timings.json` files: confirm `1.9 <= words/sec <= 3.5`, `duration >= 10s`, and zero anomalies.
+3. Directly listen to 2–3 generated audio files across products/styles via `read_file` to confirm loud/clear Audio Kore volume, natural pace, clean pronunciation, and intact endings. Do NOT proceed if any issue is heard.
 
 ## Stage 6 — Stage & Trigger GitHub Actions Parallel Render
 1. Stage `gh_job/`: `python scripts/github_runner.py stage --limit 10` (or `--all --voiced-only --require-video` for full wave; pass `--exclude <itemId>` to skip any problematic product without altering registry).

@@ -318,6 +318,32 @@ def cmd_status(cfg: dict[str, Any], args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export_kore(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    from scripts.kore_piper_voice import export_kore_jobs
+
+    export_kore_jobs(
+        cfg,
+        product_id=args.product,
+        all_pending=bool(args.all_pending),
+        limit=args.limit,
+        force_voices=bool(args.force_voices),
+        allow_diversity_warnings=bool(args.allow_diversity_warnings),
+        out_dir=args.out_dir,
+    )
+    return 0
+
+
+def cmd_import_kore(cfg: dict[str, Any], args: argparse.Namespace) -> int:
+    from scripts.kore_piper_voice import import_kore_outputs
+
+    import_kore_outputs(
+        cfg,
+        Path(args.source),
+        trim_silence=bool(args.trim_silence),
+    )
+    return 0
+
+
 def cmd_export_omnitts(cfg: dict[str, Any], args: argparse.Namespace) -> int:
     from scripts.omnitts_voice import export_omnitts_jobs
 
@@ -353,6 +379,18 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=None, help="Path to config.json")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    p_ke = sub.add_parser("export-kore", help="Export Kore-safe 5-sentence .txt scripts + zip for Piper Kore VO")
+    p_ke.add_argument("--product", type=str, default=None, help="Target itemId")
+    p_ke.add_argument("--all-pending", action="store_true", help="Export all eligible pending products")
+    p_ke.add_argument("--limit", type=int, default=None, help="Optional max products per wave")
+    p_ke.add_argument("--force-voices", action="store_true", help="Include products with existing valid voice packs")
+    p_ke.add_argument("--allow-diversity-warnings", action="store_true", help="Bypass v4 batch diversity gate (debug only)")
+    p_ke.add_argument("--out-dir", type=Path, default=None, help="Optional custom output directory")
+
+    p_ki = sub.add_parser("import-kore", help="Master (-11.5 LUFS) and import Piper Kore voice_pack zip or folder")
+    p_ki.add_argument("source", type=str, help="Path to voice_pack_piper_kore*.zip or extracted folder")
+    p_ki.add_argument("--trim-silence", action="store_true", help="Apply start/end silence trim before mastering")
+
     p_oe = sub.add_parser("export-omnitts", help="Export per-style .txt scripts for OmniTTS Engine (Kore)")
     p_oe.add_argument("--product", type=str, default=None, help="Target itemId")
     p_oe.add_argument("--all-pending", action="store_true", help="Export all eligible pending products")
@@ -385,6 +423,10 @@ def main() -> int:
     args = parser.parse_args()
     cfg = load_config(args.config)
 
+    if args.command == "export-kore":
+        return cmd_export_kore(cfg, args)
+    if args.command == "import-kore":
+        return cmd_import_kore(cfg, args)
     if args.command == "export-omnitts":
         return cmd_export_omnitts(cfg, args)
     if args.command == "import-omnitts":

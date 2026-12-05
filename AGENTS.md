@@ -2,26 +2,28 @@
 
 Strict invariants for all work inside this repository.
 
-## 1. Permanent OmniTTS Engine (Audio Kore) & Loudness Standard
-- **Permanent TTS Workflow (No Colab / Kaggle TTS):** All new voiceover generation MUST use the **OmniTTS Engine** MCP (`omni-tts` → `tts_batch_live_vo` with `site="aistudio_live"`, `voice="Kore"`, `capture_mode="hybrid"`, `output_format="mp3"`, or `tts_speak` with `voice="Kore"`).
+## 1. Permanent Piper Kore VO Workflow (`id_ID-kore_affiliate-medium`) & Loudness Standard
+- **Permanent TTS Workflow (Piper Kore Fine-Tune Ronde 1):** All new voiceover generation uses the **Piper Kore (`id_ID-kore_affiliate-medium`)** VO pipeline (`scripts/kore_piper_voice.py` + `scripts/voice_pack_manager.py`). *(OmniTTS `export-omnitts` / `import-omnitts` remains available as backup.)*
 - Batch export/import commands:
-  1. Export clean per-style `.txt` scripts: `python scripts/voice_pack_manager.py export-omnitts --all-pending --limit 15`
-  2. Synthesize via `omni-tts` MCP `tts_batch_live_vo` into the printed `output_dir`
-  3. Master, align (`faster-whisper` local), and validate: `python scripts/voice_pack_manager.py import-omnitts "<output_dir>"`
-- **Audio Kore Loudness & Trim Invariant:** Always master Audio Kore voiceovers to **`loudnorm=I=-11.5:TP=-1.0:LRA=7`** (`compressor makeup=1.8`, `BGM_BY_STYLE = 0.12 / 0.14 / 0.12`) in both `scripts/omnitts_voice.py` and `kaggle/pipeline_runner.py` (`_prepare_boosted_vo`). NEVER apply `silenceremove` with `stop_periods=1` (or mid-clip silence cuts); only use the `areverse` start/end-only trim (`KORE_SILENCE_TRIM`) + `0.45s` tail padding (`apad`).
+  1. Export Kore-safe 5-sentence `.txt` scripts & zip: `python scripts/voice_pack_manager.py export-kore --all-pending --limit 15` (upload zip to Google Drive `01_Voice_Job_Waves/` and share link for the Piper Kore VO agent).
+  2. Receive `voice_pack_piper_kore_*.zip` (`.wav` + `.wav.timings.json`) from the VO agent.
+  3. Master (`-11.5 LUFS`), align timestamps, and validate: `python scripts/voice_pack_manager.py import-kore "<path-to-voice_pack.zip>"`
+- **Audio Kore Loudness & Trim Invariant:** Always master Audio Kore voiceovers to **`loudnorm=I=-11.5:TP=-1.0:LRA=7`** (`compressor makeup=1.8`, `BGM_BY_STYLE = 0.12 / 0.14 / 0.12`) in `scripts/omnitts_voice.py`, `scripts/kore_piper_voice.py`, and `kaggle/pipeline_runner.py` (`_prepare_boosted_vo`). For Piper Kore WAVs, preserve `start=0.0` (`trim_silence=False`) + `0.45s` tail padding (`apad`); NEVER apply `silenceremove` with `stop_periods=1`.
 
 ## 2. Mandatory Pre-Render Audio QA Gate
 - NEVER run `github_runner.py stage` or push a render batch before completing BOTH checks on newly imported voice packs:
   1. Automated check across 100% of files: `validate_voice_pack_dir` passes, speaking rate stays in natural range (`1.9 <= words/sec <= 3.5`, no anomalies), and `asrSimilarity >= 0.72` (when present in `voice_timings.json`).
-  2. Direct listening check: inspect at least 2–3 generated MP3 files across different products/styles via `read_file` to verify natural cadence, zero reference-text leakage, clean pronunciation, and intact sentence endings.
+  2. Direct listening check: inspect at least 2–3 generated MP3/WAV files across different products/styles via `read_file` to verify natural cadence, zero reference-text leakage, clean pronunciation, and intact sentence endings.
 
-## 3. Indonesian TTS Script Standards (`v3+` & Anti-Template `v4`)
-- Every `spokenText` in `state/scripts/<itemId>_scripts_enhanced.json` (`antigravity_bespoke_v3` or `antigravity_bespoke_v4`) must contain ZERO raw digits, ZERO abbreviated units (`ml`, `gr`, `rb`, `Rp`, `%`), and ZERO raw list markers (`01.`, `02.`, `03.` → use `Pertama,`, `Kedua,`, `Ketiga,`).
+## 3. Indonesian TTS Script Standards (`v4` + Piper Kore Briefing)
+- Every `spokenText` in `state/scripts/<itemId>_scripts_enhanced.json` (`antigravity_bespoke_v4`) and exported `.txt` must follow `.agents/skills/affiliate-batch-pipeline/references/BRIEF_AGEN_NASKAH_KORE.md` & `DATABASE_EJAAN_KORE.md`:
+  - **5 sentences per script**, **10–21 words per sentence**, **ZERO raw digits** (`0-9`), **ZERO forbidden symbols** (`% Rp + & / @ # * _ " ' ( ) [ ] : ; — – - ...`), **ZERO dotted abbreviations** (`Dr.` → `Dokter`, `ml` → `mililiter`, `gr` → `gram`), and **max 1 `?` (hook S1 only) & max 1 `!` (CTA S5 only)**, max 2 commas/sentence.
+  - Use `Pertama,`, `Kedua,`, `Ketiga,` in `gaya3_listicle` (never `01.`, `02.`, `03.`), and phonetic/Indonesian spelling for English words and brand names per `DATABASE_EJAAN_KORE.md`.
 - For all new **`antigravity_bespoke_v4`** batches:
   - Generate Fact Briefs & rotated 8-angle assignments first with `python scripts/script_brief_builder.py --limit 15`.
   - Enforce ZERO non-acronym ALL-CAPS tokens (`>= 3` letters not in `TTS_ALLOWED_ACRONYMS`), ZERO glued tokens `> 16` letters, and ZERO self-repeated 5-gram clauses inside any segment.
-  - Enforce Batch Diversity Gate (`scripts/script_diversity.py`, auto-run during `voice_pack_manager.py export-omnitts`): `0` duplicate hooks, `0` duplicate style CTAs, `0` banned legacy clichés, and pairwise 3-gram Jaccard similarity `< 25%` within the same category.
-- Always validate with `validate_enhanced_scripts(payload, strict_tts=True)` and normalize via `scripts/tts_normalizer.py` before OmniTTS export (`scripts/omnitts_voice.py`).
+  - Enforce Batch Diversity Gate (`scripts/script_diversity.py`, auto-run during `voice_pack_manager.py export-kore`): `0` duplicate hooks, `0` duplicate style CTAs, `0` banned legacy clichés, and pairwise 3-gram Jaccard similarity `< 25%` within the same category.
+- Always validate with `validate_enhanced_scripts(payload, strict_tts=True)` and `validate_kore_script_text`.
 
 ## 4. Visual Engine v5 Invariants (3 Distinct Style Identities & Media Quality)
 - **3 Distinct Visual Identities & Accents:**
