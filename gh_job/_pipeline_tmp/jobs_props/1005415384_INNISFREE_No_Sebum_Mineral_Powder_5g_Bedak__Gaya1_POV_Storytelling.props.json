@@ -1,0 +1,566 @@
+{
+  "itemId": "1005415384",
+  "styleId": "gaya1_pov",
+  "layoutMode": "framed",
+  "backdropVariant": 0,
+  "productTitle": "INNISFREE No Sebum Mineral Powder 5g - Bedak Tabur Loose Powder Kontrol Minyak Matte Finish",
+  "shortTitle": "INNISFREE_No_Sebum_Mineral_Powder_5g_Bedak",
+  "priceLabel": "Rp72.800",
+  "socialProofLabel": "10.000+ Terjual • ★ 5.0 (41.029 Ulasan)",
+  "hookBadge": "Wajah Bebas Kilap Seharian",
+  "ctaButtonLabel": "Ambil Bedak Inisfri",
+  "fps": 30,
+  "durationInFrames": 873,
+  "audio": {
+    "voSrc": "jobs/1005415384/vo_gaya1_pov.mp3",
+    "bgmSrc": "assets/bgm/bgm_gaya1_lofi.mp3",
+    "bgmVolume": 0.12,
+    "sfxMap": {
+      "whoosh": "assets/sfx/whoosh.wav",
+      "pop": "assets/sfx/pop.wav",
+      "chime": "assets/sfx/chime.wav",
+      "ding": "assets/sfx/ding.wav"
+    }
+  },
+  "segments": [
+    {
+      "id": "g1_seg1",
+      "role": "hook",
+      "startFrame": 0,
+      "durationFrames": 150,
+      "onScreenTitle": "Bebas Makan Tempat",
+      "bulletPoints": [
+        "Anti Kilap",
+        "Butiran Halus"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "jobs/1005415384/media/cover_gaya1_pov.jpg",
+      "mediaWidth": 720,
+      "mediaHeight": 1280,
+      "mediaTimeline": [
+        {
+          "mediaType": "image",
+          "mediaSrc": "jobs/1005415384/media/cover_gaya1_pov.jpg",
+          "mediaWidth": 720,
+          "mediaHeight": 1280,
+          "durationFrames": 38
+        },
+        {
+          "mediaType": "video",
+          "mediaSrc": "jobs/1005415384/media/rv_01.mp4",
+          "mediaWidth": 720,
+          "mediaHeight": 1280,
+          "durationFrames": 112
+        }
+      ],
+      "sfxName": "pop"
+    },
+    {
+      "id": "g1_seg2",
+      "role": "feature",
+      "startFrame": 156,
+      "durationFrames": 174,
+      "onScreenTitle": "Tahan Minyak Lama",
+      "bulletPoints": [
+        "Mineral Alami",
+        "Hasil Matte"
+      ],
+      "mediaType": "video",
+      "mediaSrc": "jobs/1005415384/media/rv_05.mp4",
+      "mediaWidth": 640,
+      "mediaHeight": 1136,
+      "mediaTimeline": [
+        {
+          "mediaType": "video",
+          "mediaSrc": "jobs/1005415384/media/rv_05.mp4",
+          "mediaWidth": 640,
+          "mediaHeight": 1136,
+          "durationFrames": 174
+        }
+      ],
+      "sfxName": "pop"
+    },
+    {
+      "id": "g1_seg3",
+      "role": "problem",
+      "startFrame": 336,
+      "durationFrames": 179,
+      "onScreenTitle": "Isi Lima Gram",
+      "bulletPoints": [
+        "Halal & BPOM",
+        "Plus Puff"
+      ],
+      "mediaType": "video",
+      "mediaSrc": "jobs/1005415384/media/rv_01.mp4",
+      "mediaWidth": 720,
+      "mediaHeight": 1280,
+      "mediaTimeline": [
+        {
+          "mediaType": "video",
+          "mediaSrc": "jobs/1005415384/media/rv_01.mp4",
+          "mediaWidth": 720,
+          "mediaHeight": 1280,
+          "durationFrames": 179
+        }
+      ],
+      "sfxName": ""
+    },
+    {
+      "id": "g1_seg4",
+      "role": "proof",
+      "startFrame": 521,
+      "durationFrames": 167,
+      "onScreenTitle": "41 Ribu Ulasan",
+      "bulletPoints": [
+        "10.000+ Laku",
+        "Rating 5.0"
+      ],
+      "mediaType": "video",
+      "mediaSrc": "jobs/1005415384/media/rv_05.mp4",
+      "mediaWidth": 640,
+      "mediaHeight": 1136,
+      "mediaTimeline": [
+        {
+          "mediaType": "video",
+          "mediaSrc": "jobs/1005415384/media/rv_05.mp4",
+          "mediaWidth": 640,
+          "mediaHeight": 1136,
+          "durationFrames": 167
+        }
+      ],
+      "sfxName": "chime"
+    },
+    {
+      "id": "g1_seg5",
+      "role": "cta",
+      "startFrame": 694,
+      "durationFrames": 179,
+      "onScreenTitle": "Rp72.800 Saja",
+      "bulletPoints": [
+        "Cek Varian",
+        "Keranjang Kiri"
+      ],
+      "mediaType": "video",
+      "mediaSrc": "jobs/1005415384/media/rv_01.mp4",
+      "mediaWidth": 720,
+      "mediaHeight": 1280,
+      "mediaTimeline": [
+        {
+          "mediaType": "video",
+          "mediaSrc": "jobs/1005415384/media/rv_01.mp4",
+          "mediaWidth": 720,
+          "mediaHeight": 1280,
+          "durationFrames": 179
+        }
+      ],
+      "sfxName": "ding"
+    }
+  ],
+  "words": [
+    {
+      "text": "Dulu",
+      "startFrame": 0,
+      "endFrame": 15
+    },
+    {
+      "text": "riasan",
+      "startFrame": 15,
+      "endFrame": 27
+    },
+    {
+      "text": "wajah",
+      "startFrame": 27,
+      "endFrame": 40
+    },
+    {
+      "text": "selalu",
+      "startFrame": 40,
+      "endFrame": 48
+    },
+    {
+      "text": "cepat",
+      "startFrame": 48,
+      "endFrame": 54
+    },
+    {
+      "text": "luntur",
+      "startFrame": 54,
+      "endFrame": 64
+    },
+    {
+      "text": "di",
+      "startFrame": 64,
+      "endFrame": 75
+    },
+    {
+      "text": "siang",
+      "startFrame": 75,
+      "endFrame": 81
+    },
+    {
+      "text": "hari",
+      "startFrame": 81,
+      "endFrame": 91
+    },
+    {
+      "text": "karena",
+      "startFrame": 91,
+      "endFrame": 99
+    },
+    {
+      "text": "minyak",
+      "startFrame": 99,
+      "endFrame": 109
+    },
+    {
+      "text": "berlebih",
+      "startFrame": 109,
+      "endFrame": 115
+    },
+    {
+      "text": "di",
+      "startFrame": 115,
+      "endFrame": 121
+    },
+    {
+      "text": "area",
+      "startFrame": 121,
+      "endFrame": 129
+    },
+    {
+      "text": "dahi",
+      "startFrame": 129,
+      "endFrame": 134
+    },
+    {
+      "text": "dan",
+      "startFrame": 134,
+      "endFrame": 150
+    },
+    {
+      "text": "hidung?",
+      "startFrame": 150,
+      "endFrame": 167
+    },
+    {
+      "text": "Bedak",
+      "startFrame": 167,
+      "endFrame": 178
+    },
+    {
+      "text": "tabur",
+      "startFrame": 178,
+      "endFrame": 189
+    },
+    {
+      "text": "Inisfri",
+      "startFrame": 189,
+      "endFrame": 201
+    },
+    {
+      "text": "bebas",
+      "startFrame": 201,
+      "endFrame": 208
+    },
+    {
+      "text": "sebum",
+      "startFrame": 208,
+      "endFrame": 219
+    },
+    {
+      "text": "menyerap",
+      "startFrame": 219,
+      "endFrame": 230
+    },
+    {
+      "text": "kilap",
+      "startFrame": 230,
+      "endFrame": 241
+    },
+    {
+      "text": "seketika",
+      "startFrame": 241,
+      "endFrame": 250
+    },
+    {
+      "text": "sehingga",
+      "startFrame": 250,
+      "endFrame": 259
+    },
+    {
+      "text": "wajah",
+      "startFrame": 259,
+      "endFrame": 275
+    },
+    {
+      "text": "tampak",
+      "startFrame": 275,
+      "endFrame": 285
+    },
+    {
+      "text": "halus",
+      "startFrame": 285,
+      "endFrame": 298
+    },
+    {
+      "text": "lembut",
+      "startFrame": 298,
+      "endFrame": 315
+    },
+    {
+      "text": "sepanjang",
+      "startFrame": 315,
+      "endFrame": 323
+    },
+    {
+      "text": "aktivitas",
+      "startFrame": 323,
+      "endFrame": 333
+    },
+    {
+      "text": "padat.",
+      "startFrame": 333,
+      "endFrame": 344
+    },
+    {
+      "text": "Kemasan",
+      "startFrame": 344,
+      "endFrame": 357
+    },
+    {
+      "text": "lima",
+      "startFrame": 357,
+      "endFrame": 364
+    },
+    {
+      "text": "gram",
+      "startFrame": 364,
+      "endFrame": 371
+    },
+    {
+      "text": "praktis",
+      "startFrame": 371,
+      "endFrame": 382
+    },
+    {
+      "text": "sudah",
+      "startFrame": 382,
+      "endFrame": 387
+    },
+    {
+      "text": "dilengkapi",
+      "startFrame": 387,
+      "endFrame": 403
+    },
+    {
+      "text": "spons",
+      "startFrame": 403,
+      "endFrame": 409
+    },
+    {
+      "text": "empuk",
+      "startFrame": 409,
+      "endFrame": 420
+    },
+    {
+      "text": "dengan",
+      "startFrame": 420,
+      "endFrame": 428
+    },
+    {
+      "text": "kandungan",
+      "startFrame": 428,
+      "endFrame": 441
+    },
+    {
+      "text": "mineral",
+      "startFrame": 441,
+      "endFrame": 450
+    },
+    {
+      "text": "alami",
+      "startFrame": 450,
+      "endFrame": 464
+    },
+    {
+      "text": "serta",
+      "startFrame": 464,
+      "endFrame": 493
+    },
+    {
+      "text": "bersertifikat",
+      "startFrame": 493,
+      "endFrame": 499
+    },
+    {
+      "text": "halal",
+      "startFrame": 499,
+      "endFrame": 506
+    },
+    {
+      "text": "resmi.",
+      "startFrame": 506,
+      "endFrame": 516
+    },
+    {
+      "text": "Sepuluh",
+      "startFrame": 531,
+      "endFrame": 543
+    },
+    {
+      "text": "ribu",
+      "startFrame": 543,
+      "endFrame": 552
+    },
+    {
+      "text": "unit",
+      "startFrame": 552,
+      "endFrame": 559
+    },
+    {
+      "text": "lebih",
+      "startFrame": 559,
+      "endFrame": 570
+    },
+    {
+      "text": "sudah",
+      "startFrame": 570,
+      "endFrame": 576
+    },
+    {
+      "text": "laku",
+      "startFrame": 576,
+      "endFrame": 583
+    },
+    {
+      "text": "terjual",
+      "startFrame": 583,
+      "endFrame": 596
+    },
+    {
+      "text": "dengan",
+      "startFrame": 596,
+      "endFrame": 604
+    },
+    {
+      "text": "empat",
+      "startFrame": 604,
+      "endFrame": 612
+    },
+    {
+      "text": "puluh",
+      "startFrame": 612,
+      "endFrame": 625
+    },
+    {
+      "text": "satu",
+      "startFrame": 625,
+      "endFrame": 634
+    },
+    {
+      "text": "ribu",
+      "startFrame": 634,
+      "endFrame": 644
+    },
+    {
+      "text": "ulasan",
+      "startFrame": 644,
+      "endFrame": 654
+    },
+    {
+      "text": "pembeli",
+      "startFrame": 654,
+      "endFrame": 667
+    },
+    {
+      "text": "berbintang",
+      "startFrame": 667,
+      "endFrame": 675
+    },
+    {
+      "text": "lima",
+      "startFrame": 675,
+      "endFrame": 685
+    },
+    {
+      "text": "penuh.",
+      "startFrame": 685,
+      "endFrame": 712
+    },
+    {
+      "text": "Rawat",
+      "startFrame": 712,
+      "endFrame": 725
+    },
+    {
+      "text": "riasanmu",
+      "startFrame": 725,
+      "endFrame": 732
+    },
+    {
+      "text": "tetap",
+      "startFrame": 732,
+      "endFrame": 747
+    },
+    {
+      "text": "segar",
+      "startFrame": 747,
+      "endFrame": 761
+    },
+    {
+      "text": "seharga",
+      "startFrame": 761,
+      "endFrame": 769
+    },
+    {
+      "text": "tujuh",
+      "startFrame": 769,
+      "endFrame": 774
+    },
+    {
+      "text": "puluh",
+      "startFrame": 774,
+      "endFrame": 780
+    },
+    {
+      "text": "dua",
+      "startFrame": 780,
+      "endFrame": 792
+    },
+    {
+      "text": "ribuan",
+      "startFrame": 792,
+      "endFrame": 801
+    },
+    {
+      "text": "lewat",
+      "startFrame": 801,
+      "endFrame": 811
+    },
+    {
+      "text": "ikon",
+      "startFrame": 811,
+      "endFrame": 819
+    },
+    {
+      "text": "keranjang",
+      "startFrame": 819,
+      "endFrame": 826
+    },
+    {
+      "text": "sebelah",
+      "startFrame": 826,
+      "endFrame": 835
+    },
+    {
+      "text": "kiri",
+      "startFrame": 835,
+      "endFrame": 841
+    },
+    {
+      "text": "sekarang!",
+      "startFrame": 841,
+      "endFrame": 851
+    }
+  ]
+}

@@ -22,6 +22,7 @@ export const ScrambleHeadline: React.FC<{
   startFrameOffset?: number;
   lineHeight?: number;
   letterSpacing?: string;
+  instant?: boolean;
   style?: React.CSSProperties;
 }> = ({
   text,
@@ -32,6 +33,7 @@ export const ScrambleHeadline: React.FC<{
   startFrameOffset = 0,
   lineHeight = 0.98,
   letterSpacing = '-0.015em',
+  instant = false,
   style,
 }) => {
   const frame = useCurrentFrame();
@@ -42,7 +44,7 @@ export const ScrambleHeadline: React.FC<{
   // Fast 12-frame total reveal window so text locks cleanly and quickly
   const revealDuration = 12;
   const revealedText =
-    localFrame >= revealDuration
+    instant || localFrame >= revealDuration
       ? displaySource
       : displaySource
           .split('')
@@ -61,14 +63,18 @@ export const ScrambleHeadline: React.FC<{
           })
           .join('');
 
-  const opacity = interpolate(localFrame, [0, 3], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const translateY = interpolate(localFrame, [0, 8], [10, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const opacity = instant
+    ? 1
+    : interpolate(localFrame, [0, 3], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
+  const translateY = instant
+    ? 0
+    : interpolate(localFrame, [0, 8], [10, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
 
   return (
     <div

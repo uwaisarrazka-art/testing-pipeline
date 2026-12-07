@@ -18,7 +18,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from kaggle.ffmpeg_prep import prepare_product_media
+from kaggle.ffmpeg_prep import extract_best_cover_frame, prepare_product_media
 from kaggle.llm_fallback import generate_enhanced_scripts_with_qwen
 from kaggle.tts_engine import OfflineIndonesianTTS
 from scripts.script_schema import format_description_txt, validate_enhanced_scripts
@@ -474,7 +474,7 @@ def _render_preview_stills(
     cta_seg = segs[-1] if segs else None
     cta_frame = min(max(45, (cta_seg["startFrame"] + 20) if cta_seg else max(1, total - 45)), total - 1)
 
-    keyframes = [("hook", hook_frame), ("body", body_frame), ("cta", cta_frame)]
+    keyframes = [("cover_f0", 0), ("hook", hook_frame), ("body", body_frame), ("cta", cta_frame)]
     rendered_paths: list[str] = []
     gl_flag = "--gl=angle" if os.name == "nt" else "--gl=swangle"
 
@@ -683,11 +683,27 @@ def run_pipeline(
             remotion_segments: list[dict[str, Any]] = []
             used_rel_paths: set[str] = set()
             last_rel_path: str | None = None
+            total_prod_videos = len(prepared_media.get("reviewVideos", [])) + len(
+                prepared_media.get("productVideos", [])
+            )
+            has_any_video = bool(
+                style_pools["review_primary"]
+                or style_pools["prod_primary"]
+                or style_pools["review_overflow"]
+                or style_pools["prod_overflow"]
+            )
             for seg_idx, seg in enumerate(vo_res["segments"]):
                 hint = orig_segs[seg_idx].get("mediaHint") if seg_idx < len(orig_segs) else None
+                effective_pref = seg["preferredMedia"]
+                if seg_idx == 0 and has_any_video:
+                    # Always prefer real video footage over catalog photos on Frame 0 (avoids store logos)
+                    if effective_pref == "photo":
+                        effective_pref = "review"
+                    if hint and not str(hint).lower().endswith((".mp4", ".mov", ".webm", ".mkv")):
+                        hint = None
                 timeline = _build_segment_media_timeline(
                     style_pools=style_pools,
-                    preferred=seg["preferredMedia"],
+                    preferred=effective_pref,
                     seg_dur_frames=int(seg["durationFrames"]),
                     fps=fps,
                     item_id=item_id,
@@ -697,6 +713,34 @@ def run_pipeline(
                     last_rel_path=last_rel_path,
                     media_hint=hint,
                 )
+                if (
+                    seg_idx == 0
+                    and timeline
+                    and timeline[0].get("mediaType") == "video"
+                    and "/media/" in str(timeline[0].get("mediaSrc", ""))
+                ):
+                    vid_rel = str(timeline[0]["mediaSrc"]).split("/media/", 1)[1]
+                    vid_path = prepared_media_dir / vid_rel
+                    cover_name = f"cover_{style_id}.jpg"
+                    cover_path = prepared_media_dir / cover_name
+                    rank_idx = s_idx if total_prod_videos < 3 else 0
+                    dims = extract_best_cover_frame(vid_path, cover_path, rank_index=rank_idx)
+                    if dims is not None:
+                        cw, ch = dims
+                        seg_dur = int(seg["durationFrames"])
+                        cover_frames = min(38, max(24, seg_dur // 3))
+                        cover_slice = {
+                            "mediaType": "image",
+                            "mediaSrc": f"jobs/{item_id}/media/{cover_name}",
+                            "mediaWidth": cw,
+                            "mediaHeight": ch,
+                            "durationFrames": cover_frames if seg_dur >= cover_frames + 18 else seg_dur,
+                        }
+                        if seg_dur >= cover_frames + 18:
+                            timeline[0]["durationFrames"] = max(1, seg_dur - cover_frames)
+                            timeline = [cover_slice] + timeline
+                        else:
+                            timeline = [cover_slice]
                 last_src = timeline[-1].get("mediaSrc", "") if timeline else ""
                 if "/media/" in last_src:
                     last_rel_path = last_src.split("/media/", 1)[1]

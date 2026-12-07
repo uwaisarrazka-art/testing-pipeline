@@ -1,0 +1,249 @@
+{
+  "itemId": "7043233578",
+  "shopId": "3094567",
+  "category": "parfum_aroma_kopi_coklat_unik_tahan_lama",
+  "folderName": "7043233578_Kokulu_Perfume_Coffee_Black_-_Minyak_Wangi",
+  "title": "Kokulu Perfume Coffee Black - Minyak Wangi",
+  "priceDisplay": "Rp42.661",
+  "rating": 4.8,
+  "soldCount": 3000,
+  "productUrl": "https://shopee.co.id/Kokulu-Perfume-Coffee-Black-Minyak-Wangi-i.3094567.7043233578?extraParams=%7B%22display_model_id%22%3A75723518720%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztg-mq7f6zh06970c1",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "7043233578_Kokulu_Perfume_Coffee_Black_Minyak_Wangi__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 0,
+      "hookBadge": "Kopi Hitam Paduan Vanila",
+      "priceLabel": "Rp42.661",
+      "socialProofLabel": "3.000+ Terjual • ★ 4.8",
+      "ctaButtonLabel": "Cek Kokulu Coffee",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Sering kecewa parfum beraroma kopi baru disemprot pagi tapi siang hari wanginya sudah lenyap tak berbekas?",
+          "onScreenTitle": "Parfum Cepat Hilang Bau",
+          "bulletPoints": [
+            "Tahan 12 Jam",
+            "Unisex"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Parfum Kokulu varian kopi hitam memadukan kopi panggang cokelat gelap serta vanila lembut tahan dua belas jam.",
+          "onScreenTitle": "Berlapis Kopi Cokelat Dan Vanila",
+          "bulletPoints": [
+            "Woody",
+            "Hangat"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Berisi bibit impor Eropa dalam pilihan tiga puluh hingga seratus mililiter yang halal dan terdaftar resmi.",
+          "onScreenTitle": "Tersedia Tiga Ukuran Halal",
+          "bulletPoints": [
+            "30-100 Ml",
+            "BPOM"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Lebih dari tiga ribu botol terjual dari Bogor dengan rating empat koma delapan dari para pecinta aroma kopi.",
+          "onScreenTitle": "Tiga Ribu Unit Sudah Laku",
+          "bulletPoints": [
+            "Rating 4.8",
+            "3.000+ Laku"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Nikmati lapisan aroma kopi hangat ini seharga empat puluh dua ribuan di keranjang sebelah kiri!",
+          "onScreenTitle": "Cuma Empat Puluh Dua Ribuan",
+          "bulletPoints": [
+            "Rp42.661",
+            "Keranjang Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Kopi Panggang + Dark Chocolate + Vanilla! Kokulu Coffee Black",
+        "caption": "Ketahanan hingga 12 jam, bibit impor Eropa, pelarut Food Grade, BPOM & Halal.",
+        "ctaLine": "Nikmati lapisan aroma kopi hangat ini seharga empat puluh dua ribuan di keranjang sebelah kiri!",
+        "hashtags": "#Kokulu #CoffeeBlack #ParfumKopi #ParfumUnisex #ShopeeBeauty",
+        "fullText": "Kopi Panggang + Dark Chocolate + Vanilla! Kokulu Coffee Black\n\nKokulu Perfume Coffee Black - Minyak Wangi\nHarga: Rp42.661 | 3.000+ Terjual • ★ 4.8\n\nKetahanan hingga 12 jam, bibit impor Eropa, pelarut Food Grade, BPOM & Halal.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Kokulu-Perfume-Coffee-Black-Minyak-Wangi-i.3094567.7043233578?extraParams=%7B%22display_model_id%22%3A75723518720%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztg-mq7f6zh06970c1\n\n#Kokulu #CoffeeBlack #ParfumKopi #ParfumUnisex #ShopeeBeauty"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "7043233578_Kokulu_Perfume_Coffee_Black_Minyak_Wangi__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 4,
+      "hookBadge": "Aroma Unik Tahan 12 Jam",
+      "priceLabel": "Rp42.661",
+      "socialProofLabel": "3.000+ Terjual • ★ 4.8",
+      "ctaButtonLabel": "Ambil Kokulu Coffee",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Terjual lebih dari tiga ribu botol membuktikan parfum Kokulu varian kopi hitam ini memang pas di selera banyak orang.",
+          "onScreenTitle": "Laku Tiga Ribu Lebih",
+          "bulletPoints": [
+            "4.8 Bintang",
+            "BPOM"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Dari aroma pembuka kopi panggang dan cokelat gelap, perlahan berubah menjadi vanila lembut serta kesturi hangat.",
+          "onScreenTitle": "Transisi Aroma Hangat Mewah",
+          "bulletPoints": [
+            "Kopi",
+            "Kayu Aras"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "problem",
+          "spokenText": "Diproduksi memakai pelarut standar pangan yang bersertifikat halal dan izin resmi dalam tiga ukuran botol pilihan.",
+          "onScreenTitle": "Pelarut Aman Standar Pangan",
+          "bulletPoints": [
+            "Halal",
+            "3 Ukuran"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Jenis eau de parfum berkonsentrat Eropa ini sanggup menemani aktivitas kerja hingga acara malam tanpa sering semprot ulang.",
+          "onScreenTitle": "Ketahanan Panjang Dua Belas Jam",
+          "bulletPoints": [
+            "EDP",
+            "Bibit Eropa"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Cek pilihan ukuran tiga puluh, lima puluh, hingga seratus mililiternya di keranjang sebelah kiri!",
+          "onScreenTitle": "Pilih Ukuranmu Sekarang",
+          "bulletPoints": [
+            "Rp42.661",
+            "Klik Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Wangi Kopi Mewah Tahan 12 Jam! Kokulu Perfume Coffee Black",
+        "caption": "Perpaduan gourmand woody yang unik, bold, dan nyaman untuk pria maupun wanita.",
+        "ctaLine": "Cek pilihan ukuran tiga puluh, lima puluh, hingga seratus mililiternya di keranjang sebelah kiri!",
+        "hashtags": "#KokuluCoffeeBlack #ParfumKopiLokal #GourmandWoody #RacunShopee",
+        "fullText": "Wangi Kopi Mewah Tahan 12 Jam! Kokulu Perfume Coffee Black\n\nKokulu Perfume Coffee Black - Minyak Wangi\nHarga: Rp42.661 | 3.000+ Terjual • ★ 4.8\n\nPerpaduan gourmand woody yang unik, bold, dan nyaman untuk pria maupun wanita.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Kokulu-Perfume-Coffee-Black-Minyak-Wangi-i.3094567.7043233578?extraParams=%7B%22display_model_id%22%3A75723518720%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztg-mq7f6zh06970c1\n\n#KokuluCoffeeBlack #ParfumKopiLokal #GourmandWoody #RacunShopee"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "7043233578_Kokulu_Perfume_Coffee_Black_Minyak_Wangi__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 2,
+      "hookBadge": "3 Lapisan Aroma Kokulu",
+      "priceLabel": "Rp42.661",
+      "socialProofLabel": "3.000+ Terjual • ★ 4.8",
+      "ctaButtonLabel": "Beli Kokulu Di Kiri",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Saat disemprotkan, parfum Kokulu kopi hitam langsung memberi kesan hangat yang dewasa sekaligus elegan.",
+          "onScreenTitle": "Karakter Kopi Pekat Dan Hangat",
+          "bulletPoints": [
+            "Bold",
+            "Tahan 12 Jam"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Pertama, kesan awalnya dibuka oleh aroma biji kopi panggang berpadu cokelat gelap yang terasa kaya.",
+          "onScreenTitle": "Aroma Pembuka Kopi Dan Cokelat",
+          "bulletPoints": [
+            "Top Notes",
+            "Kaya"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "problem",
+          "spokenText": "Kedua, lapisan tengahnya memunculkan vanila manis lembut serta kayu aras agar aromanya tidak terlalu tajam.",
+          "onScreenTitle": "Tengah Vanila Dan Kayu Aras",
+          "bulletPoints": [
+            "Middle Notes",
+            "Lembut"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, bagian dasarnya meninggalkan kesturi hangat tahan dua belas jam lengkap dengan sertifikat halal resmi.",
+          "onScreenTitle": "Tutup Kesturi Hangat Tahan Lama",
+          "bulletPoints": [
+            "Base Notes",
+            "Halal BPOM"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Amankan varian kopi hitam Kokulu ini sekarang lewat tombol keranjang di sisi kiri!",
+          "onScreenTitle": "Checkout Sebelum Kehabisan",
+          "bulletPoints": [
+            "Rp42.661",
+            "Pojok Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "3 Catatan Aroma Kokulu Coffee Black Yang Bikin Wangi Tahan 12 Jam",
+        "caption": "Roasted coffee, dark chocolate, vanilla, cedarwood, dan musk dalam 1 botol.",
+        "ctaLine": "Amankan varian kopi hitam Kokulu ini sekarang lewat tombol keranjang di sisi kiri!",
+        "hashtags": "#KokuluPerfume #ParfumKopiIndonesia #WangiTahanLama #ShopeeVideo",
+        "fullText": "3 Catatan Aroma Kokulu Coffee Black Yang Bikin Wangi Tahan 12 Jam\n\nKokulu Perfume Coffee Black - Minyak Wangi\nHarga: Rp42.661 | 3.000+ Terjual • ★ 4.8\n\nRoasted coffee, dark chocolate, vanilla, cedarwood, dan musk dalam 1 botol.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Kokulu-Perfume-Coffee-Black-Minyak-Wangi-i.3094567.7043233578?extraParams=%7B%22display_model_id%22%3A75723518720%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztg-mq7f6zh06970c1\n\n#KokuluPerfume #ParfumKopiIndonesia #WangiTahanLama #ShopeeVideo"
+      }
+    }
+  ]
+}

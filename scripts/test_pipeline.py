@@ -1388,6 +1388,53 @@ def test_omnitts_export_and_import_workflow() -> None:
     print("PASS: test_omnitts_export_and_import_workflow")
 
 
+def test_extract_best_cover_frame() -> None:
+    import subprocess
+    from PIL import Image
+    from kaggle.ffmpeg_prep import extract_best_cover_frame
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        vid = tmp_dir / "sample.mp4"
+        out_jpg = tmp_dir / "cover.jpg"
+        # First 0.8s is solid black, followed by bright patterned testsrc2 for 2.2s
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "quiet",
+                "-f",
+                "lavfi",
+                "-i",
+                "color=c=black:s=540x960:d=0.8",
+                "-f",
+                "lavfi",
+                "-i",
+                "testsrc2=s=540x960:d=2.2",
+                "-filter_complex",
+                "[0:v][1:v]concat=n=2:v=1:a=0,format=yuv420p[v]",
+                "-map",
+                "[v]",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "ultrafast",
+                str(vid),
+            ],
+            check=True,
+        )
+        dims = extract_best_cover_frame(vid, out_jpg, duration_sec=3.0)
+        assert dims is not None and dims[0] == 540 and dims[1] == 960
+        assert out_jpg.is_file()
+        with Image.open(out_jpg) as im:
+            g = im.convert("L")
+            px = list(g.get_flattened_data()) if hasattr(g, "get_flattened_data") else list(g.getdata())
+            mean_luma = sum(px) / len(px)
+            assert mean_luma > 40.0, f"Expected bright non-black cover frame, got luma={mean_luma}"
+    print("PASS: test_extract_best_cover_frame")
+
+
 def main() -> int:
     test_scanner_and_skip_no_media()
     test_product_1_enhanced_scripts_and_descriptions()
@@ -1408,6 +1455,7 @@ def main() -> int:
     test_unique_video_per_style_and_fallback()
     test_vo_loudness_boost()
     test_omnitts_export_and_import_workflow()
+    test_extract_best_cover_frame()
     print("\nALL AUTOMATED TESTS PASSED!")
     return 0
 

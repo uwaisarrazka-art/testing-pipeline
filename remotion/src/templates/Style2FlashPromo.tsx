@@ -22,6 +22,7 @@ import { AudioLayer } from '../components/AudioLayer';
 import { StackedLabelChip } from '../components/NeoY2kAccents';
 import { SAFE_ZONE } from '../components/SafeZone';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
+import { CoverHookOverlay } from '../components/CoverHookOverlay';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
 import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
 
@@ -55,16 +56,31 @@ const PromoSegment: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const punch = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 190 },
-  });
+  const punch =
+    idx === 0
+      ? 1
+      : spring({
+          frame,
+          fps,
+          config: { damping: 14, stiffness: 190 },
+        });
   const slideY = interpolate(punch, [0, 1], [-28, 0]);
   const ctaBounce = Math.sin(frame * 0.28) * 5;
 
   const directions = ['zoom', 'left', 'right', 'up'] as const;
   const isHook = seg.role === 'hook';
+  const coverHoldFrames =
+    idx === 0
+      ? Math.min(
+          45,
+          Math.max(
+            24,
+            seg.mediaTimeline && seg.mediaTimeline[0]?.mediaType === 'image'
+              ? seg.mediaTimeline[0].durationFrames
+              : 38
+          )
+        )
+      : 38;
 
   return (
     <AbsoluteFill>
@@ -179,13 +195,20 @@ const PromoSegment: React.FC<{
           }}
         >
           <ScrambleHeadline
-            text={isHook ? hookBadge : seg.onScreenTitle}
+            text={
+              isHook
+                ? seg.onScreenTitle && seg.onScreenTitle.trim() !== hookBadge.trim()
+                  ? seg.onScreenTitle
+                  : seg.bulletPoints[0] || socialProofLabel.split('(')[0].trim()
+                : seg.onScreenTitle
+            }
             fontFamily={FONT_FAMILY}
-            fontSize={isHook ? 42 : 38}
+            fontSize={isHook ? 40 : 38}
             color={isHook ? themePalette.primaryText : '#FFFFFF'}
             uppercase
             lineHeight={0.98}
             letterSpacing="-0.02em"
+            instant={idx === 0}
           />
           {seg.bulletPoints.length > 0 && !isHook && (
             <div style={{ marginTop: 9, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -210,6 +233,18 @@ const PromoSegment: React.FC<{
           )}
         </div>
       </div>
+
+      {/* Center Cover Hook Banner (Frame 0..~38) */}
+      {idx === 0 && (
+        <CoverHookOverlay
+          visualStyle="street_promo"
+          themePalette={themePalette}
+          fontFamily={FONT_FAMILY}
+          eyebrow="Best Seller • Wajib Cek"
+          hookBadge={hookBadge}
+          coverFrames={coverHoldFrames}
+        />
+      )}
 
       {/* High-Impact Brutalist Stacked CTA */}
       {seg.role === 'cta' && (

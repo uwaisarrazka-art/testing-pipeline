@@ -22,6 +22,7 @@ import { AudioLayer } from '../components/AudioLayer';
 import { StackedLabelChip } from '../components/NeoY2kAccents';
 import { SAFE_ZONE } from '../components/SafeZone';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
+import { CoverHookOverlay } from '../components/CoverHookOverlay';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
 import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
 
@@ -65,16 +66,22 @@ const EditorialSegment: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const cardSpring = spring({
-    frame,
-    fps,
-    config: { damping: 17, stiffness: 150 },
-  });
+  const cardSpring =
+    idx === 0
+      ? 1
+      : spring({
+          frame,
+          fps,
+          config: { damping: 17, stiffness: 150 },
+        });
   const slideDown = interpolate(cardSpring, [0, 1], [-20, 0]);
-  const headerOp = interpolate(frame, [0, 5], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const headerOp =
+    idx === 0
+      ? 1
+      : interpolate(frame, [0, 5], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
 
   const stepLabel = extractStepNumber(seg.onScreenTitle, idx, totalSegments);
   const activeStepIndex = Math.min(3, Math.max(1, idx));
@@ -87,7 +94,24 @@ const EditorialSegment: React.FC<{
       : 'VIDEO DEMO';
 
   const directions = ['zoom', 'right', 'left', 'up'] as const;
-  const cleanTitle = seg.role === 'hook' ? hookBadge : seg.onScreenTitle;
+  const cleanTitle =
+    seg.role === 'hook'
+      ? seg.onScreenTitle && seg.onScreenTitle.trim() !== hookBadge.trim()
+        ? seg.onScreenTitle
+        : seg.bulletPoints[0] || socialProofLabel.split('(')[0].trim()
+      : seg.onScreenTitle;
+  const coverHoldFrames =
+    idx === 0
+      ? Math.min(
+          45,
+          Math.max(
+            24,
+            seg.mediaTimeline && seg.mediaTimeline[0]?.mediaType === 'image'
+              ? seg.mediaTimeline[0].durationFrames
+              : 38
+          )
+        )
+      : 38;
 
   return (
     <AbsoluteFill>
@@ -225,6 +249,7 @@ const EditorialSegment: React.FC<{
             uppercase={false}
             lineHeight={1.06}
             letterSpacing="-0.025em"
+            instant={idx === 0}
           />
 
           {seg.bulletPoints.length > 0 && seg.role !== 'hook' && (
@@ -259,6 +284,18 @@ const EditorialSegment: React.FC<{
           )}
         </div>
       </div>
+
+      {/* Center Cover Hook Banner (Frame 0..~38) */}
+      {idx === 0 && (
+        <CoverHookOverlay
+          visualStyle="editorial_mag"
+          themePalette={themePalette}
+          fontFamily={FONT_FAMILY}
+          eyebrow="Rekomendasi Pilihan"
+          hookBadge={hookBadge}
+          coverFrames={coverHoldFrames}
+        />
+      )}
 
       {/* Bottom Navy + Emerald Editorial CTA */}
       {seg.role === 'cta' && (

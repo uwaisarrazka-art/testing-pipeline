@@ -1,0 +1,249 @@
+{
+  "itemId": "4842572144",
+  "shopId": "3094567",
+  "category": "parfum_aroma_kopi_coklat_unik_tahan_lama",
+  "folderName": "4842572144_Kokulu_Perfume_Coklat_-_Minyak_Wangi_Unsiex",
+  "title": "Kokulu Perfume Coklat - Minyak Wangi Unsiex",
+  "priceDisplay": "Rp43.499",
+  "rating": 4.8,
+  "soldCount": 2000,
+  "productUrl": "https://shopee.co.id/Kokulu-Perfume-Coklat-Minyak-Wangi-Unsiex-i.3094567.4842572144?extraParams=%7B%22display_model_id%22%3A26143958302%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztp-multo0x4iscn7b",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "4842572144_Kokulu_Perfume_Coklat_Minyak_Wangi_Unsiex__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 4,
+      "hookBadge": "Bibit Impor Eropa Tahan Lama",
+      "priceLabel": "Rp43.499",
+      "socialProofLabel": "2.000+ Terjual • ★ 4.8",
+      "ctaButtonLabel": "Cek Kokulu Coklat",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Lebih dari dua ribu pembeli sudah memilih parfum Kokulu aroma cokelat ini dengan rating empat koma delapan.",
+          "onScreenTitle": "Terjual Dua Ribu Botol",
+          "bulletPoints": [
+            "Rating 4.8",
+            "BPOM"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Konsentrasi eau de parfum dari bibit impor Eropa memberi wangi cokelat manis segar tahan enam hingga delapan jam.",
+          "onScreenTitle": "Aroma Cokelat Manis Segar",
+          "bulletPoints": [
+            "Tahan 8 Jam",
+            "EDP"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Menggunakan pelarut standar pangan yang aman dengan pilihan ukuran botol tiga puluh hingga seratus mililiter resmi.",
+          "onScreenTitle": "Pelarut Aman Terdaftar Resmi",
+          "bulletPoints": [
+            "30-100 Ml",
+            "Izin BPOM"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Dikirim langsung dari Bogor dengan racikan wewangian yang tidak menyengat untuk pria maupun wanita.",
+          "onScreenTitle": "Kualitas Aroma Konsisten Rapi",
+          "bulletPoints": [
+            "Bibit Eropa",
+            "Bogor"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Dapatkan aroma cokelat hangat ini seharga empat puluh tiga ribuan lewat keranjang sebelah kiri sekarang!",
+          "onScreenTitle": "Cuma Empat Puluh Tiga Ribu",
+          "bulletPoints": [
+            "Rp43.499",
+            "Keranjang Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Parfum Cokelat Bibit Impor Eropa! Kokulu Perfume Coklat BPOM",
+        "caption": "Tersedia 30ml, 50ml, & 100ml. Ketahanan 6-8 jam dengan pelarut Ethanol Food Grade.",
+        "ctaLine": "Dapatkan aroma cokelat hangat ini seharga empat puluh tiga ribuan lewat keranjang sebelah kiri sekarang!",
+        "hashtags": "#KokuluPerfume #ParfumCokelat #BibitEropa #ParfumBPOM #ShopeeBeauty",
+        "fullText": "Parfum Cokelat Bibit Impor Eropa! Kokulu Perfume Coklat BPOM\n\nKokulu Perfume Coklat - Minyak Wangi Unsiex\nHarga: Rp43.499 | 2.000+ Terjual • ★ 4.8\n\nTersedia 30ml, 50ml, & 100ml. Ketahanan 6-8 jam dengan pelarut Ethanol Food Grade.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Kokulu-Perfume-Coklat-Minyak-Wangi-Unsiex-i.3094567.4842572144?extraParams=%7B%22display_model_id%22%3A26143958302%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztp-multo0x4iscn7b\n\n#KokuluPerfume #ParfumCokelat #BibitEropa #ParfumBPOM #ShopeeBeauty"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "4842572144_Kokulu_Perfume_Coklat_Minyak_Wangi_Unsiex__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 0,
+      "hookBadge": "Pilih Ukuran 30 Hingga 100ml",
+      "priceLabel": "Rp43.499",
+      "socialProofLabel": "2.000+ Terjual • ★ 4.8",
+      "ctaButtonLabel": "Ambil Kokulu Coklat",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Bosan memakai parfum aroma bunga atau buah yang baunya selalu sama dengan orang lain di sekitar?",
+          "onScreenTitle": "Bosan Parfum Wangi Pasaran",
+          "bulletPoints": [
+            "Aroma Unik",
+            "Manis Segar"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Parfum Kokulu varian cokelat menyuguhkan sensasi manis lembut yang hangat namun tetap terasa segar saat beraktivitas.",
+          "onScreenTitle": "Sentuhan Cokelat Manis Hangat",
+          "bulletPoints": [
+            "6-8 Jam",
+            "Nyaman"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "problem",
+          "spokenText": "Tersedia ukuran praktis tiga puluh, lima puluh, hingga seratus mililiter yang semuanya sudah terdaftar izin edar resmi.",
+          "onScreenTitle": "Tiga Pilihan Isi Sesuai Kebutuhan",
+          "bulletPoints": [
+            "30-100 Ml",
+            "BPOM"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Bibit impor Eropanya membuat parfum ini laku dua ribu botol dengan penilaian memuaskan empat koma delapan.",
+          "onScreenTitle": "Laku Dua Ribu Unit Lebih",
+          "bulletPoints": [
+            "Rating 4.8",
+            "Bibit Eropa"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Langsung pilih ukuran botol yang pas buatmu di tautan keranjang pojok kiri bawah!",
+          "onScreenTitle": "Pilih Ukuran Favoritmu",
+          "bulletPoints": [
+            "Rp43.499",
+            "Klik Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Tampil Beda Dengan Aroma Cokelat Manis! Kokulu Perfume EDP",
+        "caption": "Ketahanan 6-8 jam, terdaftar BPOM, dan aman di kulit serta pakaian.",
+        "ctaLine": "Langsung pilih ukuran botol yang pas buatmu di tautan keranjang pojok kiri bawah!",
+        "hashtags": "#KokuluCoklat #ParfumManis #ParfumUnik #RacunShopee",
+        "fullText": "Tampil Beda Dengan Aroma Cokelat Manis! Kokulu Perfume EDP\n\nKokulu Perfume Coklat - Minyak Wangi Unsiex\nHarga: Rp43.499 | 2.000+ Terjual • ★ 4.8\n\nKetahanan 6-8 jam, terdaftar BPOM, dan aman di kulit serta pakaian.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Kokulu-Perfume-Coklat-Minyak-Wangi-Unsiex-i.3094567.4842572144?extraParams=%7B%22display_model_id%22%3A26143958302%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztp-multo0x4iscn7b\n\n#KokuluCoklat #ParfumManis #ParfumUnik #RacunShopee"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "4842572144_Kokulu_Perfume_Coklat_Minyak_Wangi_Unsiex__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 2,
+      "hookBadge": "3 Kelebihan Kokulu Coklat",
+      "priceLabel": "Rp43.499",
+      "socialProofLabel": "2.000+ Terjual • ★ 4.8",
+      "ctaButtonLabel": "Pilih Kokulu Di Kiri",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Pilihan ukuran lengkap pada parfum Kokulu membuatnya pas dicoba dulu atau langsung dibeli sebagai hadiah.",
+          "onScreenTitle": "Cocok Untuk Stok Dan Kado",
+          "bulletPoints": [
+            "3 Ukuran",
+            "Terjangkau"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Pertama, konsentrat esensial impor Eropa membuat wanginya lebih halus menempel enam hingga delapan jam di badan.",
+          "onScreenTitle": "Bibit Pilihan Dari Eropa",
+          "bulletPoints": [
+            "Tahan Lama",
+            "Halus"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "problem",
+          "spokenText": "Kedua, racikan pelarut standar pangannya lebih nyaman digunakan serta telah terdaftar resmi untuk pemakaian harian.",
+          "onScreenTitle": "Pelarut Aman Standar Pangan",
+          "bulletPoints": [
+            "Lembut",
+            "Terdaftar"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, harganya masih sangat ramah di angka empat puluh tiga ribuan dengan dua ribu unit terjual.",
+          "onScreenTitle": "Harga Empat Puluh Tiga Ribuan",
+          "bulletPoints": [
+            "2.000+ Laku",
+            "4.8 Bintang"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Klik ikon keranjang di pojok kiri bawah sekarang untuk mencoba wangi cokelat unik ini!",
+          "onScreenTitle": "Segera Masuk Keranjang",
+          "bulletPoints": [
+            "Rp43.499",
+            "Pojok Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "3 Alasan Kokulu Perfume Coklat Ramai Diburu Pecinta Parfum Manis",
+        "caption": "Bibit impor Eropa, pelarut aman, dan tersedia 3 ukuran botol.",
+        "ctaLine": "Klik ikon keranjang di pojok kiri bawah sekarang untuk mencoba wangi cokelat unik ini!",
+        "hashtags": "#KokuluIndonesia #ParfumPriaWanita #WangiCokelat #ShopeeVideo",
+        "fullText": "3 Alasan Kokulu Perfume Coklat Ramai Diburu Pecinta Parfum Manis\n\nKokulu Perfume Coklat - Minyak Wangi Unsiex\nHarga: Rp43.499 | 2.000+ Terjual • ★ 4.8\n\nBibit impor Eropa, pelarut aman, dan tersedia 3 ukuran botol.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/Kokulu-Perfume-Coklat-Minyak-Wangi-Unsiex-i.3094567.4842572144?extraParams=%7B%22display_model_id%22%3A26143958302%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztp-multo0x4iscn7b\n\n#KokuluIndonesia #ParfumPriaWanita #WangiCokelat #ShopeeVideo"
+      }
+    }
+  ]
+}

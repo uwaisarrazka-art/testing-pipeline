@@ -21,6 +21,7 @@ import { KaraokeCaptions } from '../components/KaraokeCaptions';
 import { AudioLayer } from '../components/AudioLayer';
 import { SAFE_ZONE } from '../components/SafeZone';
 import { ScrambleHeadline } from '../components/ScrambleHeadline';
+import { CoverHookOverlay } from '../components/CoverHookOverlay';
 import { SLOT_PUSH_FRAMES, slotPushUp } from '../components/SlotPushTransition';
 import { StyleThemePalette, resolveStyleTheme } from '../components/StyleThemes';
 
@@ -54,16 +55,22 @@ const BeautySegmentVisual: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const headerSpring = spring({
-    frame,
-    fps,
-    config: { damping: 18, stiffness: 130 },
-  });
+  const headerSpring =
+    idx === 0
+      ? 1
+      : spring({
+          frame,
+          fps,
+          config: { damping: 18, stiffness: 130 },
+        });
   const headerY = interpolate(headerSpring, [0, 1], [-18, 0]);
-  const headerOp = interpolate(frame, [0, 6], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const headerOp =
+    idx === 0
+      ? 1
+      : interpolate(frame, [0, 6], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
 
   const ctaPulse = 1 + Math.sin(frame * 0.16) * 0.022;
   const directions = ['up', 'right', 'zoom', 'left'] as const;
@@ -77,7 +84,24 @@ const BeautySegmentVisual: React.FC<{
       ? 'Detail Produk'
       : 'Live Demo';
 
-  const displayTitle = seg.role === 'hook' ? hookBadge : seg.onScreenTitle;
+  const displayTitle =
+    seg.role === 'hook'
+      ? seg.onScreenTitle && seg.onScreenTitle.trim() !== hookBadge.trim()
+        ? seg.onScreenTitle
+        : seg.bulletPoints[0] || socialProofLabel.split('(')[0].trim()
+      : seg.onScreenTitle;
+  const coverHoldFrames =
+    idx === 0
+      ? Math.min(
+          45,
+          Math.max(
+            24,
+            seg.mediaTimeline && seg.mediaTimeline[0]?.mediaType === 'image'
+              ? seg.mediaTimeline[0].durationFrames
+              : 38
+          )
+        )
+      : 38;
   const subInfo =
     seg.role === 'hook'
       ? 'POV • Spill Jujur'
@@ -184,6 +208,7 @@ const BeautySegmentVisual: React.FC<{
             uppercase={false}
             lineHeight={1.08}
             letterSpacing="-0.02em"
+            instant={idx === 0}
           />
 
           {/* Soft Rounded Bullet Pills */}
@@ -210,6 +235,18 @@ const BeautySegmentVisual: React.FC<{
           )}
         </div>
       </div>
+
+      {/* Center Cover Hook Banner (Frame 0..~38) */}
+      {idx === 0 && (
+        <CoverHookOverlay
+          visualStyle="ugc_warm"
+          themePalette={themePalette}
+          fontFamily={FONT_FAMILY}
+          eyebrow="Wajib Tahu Bunda"
+          hookBadge={hookBadge}
+          coverFrames={coverHoldFrames}
+        />
+      )}
 
       {/* Warm Soft-Rounded Floating Pill CTA */}
       {seg.role === 'cta' && (

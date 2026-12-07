@@ -64,8 +64,8 @@ def probe_image_size(file_path: Path) -> tuple[int, int]:
         return int(meta.get("width") or 0), int(meta.get("height") or 0)
 
 
-def _extract_frame_gray(src: Path, seek_sec: float) -> list[int] | None:
-    """Extract a fast 96px-wide grayscale frame via ffmpeg + Pillow for visual quality scoring."""
+def _extract_frame_gray(src: Path, seek_sec: float, width: int = 96) -> tuple[list[int], int, int] | None:
+    """Extract a fast grayscale frame via ffmpeg + Pillow for visual quality scoring."""
     try:
         from PIL import Image
     except Exception:
@@ -81,7 +81,7 @@ def _extract_frame_gray(src: Path, seek_sec: float) -> list[int] | None:
         "-frames:v",
         "1",
         "-vf",
-        "scale=96:-2",
+        f"scale={int(width)}:-2",
         "-f",
         "image2pipe",
         "-vcodec",
@@ -94,9 +94,84 @@ def _extract_frame_gray(src: Path, seek_sec: float) -> list[int] | None:
     try:
         with Image.open(io.BytesIO(res.stdout)) as im:
             g = im.convert("L")
-            return list(g.getdata())
+            px = list(g.get_flattened_data()) if hasattr(g, "get_flattened_data") else list(g.getdata())
+            return px, int(g.width), int(g.height)
     except Exception:
         return None
+
+
+def _score_cover_candidate(src: Path, seek_sec: float) -> float:
+    """Score a candidate cover frame on center-weighted sharpness, brightness, and contrast."""
+    extracted = _extract_frame_gray(src, seek_sec, width=180)
+    if not extracted:
+        return -1e9
+    px, w, h = extracted
+    if w < 16 or h < 16 or not px:
+        return -1e9
+    mean = sum(px) / len(px)
+    std = math.sqrt(sum((p - mean) ** 2 for p in px) / len(px))
+    cx0, cx1 = int(w * 0.18), int(w * 0.82)
+    cy0, cy1 = int(h * 0.18), int(h * 0.82)
+    grad = []
+    for y in range(cy0, max(cy0 + 1, cy1 - 1)):
+        row = y * w
+        for x in range(cx0, max(cx0 + 1, cx1 - 1)):
+            p = px[row + x]
+            grad.append(abs(p - px[row + x + 1]) + abs(p - px[row + w + x]))
+    sharp = sum(grad) / max(1, len(grad))
+    score = sharp * 2.0 + std * 0.45
+    if mean < 55 or mean > 230:
+        score -= 40.0
+    elif 80 <= mean <= 200:
+        score += 12.0
+    return round(score, 2)
+
+
+def extract_best_cover_frame(
+    video_path: Path,
+    out_jpg: Path,
+    duration_sec: float = 0.0,
+    rank_index: int = 0,
+) -> tuple[int, int] | None:
+    """Scan candidate timestamps in a video clip and extract the sharpest, well-lit cover frame."""
+    if not video_path.is_file():
+        return None
+    dur = float(duration_sec or 0.0) or probe_duration(video_path)
+    if dur <= 0.6:
+        candidates = [0.0]
+    else:
+        pcts = [0.12, 0.24, 0.36, 0.48, 0.60, 0.72, 0.84]
+        candidates = [max(0.25, min(dur - 0.25, dur * p)) for p in pcts]
+
+    scored: list[tuple[float, float]] = []
+    for t in candidates:
+        scored.append((_score_cover_candidate(video_path, t), t))
+    scored.sort(key=lambda item: item[0], reverse=True)
+    chosen_sec = scored[min(max(0, rank_index), len(scored) - 1)][1] if scored else 0.0
+
+    out_jpg.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "quiet",
+        "-ss",
+        f"{max(0.0, chosen_sec):.2f}",
+        "-i",
+        str(video_path),
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale='min(1080,iw)':-2",
+        "-q:v",
+        "2",
+        str(out_jpg),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=20)
+    if res.returncode != 0 or not out_jpg.is_file():
+        return None
+    w, h = probe_image_size(out_jpg)
+    return (w, h) if (w > 0 and h > 0) else None
 
 
 def score_review_video(src: Path, item_meta: dict[str, Any] | None = None) -> tuple[float, dict[str, Any]]:
@@ -164,8 +239,10 @@ def score_review_video(src: Path, item_meta: dict[str, Any] | None = None) -> tu
     # 5. Fast visual frame analysis (brightness, contrast, edge sharpness, motion between 22% & 58%)
     visual_info: dict[str, float] = {}
     if dur >= 1.5 and src.is_file():
-        f1 = _extract_frame_gray(src, dur * 0.22)
-        f2 = _extract_frame_gray(src, dur * 0.58)
+        r1 = _extract_frame_gray(src, dur * 0.22)
+        r2 = _extract_frame_gray(src, dur * 0.58)
+        f1 = r1[0] if r1 else None
+        f2 = r2[0] if r2 else None
         frames = [f for f in (f1, f2) if f and len(f) > 200]
         if frames:
             means = [sum(f) / len(f) for f in frames]

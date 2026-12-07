@@ -1,0 +1,249 @@
+{
+  "itemId": "1005415384",
+  "shopId": "61504589",
+  "category": "bedak_tabur_oil_control_halus_blur_pori",
+  "folderName": "1005415384_INNISFREE_No_Sebum_Mineral_Powder_5g_-_Bedak_Tabur_Loos",
+  "title": "INNISFREE No Sebum Mineral Powder 5g - Bedak Tabur Loose Powder Kontrol Minyak Matte Finish",
+  "priceDisplay": "Rp72.800",
+  "rating": 5,
+  "soldCount": 10000,
+  "productUrl": "https://shopee.co.id/INNISFREE-No-Sebum-Mineral-Powder-5g-Bedak-Tabur-Loose-Powder-Kontrol-Minyak-Matte-Finish-i.61504589.1005415384?extraParams=%7B%22display_model_id%22%3A78178384601%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rasd-m4r6lxboga0355",
+  "affiliateUrl": "",
+  "generatedBy": "antigravity_bespoke_v4",
+  "styles": [
+    {
+      "styleId": "gaya1_pov",
+      "compositionId": "Style1PovUgc",
+      "styleLabel": "Gaya 1: POV Problem-Solution Storytelling",
+      "fileSuffix": "Gaya1_POV_Storytelling",
+      "outputBasename": "1005415384_INNISFREE_No_Sebum_Mineral_Powder_5g_Bedak__Gaya1_POV_Storytelling",
+      "layoutMode": "framed",
+      "backdropVariant": 0,
+      "hookBadge": "Wajah Bebas Kilap Seharian",
+      "priceLabel": "Rp72.800",
+      "socialProofLabel": "10.000+ Terjual • ★ 5.0 (41.029 Ulasan)",
+      "ctaButtonLabel": "Ambil Bedak Inisfri",
+      "ttsSpeed": 1.02,
+      "narrationSegments": [
+        {
+          "id": "g1_seg1",
+          "role": "hook",
+          "spokenText": "Dulu riasan wajah selalu cepat luntur di siang hari karena minyak berlebih di area dahi dan hidung?",
+          "onScreenTitle": "Bebas Makan Tempat",
+          "bulletPoints": [
+            "Anti Kilap",
+            "Butiran Halus"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg2",
+          "role": "feature",
+          "spokenText": "Bedak tabur Inisfri bebas sebum menyerap kilap seketika sehingga wajah tampak halus lembut sepanjang aktivitas padat.",
+          "onScreenTitle": "Tahan Minyak Lama",
+          "bulletPoints": [
+            "Mineral Alami",
+            "Hasil Matte"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg3",
+          "role": "problem",
+          "spokenText": "Kemasan lima gram praktis sudah dilengkapi spons empuk dengan kandungan mineral alami serta bersertifikat halal resmi.",
+          "onScreenTitle": "Isi Lima Gram",
+          "bulletPoints": [
+            "Halal & BPOM",
+            "Plus Puff"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg4",
+          "role": "proof",
+          "spokenText": "Sepuluh ribu unit lebih sudah laku terjual dengan empat puluh satu ribu ulasan pembeli berbintang lima penuh.",
+          "onScreenTitle": "41 Ribu Ulasan",
+          "bulletPoints": [
+            "10.000+ Laku",
+            "Rating 5.0"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g1_seg5",
+          "role": "cta",
+          "spokenText": "Rawat riasanmu tetap segar seharga tujuh puluh dua ribuan lewat ikon keranjang sebelah kiri sekarang!",
+          "onScreenTitle": "Rp72.800 Saja",
+          "bulletPoints": [
+            "Cek Varian",
+            "Keranjang Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Wajah Cepat Berminyak? Bedak Mineral Inisfri Ini Solusinya!",
+        "caption": "Bedak tabur mineral Inisfri 5g dengan squalane dan mineral alami untuk tampilan matte bebas kilap.",
+        "ctaLine": "Rawat riasanmu tetap segar seharga tujuh puluh dua ribuan lewat ikon keranjang sebelah kiri sekarang!",
+        "hashtags": "#Innisfree #BedakTabur #OilControl #MakeupMatte #RacunShopee",
+        "fullText": "Wajah Cepat Berminyak? Bedak Mineral Inisfri Ini Solusinya!\n\nINNISFREE No Sebum Mineral Powder 5g - Bedak Tabur Loose Powder Kontrol Minyak Matte Finish\nHarga: Rp72.800 | 10.000+ Terjual • ★ 5.0 (41.029 Ulasan)\n\nBedak tabur mineral Inisfri 5g dengan squalane dan mineral alami untuk tampilan matte bebas kilap.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/INNISFREE-No-Sebum-Mineral-Powder-5g-Bedak-Tabur-Loose-Powder-Kontrol-Minyak-Matte-Finish-i.61504589.1005415384?extraParams=%7B%22display_model_id%22%3A78178384601%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rasd-m4r6lxboga0355\n\n#Innisfree #BedakTabur #OilControl #MakeupMatte #RacunShopee"
+      }
+    },
+    {
+      "styleId": "gaya2_racun",
+      "compositionId": "Style2FlashPromo",
+      "styleLabel": "Gaya 2: Hard-Sell Racun Shopee & Review Jujur Cepat",
+      "fileSuffix": "Gaya2_Racun_Shopee",
+      "outputBasename": "1005415384_INNISFREE_No_Sebum_Mineral_Powder_5g_Bedak__Gaya2_Racun_Shopee",
+      "layoutMode": "framed",
+      "backdropVariant": 2,
+      "hookBadge": "Hitung Hemat Bedak Korea",
+      "priceLabel": "Rp72.800",
+      "socialProofLabel": "10.000+ Terjual • ★ 5.0 (41.029 Ulasan)",
+      "ctaButtonLabel": "Cek Promo Inisfri",
+      "ttsSpeed": 1.08,
+      "narrationSegments": [
+        {
+          "id": "g2_seg1",
+          "role": "hook",
+          "spokenText": "Sering boros kertas minyak atau bedak padat tebal yang malah bikin riasan terlihat retak dan berat di kulit?",
+          "onScreenTitle": "Awet Berbulan-Bulan",
+          "bulletPoints": [
+            "Partikel Halus",
+            "Irit Pakai"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg2",
+          "role": "feature",
+          "spokenText": "Sekali tepuk tipis bedak tabur Inisfri, kilau wajah langsung mereda tanpa menyumbat pori maupun terasa kering.",
+          "onScreenTitle": "Kunci Riasan Matte",
+          "bulletPoints": [
+            "Squalane Alami",
+            "Ringan Dipakai"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg3",
+          "role": "problem",
+          "spokenText": "Kandungan mineral garam dan skualan di dalamnya aman untuk kulit sensitif maupun kulit kering dan berminyak.",
+          "onScreenTitle": "Formula Lembut",
+          "bulletPoints": [
+            "Aman Sensitif",
+            "Izin Resmi"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg4",
+          "role": "proof",
+          "spokenText": "Empat puluh satu ribu lebih ulasan bintang lima membuktikan kualitas pengunci riasan ini memang awet berbulan bulan.",
+          "onScreenTitle": "Rating Sempurna",
+          "bulletPoints": [
+            "41.029 Review",
+            "Terbukti Laris"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g2_seg5",
+          "role": "cta",
+          "spokenText": "Langsung amankan bedak mineral populer ini sebelum stok habis di tautan keranjang kiri bawah!",
+          "onScreenTitle": "Stok Siap Kirim",
+          "bulletPoints": [
+            "Rp72.800",
+            "Klik Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "Irit Banget! Bedak Tabur Inisfri Awet Dipakai Tiap Hari",
+        "caption": "Tepuk tipis saja sudah tahan minyak seharian. Terdaftar BPOM & halal, cocok semua jenis kulit.",
+        "ctaLine": "Langsung amankan bedak mineral populer ini sebelum stok habis di tautan keranjang kiri bawah!",
+        "hashtags": "#InnisfreeIndonesia #LoosePowder #BedakAntiMinyak #ShopeeBeauty",
+        "fullText": "Irit Banget! Bedak Tabur Inisfri Awet Dipakai Tiap Hari\n\nINNISFREE No Sebum Mineral Powder 5g - Bedak Tabur Loose Powder Kontrol Minyak Matte Finish\nHarga: Rp72.800 | 10.000+ Terjual • ★ 5.0 (41.029 Ulasan)\n\nTepuk tipis saja sudah tahan minyak seharian. Terdaftar BPOM & halal, cocok semua jenis kulit.\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/INNISFREE-No-Sebum-Mineral-Powder-5g-Bedak-Tabur-Loose-Powder-Kontrol-Minyak-Matte-Finish-i.61504589.1005415384?extraParams=%7B%22display_model_id%22%3A78178384601%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rasd-m4r6lxboga0355\n\n#InnisfreeIndonesia #LoosePowder #BedakAntiMinyak #ShopeeBeauty"
+      }
+    },
+    {
+      "styleId": "gaya3_listicle",
+      "compositionId": "Style3EditorialListicle",
+      "styleLabel": "Gaya 3: Listicle 3 Alasan Wajib Punya (Soft-Sell)",
+      "fileSuffix": "Gaya3_Listicle_3_Alasan",
+      "outputBasename": "1005415384_INNISFREE_No_Sebum_Mineral_Powder_5g_Bedak__Gaya3_Listicle_3_Alasan",
+      "layoutMode": "framed",
+      "backdropVariant": 4,
+      "hookBadge": "3 Alasan Wajib Punya",
+      "priceLabel": "Rp72.800",
+      "socialProofLabel": "10.000+ Terjual • ★ 5.0 (41.029 Ulasan)",
+      "ctaButtonLabel": "Pilih Inisfri Sekarang",
+      "ttsSpeed": 1.04,
+      "narrationSegments": [
+        {
+          "id": "g3_seg1",
+          "role": "hook",
+          "spokenText": "Kemasan bedak tabur Inisfri terlihat mungil dan rapi sehingga sangat ringkas dibawa bepergian di dalam tas kecil.",
+          "onScreenTitle": "Kemasan Mungil Praktis",
+          "bulletPoints": [
+            "Muat Di Pouch",
+            "Anti Tumpah"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg2",
+          "role": "feature",
+          "spokenText": "Pertama, butiran bedak halusnya efektif menahan minyak berlebih di zona te tanpa membuat wajah tampak abu abu.",
+          "onScreenTitle": "Kontrol Sebum Instan",
+          "bulletPoints": [
+            "Matte Alami",
+            "Bebas Kilau"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg3",
+          "role": "problem",
+          "spokenText": "Kedua, formulanya sudah mengantongi izin edar resmi dan sertifikat halal sehingga nyaman dipakai rutin setiap hari.",
+          "onScreenTitle": "Aman Semua Kulit",
+          "bulletPoints": [
+            "Izin BPOM",
+            "Sertifikat Halal"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg4",
+          "role": "proof",
+          "spokenText": "Ketiga, empat puluh satu ribu pembeli memberi rating lima sempurna karena hasilnya lembut seperti tanpa riasan.",
+          "onScreenTitle": "Teruji Puluhan Ribu",
+          "bulletPoints": [
+            "Rating 5.0",
+            "10rb+ Terjual"
+          ],
+          "preferredMedia": "review"
+        },
+        {
+          "id": "g3_seg5",
+          "role": "cta",
+          "spokenText": "Segera miliki pengunci riasan andalan Inisfri dengan menekan ikon keranjang sebelah kiri layar!",
+          "onScreenTitle": "Miliki Sekarang",
+          "bulletPoints": [
+            "Harga 72rb",
+            "Tombol Kiri"
+          ],
+          "preferredMedia": "review"
+        }
+      ],
+      "description": {
+        "title": "3 Alasan Bedak Tabur Inisfri Selalu Masuk Tas Harian",
+        "caption": "Ringkas dibawa, menahan kilap seharian, dan aman untuk kulit sensitif. Cek selengkapnya!",
+        "ctaLine": "Segera miliki pengunci riasan andalan Inisfri dengan menekan ikon keranjang sebelah kiri layar!",
+        "hashtags": "#BedakInisfri #ListicleBeauty #SkincareHalal #BedakKorea",
+        "fullText": "3 Alasan Bedak Tabur Inisfri Selalu Masuk Tas Harian\n\nINNISFREE No Sebum Mineral Powder 5g - Bedak Tabur Loose Powder Kontrol Minyak Matte Finish\nHarga: Rp72.800 | 10.000+ Terjual • ★ 5.0 (41.029 Ulasan)\n\nRingkas dibawa, menahan kilap seharian, dan aman untuk kulit sensitif. Cek selengkapnya!\n\nCek detail & promo di keranjang kiri bawah:\nhttps://shopee.co.id/INNISFREE-No-Sebum-Mineral-Powder-5g-Bedak-Tabur-Loose-Powder-Kontrol-Minyak-Matte-Finish-i.61504589.1005415384?extraParams=%7B%22display_model_id%22%3A78178384601%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-7rasd-m4r6lxboga0355\n\n#BedakInisfri #ListicleBeauty #SkincareHalal #BedakKorea"
+      }
+    }
+  ]
+}

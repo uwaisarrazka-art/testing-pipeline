@@ -234,10 +234,13 @@ const SingleSliceStage: React.FC<{
   // === MODE 1: FULL SCREEN VIDEO (0% crop on 9:16, 0% crop hero on wider photos) ===
   if (layoutMode === 'fullscreen') {
     const isPortraitFullBleed = natAR <= 0.62;
-    const fadeIn = interpolate(frame, [0, 5], [0.88, 1], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
+    const isInstantFullscreen = segmentIndex === 0 && !isSubCut;
+    const fadeIn = isInstantFullscreen
+      ? 1
+      : interpolate(frame, [0, 5], [0.88, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
 
     if (isPortraitFullBleed) {
       return (
@@ -355,13 +358,16 @@ const SingleSliceStage: React.FC<{
   }
 
   // === MODE 2: FRAMED HERO CARD (<= 4.5% or 0% crop, rich theme-matched frame & drop shadow!) ===
-  const enter = spring({
-    frame,
-    fps,
-    config: { damping: 17, stiffness: 135, mass: 0.95 },
-  });
+  const isInstantCover = segmentIndex === 0 && !isSubCut;
+  const enter = isInstantCover
+    ? 1
+    : spring({
+        frame,
+        fps,
+        config: { damping: 17, stiffness: 135, mass: 0.95 },
+      });
 
-  const floatY = isStreet ? 0 : Math.sin(frame * 0.065) * 3.0;
+  const floatY = isStreet || isInstantCover ? 0 : Math.sin(frame * 0.065) * 3.0;
   const enterTx =
     enterDirection === 'left'
       ? interpolate(enter, [0, 1], [-45, 0])
@@ -374,10 +380,12 @@ const SingleSliceStage: React.FC<{
       ? interpolate(enter, [0, 1], [0.92, 1])
       : interpolate(enter, [0, 1], [0.96, 1]);
 
-  const opacity = interpolate(frame, [0, 5], [0.85, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const opacity = isInstantCover
+    ? 1
+    : interpolate(frame, [0, 5], [0.85, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
 
   const bezelPad = isStreet ? 9 : 10;
   const borderW = isStreet ? 4 : 2.5;
