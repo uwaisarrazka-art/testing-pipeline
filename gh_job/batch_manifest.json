@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-19T07:19:36+07:00",
+  "selectedCount": 2,
+  "totalEligible": 2,
+  "products": [
+    {
+      "itemId": "26735847980",
+      "shopId": "287342702",
+      "category": "mug_listrik_pemanas_kopi_portable_travel",
+      "folderName": "26735847980_Carinware(PROMO)TERLARIS_Mug_electrik_Electric_heating",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\mug_listrik_pemanas_kopi_portable_travel\\26735847980_Carinware(PROMO)TERLARIS_Mug_electrik_Electric_heating",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\mug_listrik_pemanas_kopi_portable_travel\\26735847980_Carinware(PROMO)TERLARIS_Mug_electrik_Electric_heating",
+      "title": "Carinware(PROMO)TERLARIS Mug electrik/Electric heating cup/teko listrik/mug elecktrik",
+      "shortTitle": "Carinware_TERLARIS_Mug_electrik_Electric",
+      "priceDisplay": "Rp51.900 - Rp58.500",
+      "soldCount": 831,
+      "rating": 4.8,
+      "reviewCount": 366,
+      "productUrl": "https://shopee.co.id/Carinware(PROMO)TERLARIS-Mug-electrik-Electric-heating-cup-teko-listrik-mug-elecktrik-i.287342702.26735847980?extraParams=%7B%22display_model_id%22%3A311623990999%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-81ztg-msy9inlkpde1ea",
+      "affiliateUrl": "",
+      "keywordTag": "mug listrik pemanas kopi portable travel",
+      "description": "*Mug yang dapat digunakan untuk memanaskan atau memasak bahan bahan yang menggunakan air ,hingga memanaskan air \n*Sangat cocok di gunakan untuk kamu yang tak mau repot untuj membuat kopi atau teh saat dikosan,kantor atau rumah\n*Menggunakan bahan stainless steel teknologi terbaru,awet dan kuat dengan daya 400W,voltase listrik 220V-50z\n\nNote :Mohon baca deskripsi terlebih dahulu ya kak sebelum order.Disarankan untuk order dus atau bubble tambahan agar aman dalam proses pengiriman.Segala kerusakan yang diakibatkan oleh jasa kirim, kka bisa klaim kepada kami di sertai video unboxing saat buka paket , agar bisa dilakukan pengembalian produk,\n\nFYI : Kami berkomitmen setiap barang yg dipesan, akan kami cek terlebih dahulu dan yg dikirim pasti dalam kondisi bagus. kami selalu berusaha mengutamakan kepuasan konsumen kami \n\nSelamat berbelanja dan jangan lupa follow",
+      "sourceHash": "sha256:866d32145339df08320f5b99",
+      "expectedBasenames": [
+        "26735847980_Carinware_TERLARIS_Mug_electrik_Electric__Gaya1_POV_Storytelling",
+        "26735847980_Carinware_TERLARIS_Mug_electrik_Electric__Gaya2_Racun_Shopee",
+        "26735847980_Carinware_TERLARIS_Mug_electrik_Electric__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 916349,
+            "durationSec": 8.96,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_02.mp4",
+            "filename": "review_02.mp4",
+            "sizeBytes": 599241,
+            "durationSec": 5.44,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 571270,
+            "durationSec": 4.96,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 941805,
+            "durationSec": 9.28,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 937545,
+            "durationSec": 10.8,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_06.mp4",
+            "filename": "review_06.mp4",
+            "sizeBytes": 1215478,
+            "durationSec": 11.8,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 741509,
+            "durationSec": 6.73,
+            "width": 1138,
+            "height": 640,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 996388,
+            "durationSec": 11.42,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 1073340,
+            "durationSec": 9.44,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_10.mp4",
+            "filename": "review_10.mp4",
+            "sizeBytes": 507301,
+            "durationSec": 5.92,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 303979,
+            "durationSec": 3.21,
+            "width": 640,
+            "height": 1152,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 904741,
+            "durationSec": 11.09,
+            "width": 854,
+            "height": 480,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 12,
+          "total": 12
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\26735847980_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    },
+    {
+      "itemId": "49112717075",
+      "shopId": "190964877",
+      "category": "mug_listrik_pemanas_kopi_portable_travel",
+      "folderName": "49112717075_Teko_Listrik_New_Mug_TM14_1.4L_Gelas_Pemanas_Air_Mini_C",
+      "sourceDir": "e:\\AI PLAYGROUND\\Antigravity Playground\\ShopeeAffiliateStudio\\downloads\\mug_listrik_pemanas_kopi_portable_travel\\49112717075_Teko_Listrik_New_Mug_TM14_1.4L_Gelas_Pemanas_Air_Mini_C",
+      "outputDir": "e:\\Affiliate Video Automation\\output\\mug_listrik_pemanas_kopi_portable_travel\\49112717075_Teko_Listrik_New_Mug_TM14_1.4L_Gelas_Pemanas_Air_Mini_C",
+      "title": "Teko Listrik New Mug TM14 1.4L Gelas Pemanas Air Mini Cepat Mendidih Untuk Kos & Traveling",
+      "shortTitle": "Teko_Listrik_New_Mug_TM14_1_4L_Gelas",
+      "priceDisplay": "Rp46.599 - Rp59.999",
+      "soldCount": 1000,
+      "rating": 4.9,
+      "reviewCount": 462,
+      "productUrl": "https://shopee.co.id/Teko-Listrik-New-Mug-TM14-1.4L-Gelas-Pemanas-Air-Mini-Cepat-Mendidih-Untuk-Kos-Traveling-i.190964877.49112717075?extraParams=%7B%22display_model_id%22%3A431808282388%2C%22model_selection_logic%22%3A3%7D&image_ids=id-11134207-822wu-mpuambuut43y8d",
+      "affiliateUrl": "",
+      "keywordTag": "mug listrik pemanas kopi portable travel",
+      "description": "Spesifikasi Produk:\nKategori\nShopee\nElektronik\nPerangkat Dapur\nPemanas Air\nStok\nTERSEDIA\nMerek\nSTEELE\nBerat Produk\n750g\nAsal Produk\nIndonesia\nMasa Garansi\n1 Bulan\nJenis Garansi\nTidak Garansi\nBahan\nAluminum, Stainless Steel\nProduk Custom\nTidak\nKondisi\nBaru\nBuild-in Battery\nYa\nSIRIM Certified\nNo\nTegangan\n220V\nKonsumsi Daya\n230W\nDimensi (P x L x T)\n13x13x17\nNo.Sertifikat (SNI,K3L,UTTP)\n-\nDikirim Dari\nKOTA SURABAYA\n\nDeskripsi Produk:\nGelas Elektrik  New Mug TM14 Teko Listrik 1.4L Cepat Panas Pemanas Air 220v Garansi Resmi\n\nSpesifikasi :\n\n- Daya : 200 Watt\n\n- Voltase : 220V 50Hz\n\n- Kapasitas : 1 Liter\n\n- Bahan Body : 410 SS (Stainless Steel)\n\n- Panjang Kabel : 75 cm\n\n- Varian Warna : Black\n\n\n\n\nTERSEDIA TYPE :\n\n-  New Mug TM11 (0,8 Liter)\n\n-  New Mug TM12 (1 Liter)\n\n-  New Mug TM13 (1,2 Liter)\n\n-  New Mug TM14 (1,5 Liter)\n\n- New Mug TM15 (1,7 Liter)\n\n\n\n\nFitur :\n\n1. Praktis untuk dibawa kemana saja dengan ukurannya yang kecil.\n\n2. Memakai bahan stainless steel sehingga aman dan bersih untuk digunakan.\n\n3. Awet dan kuat dengan bahan berkualitas tinggi.\n\n4. Pemakaian yang efisien dengan kabel yang dapat dilepas dari Mug.\n\n5. Minim perawatan untuk pemakaian jangka panjang.\n\n\n\n\nGaransi Resmi  Indonesia",
+      "sourceHash": "sha256:c9d69619a8aef0efb7e26b7e",
+      "expectedBasenames": [
+        "49112717075_Teko_Listrik_New_Mug_TM14_1_4L_Gelas__Gaya1_POV_Storytelling",
+        "49112717075_Teko_Listrik_New_Mug_TM14_1_4L_Gelas__Gaya2_Racun_Shopee",
+        "49112717075_Teko_Listrik_New_Mug_TM14_1_4L_Gelas__Gaya3_Listicle_3_Alasan"
+      ],
+      "media": {
+        "photos": [],
+        "productVideos": [],
+        "reviewVideos": [
+          {
+            "relPath": "review_videos/review_01.mp4",
+            "filename": "review_01.mp4",
+            "sizeBytes": 859518,
+            "durationSec": 7.12,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_03.mp4",
+            "filename": "review_03.mp4",
+            "sizeBytes": 1182054,
+            "durationSec": 11.88,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_04.mp4",
+            "filename": "review_04.mp4",
+            "sizeBytes": 600681,
+            "durationSec": 4.8,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_05.mp4",
+            "filename": "review_05.mp4",
+            "sizeBytes": 1197276,
+            "durationSec": 11.84,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_07.mp4",
+            "filename": "review_07.mp4",
+            "sizeBytes": 1270668,
+            "durationSec": 11.88,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_08.mp4",
+            "filename": "review_08.mp4",
+            "sizeBytes": 3915790,
+            "durationSec": 36.72,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_09.mp4",
+            "filename": "review_09.mp4",
+            "sizeBytes": 212794,
+            "durationSec": 5.0,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_11.mp4",
+            "filename": "review_11.mp4",
+            "sizeBytes": 1235469,
+            "durationSec": 11.94,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          },
+          {
+            "relPath": "review_videos/review_12.mp4",
+            "filename": "review_12.mp4",
+            "sizeBytes": 763386,
+            "durationSec": 11.92,
+            "width": 640,
+            "height": 1138,
+            "fps": 25.0,
+            "hasAudio": true
+          }
+        ],
+        "counts": {
+          "photos": 0,
+          "productVideos": 0,
+          "reviewVideos": 9,
+          "total": 9
+        }
+      },
+      "hasEnhancedScripts": true,
+      "enhancedScriptsPath": "e:\\Affiliate Video Automation\\state\\scripts\\49112717075_scripts_enhanced.json",
+      "enhancedErrors": [],
+      "status": "pending",
+      "eligible": true
+    }
+  ]
+}
